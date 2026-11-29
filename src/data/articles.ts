@@ -21,7 +21,7 @@ const rawArticles: Article[] = [
     "slug": "9-thoi-quen-lat-vat-khien-ban-can-kiet-nang-luong-moi-ngay",
     "title": "9 thói quen lặt vặt đang rút cạn năng lượng của bạn mỗi ngày",
     "excerpt": "Bạn thức dậy đã thấy mệt dù hôm qua chẳng làm gì quá nặng? Năng lượng có thể đang rò rỉ qua những việc rất nhỏ: mở điện thoại, nhảy tab, giữ việc dang dở và ép mình luôn hoạt động.",
-    "thumbnail": "/images/articles/zen-stillness-1795006863-mind.webp",
+    "thumbnail": "/images/articles/9-thoi-quen-lat-vat-nang-luong-cinematic.webp",
     "pillar": "Trụ cột 2: Nhận diện cái giá của thói quen",
     "pillarTag": "LayLaiSuTapTrung",
     "categories": [
