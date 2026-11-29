@@ -1,14 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAllCourseLeads, exportLeadsToCsv } from '@/lib/courseLeadsStorage';
+import { isAuthorizedRequest, requireSecret } from '@/lib/security';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const secret = searchParams.get('secret');
   const format = searchParams.get('format');
-
-  const expectedSecret = process.env.MOD_SECRET || 'traicainghien2026';
-
-  if (!secret || secret !== expectedSecret) {
+  if (!isAuthorizedRequest(request, requireSecret('MODERATION_SECRET'))) {
     return NextResponse.json(
       { error: 'Unauthorized: Secret key is invalid' },
       { status: 401 }

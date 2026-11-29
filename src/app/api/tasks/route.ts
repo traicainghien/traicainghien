@@ -1,13 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { recordTaskExecution, getTodayTasksSummary, getAllTaskLogs } from '@/lib/tasksStorage';
-
-const MOD_SECRET = process.env.MODERATION_SECRET || 'tcn-mod-secret-2026';
+import { isAuthorizedRequest, requireSecret } from '@/lib/security';
 
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const format = searchParams.get('format');
     const all = searchParams.get('all') === 'true';
+
+    if (!isAuthorizedRequest(request, requireSecret('MODERATION_SECRET'), ['authorization', 'x-task-token'])) {
+      return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
+    }
 
     if (all) {
       return NextResponse.json({
@@ -56,10 +59,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const token = body.secret || request.headers.get('x-task-token');
-
-    // Kiểm tra token xác thực bảo mật
-    if (token !== MOD_SECRET && token !== 'tcn-secret-key-2026') {
+    if (!isAuthorizedRequest(request, requireSecret('MODERATION_SECRET'), ['authorization', 'x-task-token'])) {
       return NextResponse.json(
         { success: false, message: 'Unauthorized' },
         { status: 403 }

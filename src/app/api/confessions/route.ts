@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getApprovedConfessions, createConfession } from '@/lib/confessionsStorage';
 import { ConfessionSubmission, MoodTag, Confession } from '@/types/confession';
+import { createSignedToken, requireSecret } from '@/lib/security';
 
-const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '9249970693:AAFnHi-ZCx7N576orPkdMqapeRLWfHQLH6Q';
 const HDQT_GROUP_ID = process.env.TELEGRAM_HDQT_GROUP_ID || '-1004401199553';
 const HDQT_TOPIC_ID = process.env.TELEGRAM_HDQT_TOPIC_ID || '19';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://traicainghien.com';
-const MOD_SECRET = process.env.MODERATION_SECRET || 'tcn-mod-secret-2026';
 
 const MOOD_NAMES: Record<MoodTag, string> = {
   xao_nhang: '🍃 Xao nhãng số & Nghiện màn hình',
@@ -49,20 +48,12 @@ async function sendTelegramApprovalNotification(
   email?: string
 ) {
   try {
-    const payloadData = Buffer.from(
-      JSON.stringify({
-        id: confession.id,
-        slug: confession.slug,
-        moodTag: confession.moodTag,
-        content: confession.content,
-        aiCompassionReply: confession.aiCompassionReply,
-        cardColorTheme: confession.cardColorTheme,
-        createdAt: confession.createdAt,
-      })
-    ).toString('base64url');
-
-    const approveUrl = `${SITE_URL}/api/confessions/${confession.id}/moderate?action=approve&token=${MOD_SECRET}&data=${payloadData}`;
-    const rejectUrl = `${SITE_URL}/api/confessions/${confession.id}/moderate?action=reject&token=${MOD_SECRET}`;
+    const botToken = requireSecret('TELEGRAM_BOT_TOKEN');
+    const moderationSecret = requireSecret('MODERATION_SECRET');
+    const approveToken = createSignedToken({ id: confession.id, action: 'approve' }, moderationSecret, 900);
+    const rejectToken = createSignedToken({ id: confession.id, action: 'reject' }, moderationSecret, 900);
+    const approveUrl = `${SITE_URL}/api/confessions/${confession.id}/moderate?token=${approveToken}`;
+    const rejectUrl = `${SITE_URL}/api/confessions/${confession.id}/moderate?token=${rejectToken}`;
 
     const text = `🌿 <b>[GÓC TÂM SỰ MỚI CẦN DUYỆT]</b>
 ⏰ <b>Thời gian:</b> ${new Date().toLocaleString('vi-VN')}
@@ -93,7 +84,7 @@ async function sendTelegramApprovalNotification(
       },
     };
 
-    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),

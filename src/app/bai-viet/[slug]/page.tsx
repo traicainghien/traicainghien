@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { articles } from "@/data/articles";
@@ -401,10 +402,13 @@ export default async function ArticleDetailPage({
 
       {/* Featured Thumbnail Cover */}
       <div className="relative w-full h-64 sm:h-80 md:h-[440px] lg:h-[480px] rounded-3xl overflow-hidden shadow-sm border border-[#E6E1D8] bg-[#FAF7F2]">
-        <img
+        <Image
           src={article.thumbnail}
           alt={article.title}
-          className="w-full h-full object-cover"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
       </div>
@@ -502,11 +506,13 @@ export default async function ArticleDetailPage({
               return (
                 <figure key={idx} className="my-10 space-y-3">
                   <div className="rounded-2xl overflow-hidden border border-[#E6E1D8] dark:border-[#2E3531] shadow-sm bg-[#FAF7F2] dark:bg-[#1D221F]">
-                    <img
+                    <Image
                       src={block.src}
                       alt={block.alt}
+                      width={1200}
+                      height={675}
+                      sizes="(max-width: 768px) 100vw, 768px"
                       className="w-full h-auto object-cover max-h-[540px]"
-                      loading="lazy"
                     />
                   </div>
                   {block.alt && (

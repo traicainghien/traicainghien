@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { moderateConfession } from '@/lib/confessionsStorage';
-import { Confession } from '@/types/confession';
-
-const MOD_SECRET = process.env.MODERATION_SECRET || 'tcn-mod-secret-2026';
+import { requireSecret, verifySignedToken } from '@/lib/security';
 
 export async function GET(
   request: NextRequest,
@@ -10,28 +8,22 @@ export async function GET(
 ) {
   const { id } = await params;
   const { searchParams } = new URL(request.url);
-  const action = searchParams.get('action');
   const token = searchParams.get('token');
-  const dataParam = searchParams.get('data');
+  const moderationSecret = requireSecret('MODERATION_SECRET');
+  const signedAction = token
+    ? verifySignedToken<{ id: string; action: 'approve' | 'reject' | 'delete' }>(token, moderationSecret)
+    : null;
 
-  if (token !== MOD_SECRET) {
+  if (!signedAction || signedAction.id !== id) {
     return new NextResponse('⛔ Không có quyền thực hiện thao tác này.', { status: 403 });
   }
 
-  if (action !== 'approve' && action !== 'reject' && action !== 'delete') {
+  const action = signedAction.action;
+  if (!['approve', 'reject', 'delete'].includes(action)) {
     return new NextResponse('Thao tác không hợp lệ.', { status: 400 });
   }
 
-  let fallbackData: Partial<Confession> | undefined;
-  if (dataParam) {
-    try {
-      fallbackData = JSON.parse(Buffer.from(dataParam, 'base64url').toString('utf-8'));
-    } catch (e) {
-      console.warn('Could not parse fallback data in moderation link:', e);
-    }
-  }
-
-  const updated = await moderateConfession(id, action, 'Bố Long', fallbackData);
+  const updated = await moderateConfession(id, action, 'Bố Long');
 
   if (!updated) {
     return new NextResponse('Không tìm thấy bài tâm sự hoặc bài đã bị xóa.', { status: 404 });

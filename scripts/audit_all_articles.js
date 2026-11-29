@@ -205,13 +205,28 @@ if (hasErrors) {
 // 4. Kiểm toán độc bản thị giác (Visual Perceptual Audit)
 // Chạy trên môi trường local (có sẵn Python, Pillow & NumPy). Trên Vercel CI chỉ có Node.js nên bỏ qua để tránh lỗi thiếu package.
 if (!process.env.VERCEL) {
-  const { execSync } = require('child_process');
+  const { execFileSync } = require('child_process');
   try {
     const auditVisualScript = path.join(__dirname, 'audit_image_similarity.py');
     if (fs.existsSync(auditVisualScript)) {
-      const pythonCmd = process.platform === 'win32' ? 'python' : 'python3';
-      const visualAuditOutput = execSync(`${pythonCmd} "${auditVisualScript}"`, { encoding: 'utf8' });
-      console.log(visualAuditOutput);
+      const candidates = process.platform === 'win32' ? ['python', 'python3'] : ['python3', 'python'];
+      const pythonCmd = candidates.find((candidate) => {
+        try {
+          execFileSync(candidate, ['--version'], { stdio: 'ignore' });
+          return true;
+        } catch {
+          return false;
+        }
+      });
+
+      if (!pythonCmd) {
+        const message = 'Python is unavailable; visual similarity audit skipped. Set REQUIRE_VISUAL_AUDIT=1 to fail closed.';
+        if (process.env.REQUIRE_VISUAL_AUDIT === '1') throw new Error(message);
+        console.warn(`⚠️ [Visual similarity audit skipped] ${message}`);
+      } else {
+        const visualAuditOutput = execFileSync(pythonCmd, [auditVisualScript], { encoding: 'utf8' });
+        console.log(visualAuditOutput);
+      }
     }
   } catch (err) {
     console.error("\n⛔ [LỖI TRÙNG LẶP THỊ GIÁC] Phát hiện hình ảnh bìa bị trùng lặp ý tưởng hoặc quá giống nhau giữa các bài viết!");

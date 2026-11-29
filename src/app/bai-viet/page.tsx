@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { articles } from "@/data/articles";
 import { ArrowRight, ArrowLeft, Clock } from "lucide-react";
@@ -261,11 +262,12 @@ function BaiVietContent() {
               href={`/bai-viet/${article.slug}`}
               className="relative h-52 sm:h-56 md:h-52 lg:h-56 w-full overflow-hidden bg-[#FAF7F2] dark:bg-[#151816] block"
             >
-              <img
+              <Image
                 src={article.thumbnail}
                 alt={article.title}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                loading="lazy"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <span
                 className={`absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md shadow-sm ${getTagColor(

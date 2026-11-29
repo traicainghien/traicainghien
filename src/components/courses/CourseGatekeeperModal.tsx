@@ -159,10 +159,6 @@ export default function CourseGatekeeperModal({
       if (!res.ok || !data.success) {
         setError(data.error || 'Mã xác thực không đúng hoặc đã hết hạn.');
       } else {
-        // Save session locally as fallback
-        if (typeof window !== 'undefined') {
-          localStorage.setItem(`tcn_course_auth_${courseSlug}`, email.trim().toLowerCase());
-        }
         onVerified(email.trim().toLowerCase());
         onClose();
       }

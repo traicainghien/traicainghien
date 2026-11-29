@@ -1,8 +1,10 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
+import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
 import { getCourseBySlug, getAllCourses } from '@/data/courses';
 import CourseView from '@/components/courses/CourseView';
+import { verifySignedToken } from '@/lib/security';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -59,5 +61,17 @@ export default async function CourseDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  return <CourseView course={course} />;
+  const sessionToken = (await cookies()).get('tcn_course_session')?.value;
+  const session = sessionToken
+    ? verifySignedToken<{ email: string; courseSlug: string }>(
+        sessionToken,
+        process.env.COURSE_SESSION_SECRET?.trim() || ''
+      )
+    : null;
+  const isAuthorized = session?.courseSlug === slug && Boolean(session.email);
+  const clientCourse = isAuthorized
+    ? course
+    : { ...course, days: [], totalDays: course.totalDays };
+
+  return <CourseView course={clientCourse} initialUserEmail={isAuthorized ? session.email : null} />;
 }

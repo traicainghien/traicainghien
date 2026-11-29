@@ -492,11 +492,12 @@ export default function HomePage() {
                 href={`/bai-viet/${article.slug}`}
                 className="relative h-48 md:h-52 w-full overflow-hidden bg-[#FAF7F2] block"
               >
-                <img
+                <Image
                   src={article.thumbnail}
                   alt={article.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span
                   className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold backdrop-blur-md shadow-sm ${

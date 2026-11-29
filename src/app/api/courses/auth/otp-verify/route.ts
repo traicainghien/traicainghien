@@ -1,13 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyStoredOtp } from '@/lib/courseOtpStorage';
 import { saveCourseLead } from '@/lib/courseLeadsStorage';
+import { createSignedToken, requireSecret } from '@/lib/security';
+
+const ALLOWED_COURSE_SLUGS = new Set(['7-ngay-tap-trung', '25-ngay-thoi-quen']);
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const { email, courseSlug, otpCode } = body;
 
-    if (!email || !otpCode) {
+    if (typeof email !== 'string' || typeof otpCode !== 'string' || !email || !otpCode) {
       return NextResponse.json(
         { success: false, error: 'Vui lòng cung cấp đầy đủ email và mã OTP.' },
         { status: 400 }
@@ -16,6 +19,12 @@ export async function POST(request: NextRequest) {
 
     const normEmail = email.trim().toLowerCase();
     const slug = (courseSlug || '7-ngay-tap-trung').trim().toLowerCase();
+    if (!ALLOWED_COURSE_SLUGS.has(slug) || !/^\d{6}$/.test(otpCode.trim())) {
+      return NextResponse.json(
+        { success: false, error: 'Thông tin khóa học hoặc mã OTP không hợp lệ.' },
+        { status: 400 }
+      );
+    }
 
     // Verify OTP
     const verifyResult = await verifyStoredOtp(normEmail, slug, otpCode);
@@ -38,19 +47,14 @@ export async function POST(request: NextRequest) {
       ip,
     });
 
-    // Create 30-day session token
-    const sessionPayload = {
+    const token = createSignedToken({
       email: normEmail,
       courseSlug: slug,
       verifiedAt: Date.now(),
-      exp: Date.now() + 30 * 24 * 60 * 60 * 1000,
-    };
-
-    const token = Buffer.from(JSON.stringify(sessionPayload)).toString('base64');
+    }, requireSecret('COURSE_SESSION_SECRET'), 30 * 24 * 60 * 60);
 
     const response = NextResponse.json({
       success: true,
-      token,
       user: {
         email: normEmail,
         courseSlug: slug,
@@ -59,7 +63,7 @@ export async function POST(request: NextRequest) {
 
     // Set 30-day cookie
     response.cookies.set('tcn_course_session', token, {
-      httpOnly: false, // allow client JS to read session state smoothly
+      httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
       path: '/',

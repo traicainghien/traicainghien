@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { articles, Article } from "@/data/articles";
 import { ArrowRight, Clock, BookOpen } from "lucide-react";
 
@@ -51,11 +52,12 @@ export default function RelatedArticles({ currentSlug, currentTag }: RelatedArti
               href={`/bai-viet/${art.slug}`}
               className="relative h-44 w-full overflow-hidden bg-[#FAF7F2] dark:bg-[#252B27] block shadow-inner"
             >
-              <img
+              <Image
                 src={art.thumbnail}
                 alt={art.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold backdrop-blur-md bg-white/90 dark:bg-[#1D221F]/90 text-[#3A5A40] dark:text-[#8FC99D] shadow-sm">
                 #{art.pillarTag}

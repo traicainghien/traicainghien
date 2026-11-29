@@ -1,0 +1,28 @@
+name: Quality gates
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      COURSE_SESSION_SECRET: ci-course-session-secret
+      MODERATION_SECRET: ci-moderation-secret
+      TELEGRAM_BOT_TOKEN: "000000000:ci-placeholder"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm run build

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Course, CourseDay } from '@/types/course';
 import CourseSidebar from './CourseSidebar';
 import CourseContentArea from './CourseContentArea';
@@ -20,10 +21,12 @@ import {
 
 interface CourseViewProps {
   course: Course;
+  initialUserEmail?: string | null;
 }
 
-export default function CourseView({ course }: CourseViewProps) {
-  const [userEmail, setUserEmail] = useState<string | null>(null);
+export default function CourseView({ course, initialUserEmail = null }: CourseViewProps) {
+  const router = useRouter();
+  const [userEmail, setUserEmail] = useState<string | null>(initialUserEmail);
   const [currentDayNumber, setCurrentDayNumber] = useState(1);
   const [completedDays, setCompletedDays] = useState<number[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -34,12 +37,6 @@ export default function CourseView({ course }: CourseViewProps) {
   useEffect(() => {
     setIsHydrated(true);
     if (typeof window === 'undefined') return;
-
-    // Check localStorage
-    const savedEmail = localStorage.getItem(`tcn_course_auth_${course.slug}`);
-    if (savedEmail) {
-      setUserEmail(savedEmail);
-    }
 
     // Check completed days
     const savedCompleted = localStorage.getItem(`tcn_course_completed_${course.slug}`);
@@ -53,17 +50,15 @@ export default function CourseView({ course }: CourseViewProps) {
   const handleVerified = (email: string) => {
     setUserEmail(email);
     setIsModalOpen(false);
+    router.refresh();
   };
 
   const handleLogout = () => {
-    if (confirm('Bạn có chắc muốn đăng xuất khỏi khóa học trên thiết bị này?')) {
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem(`tcn_course_auth_${course.slug}`);
-        // Clear session cookie
-        document.cookie = 'tcn_course_session=; path=/; max-age=0';
-      }
+    if (!confirm('Bạn có chắc muốn đăng xuất khỏi khóa học trên thiết bị này?')) return;
+    void fetch('/api/courses/auth/logout', { method: 'POST' }).finally(() => {
       setUserEmail(null);
-    }
+      router.refresh();
+    });
   };
 
   const handleCompleteDay = (dayNum: number) => {
