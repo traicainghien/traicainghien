@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "9-thoi-quen-lat-vat-khien-ban-can-kiet-nang-luong-moi-ngay": [
+    {
+      "id": "9thoiquen-1",
+      "name": "Nguyễn Minh Anh (Nhân viên văn phòng • 28 tuổi)",
+      "content": "Mình đọc đến đoạn cầm điện thoại ngay khi vừa mở mắt thì thấy đúng quá. Có những sáng mình chưa ra khỏi chăn đã xem tin nhắn, video và tin tức gần nửa tiếng. Đến lúc ngồi vào bàn, mình đã thấy mệt dù ngày còn chưa bắt đầu. Hôm nay mình thử để điện thoại ngoài phòng ngủ và dành 15 phút đầu tiên cho việc quan trọng nhất. Cảm giác đầu óc yên hơn mình tưởng.",
+      "date": "Vừa xong",
+      "likes": 38,
+      "isLongStory": true
+    },
+    {
+      "id": "9thoiquen-2",
+      "name": "Lê Hoàng Nam (Freelancer • 31 tuổi)",
+      "content": "Phần nhảy qua lại giữa các tab chạm đúng vấn đề của mình. Mình cứ nghĩ bản thân làm được nhiều việc cùng lúc, nhưng cuối ngày lại chẳng xong việc nào cho ra hồn. Mình đã đóng hết tab và đặt một tờ giấy bên cạnh để ghi ý tưởng phát sinh. Cách này đơn giản mà hiệu quả hơn hẳn.",
+      "date": "1 giờ trước",
+      "likes": 24
+    },
+    {
+      "id": "9thoiquen-3",
+      "name": "Phạm Thu Hà (Giáo viên • 35 tuổi)",
+      "content": "Mình thích nhất câu một ngày nhẹ hơn thường giúp làm được việc quan trọng sâu hơn. Trước đây mình luôn cố nhét kín lịch rồi tự trách khi không hoàn thành. Bài này giúp mình nhìn lại lịch ngày mai và bỏ đi một việc chưa cần thiết. Chỉ một thay đổi nhỏ nhưng thấy dễ thở hơn nhiều.",
+      "date": "Hôm qua",
+      "likes": 19
+    }
+  ],
   "hai-quy-tac-lay-lai-su-tap-trung-dinh-cao-20261128": [
       {
           "id": "haiqu-1",
