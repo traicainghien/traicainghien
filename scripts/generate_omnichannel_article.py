@@ -86,11 +86,11 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
         except Exception:
             pass
 
-    # 1. Kiểm tra nếu file {target_slug}-cinematic.webp đã có sẵn và hợp lệ
+    # 1. Kiểm tra nếu file {target_slug}-cinematic.webp đã có sẵn, hợp lệ và dưới trần 118KB
     if target_slug:
         candidate_slug_file = f"{target_slug}-cinematic.webp"
         candidate_slug_path = os.path.join(images_dir, candidate_slug_file)
-        if os.path.exists(candidate_slug_path):
+        if os.path.exists(candidate_slug_path) and os.path.getsize(candidate_slug_path) <= 118 * 1024:
             with open(candidate_slug_path, "rb") as bf:
                 h = hashlib.md5(bf.read()).hexdigest()
             if h not in used_hashes or candidate_slug_file in existing_content:
@@ -148,25 +148,36 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
                     top = (orig_h - new_h) // 2
                     img_cropped = img.crop((0, top, orig_w, top + new_h))
 
-                img_resized = img_cropped.resize((1200, 675), Image.Resampling.LANCZOS)
                 file_slug = target_slug or f"cinematic-{topic}-{int(datetime.now().timestamp())}"
                 new_fname = f"{file_slug}-cinematic.webp"
                 new_fpath = os.path.join(images_dir, new_fname)
 
-                quality = 85
                 final_data = None
-                while quality >= 50:
-                    buf = io.BytesIO()
-                    img_resized.save(buf, format="WEBP", quality=quality, method=6)
-                    data = buf.getvalue()
-                    if len(data) <= 118 * 1024 or quality <= 50:
-                        final_data = data
-                        with open(new_fpath, "wb") as f_out:
-                            f_out.write(data)
+                for target_w, target_h in [(1200, 675), (960, 540), (800, 450)]:
+                    img_resized = img_cropped.resize((target_w, target_h), Image.Resampling.LANCZOS)
+                    quality = 85
+                    while quality >= 30:
+                        buf = io.BytesIO()
+                        img_resized.save(buf, format="WEBP", quality=quality, method=6)
+                        data = buf.getvalue()
+                        if len(data) <= 115 * 1024:
+                            final_data = data
+                            break
+                        quality -= 5
+                    if final_data is not None:
                         break
-                    quality -= 5
+
+                if final_data is None:
+                    print(f"⚠️ [AUTO-CINEMATIC] Ảnh '{pid}' vẫn vượt trần 115KB sau khi nén tối đa, bỏ qua...")
+                    continue
 
                 new_hash = hashlib.md5(final_data).hexdigest()
+                if new_hash in used_hashes:
+                    print(f"⚠️ [AUTO-CINEMATIC] Ảnh '{pid}' trùng hash MD5, bỏ qua...")
+                    continue
+
+                with open(new_fpath, "wb") as f_out:
+                    f_out.write(final_data)
                 # Ghi nhận vào used_curated_images.json
                 used_record = {
                     "slug": file_slug,
