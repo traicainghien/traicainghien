@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "thoat-bay-suy-nghi-qua-nhieu-ky-thuat-neo-dau-20261130": [
+      {
+          "id": "thoat-1",
+          "name": "Đặng Minh Quân (Project Manager • 30 tuổi)",
+          "content": "Đọc bài 'Thoát bẫy suy nghĩ quá nhiều: Kỹ thuật neo đậu trong 5 giây' xong, mình muốn gửi ngay cho mấy đứa bạn cùng cảnh. Mình từng nghĩ mình thiếu kỷ luật. Hóa ra là mình đang bắt một bộ não thời đồ đá chạy trong cái máy đánh bạc. Hôm nay mình để điện thoại ở phòng khác và làm liền một mạch 45 phút, cảm giác khác hẳn mọi hôm.",
+          "date": "Vừa xong",
+          "likes": 92,
+          "isLongStory": true
+      },
+      {
+          "id": "thoat-2",
+          "name": "Lê Quốc Bảo (Sinh viên năm cuối)",
+          "content": "Mình thấy nhẹ người nhất khi đọc phần 'Kỹ thuật neo đậu trong 5 giây'. Mình vừa áp dụng thử một việc nhỏ và thấy khác thật.",
+          "date": "Hôm qua",
+          "likes": 75
+      },
+      {
+          "id": "thoat-3",
+          "name": "Phan Anh Tú (Chủ tiệm cà phê nhỏ)",
+          "content": "Mình đã đọc lại hai lần phần 'Kỹ thuật neo đậu trong 5 giây'. Mình làm luôn, không chờ có động lực: chỉ giữ một thói quen mới thay vì bảy cái như tháng trước.",
+          "date": "Hôm qua",
+          "likes": 46
+      }
+  ],
   "9-thoi-quen-lat-vat-khien-ban-can-kiet-nang-luong-moi-ngay": [
     {
       "id": "9thoiquen-1",
