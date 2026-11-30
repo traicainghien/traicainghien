@@ -86,17 +86,46 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
         except Exception:
             pass
 
-    # 1. Kiểm tra nếu file {target_slug}-cinematic.webp đã có sẵn, hợp lệ và dưới trần 118KB
+    # Load existing visual perceptual fingerprints (64x64 RGB) to guarantee diff >= 18.0
+    existing_visual_arrays = []
+    try:
+        import numpy as np
+        thumb_matches = re.findall(r'["\']thumbnail["\']:\s*["\']([^"\']+)["\']', existing_content)
+        for thumb in set(thumb_matches):
+            tpath = os.path.join(project_root, "public", thumb.lstrip("/"))
+            if os.path.exists(tpath):
+                try:
+                    timg = Image.open(tpath).convert("RGB").resize((64, 64))
+                    existing_visual_arrays.append(np.array(timg, dtype=float))
+                except Exception:
+                    pass
+    except ImportError:
+        np = None
+
+    def is_visually_unique(pil_img, threshold=18.0):
+        if np is None or not existing_visual_arrays:
+            return True
+        cand_arr = np.array(pil_img.convert("RGB").resize((64, 64)), dtype=float)
+        for ref_arr in existing_visual_arrays:
+            if float(np.mean(np.abs(cand_arr - ref_arr))) < threshold:
+                return False
+        return True
+
+    # 1. Kiểm tra nếu file {target_slug}-cinematic.webp đã có sẵn, hợp lệ, dưới trần 118KB và độc bản thị giác
     if target_slug:
         candidate_slug_file = f"{target_slug}-cinematic.webp"
         candidate_slug_path = os.path.join(images_dir, candidate_slug_file)
         if os.path.exists(candidate_slug_path) and os.path.getsize(candidate_slug_path) <= 118 * 1024:
             with open(candidate_slug_path, "rb") as bf:
                 h = hashlib.md5(bf.read()).hexdigest()
-            if h not in used_hashes or candidate_slug_file in existing_content:
-                return f"/images/articles/{candidate_slug_file}"
+            try:
+                c_img = Image.open(candidate_slug_path)
+                if (h not in used_hashes or candidate_slug_file in existing_content) and is_visually_unique(c_img):
+                    return f"/images/articles/{candidate_slug_file}"
+            except Exception:
+                pass
 
-    # 2. Tìm ảnh có sẵn trong thư mục đạt chuẩn Cinematic (-cinematic.webp) chưa dùng
+    # 2. Tìm ảnh có sẵn trong thư mục đạt chuẩn Cinematic (-cinematic.webp) chưa dùng và độc bản thị giác
     candidates = glob.glob(os.path.join(images_dir, "*-cinematic.webp"))
     candidates.sort()
     for cand in candidates:
@@ -105,11 +134,13 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
             continue
         try:
             size = os.path.getsize(cand)
-            if size > 122880:
+            if size > 118 * 1024:
                 continue
             with open(cand, "rb") as bf:
                 h = hashlib.md5(bf.read()).hexdigest()
             if h in used_hashes:
+                continue
+            if not is_visually_unique(Image.open(cand)):
                 continue
             print(f"✅ [THUMBNAIL GATE] Chọn thành công ảnh Cinematic có sẵn: {fname} ({size/1024:.1f}KB)")
             return f"/images/articles/{fname}"
@@ -147,6 +178,10 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
                     new_h = int(orig_w / target_ratio)
                     top = (orig_h - new_h) // 2
                     img_cropped = img.crop((0, top, orig_w, top + new_h))
+
+                if not is_visually_unique(img_cropped):
+                    print(f"⚠️ [AUTO-CINEMATIC] Ảnh '{pid}' quá giống với ảnh bài viết đã có trên web (Visual Diff < 18.0), tự động chuyển ảnh khác...")
+                    continue
 
                 file_slug = target_slug or f"cinematic-{topic}-{int(datetime.now().timestamp())}"
                 new_fname = f"{file_slug}-cinematic.webp"
