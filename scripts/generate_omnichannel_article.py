@@ -289,19 +289,17 @@ def build_article_from_video(video_data: Dict[str, Any], topic: str = "focus") -
         print(f"❌ [GEMINI GENERATION ERROR] {e}")
         raise RuntimeError(f"Hệ thống AI không thể tạo bài viết đạt chuẩn cho '{title_raw}': {e}. Dừng luồng để bảo vệ chất lượng nội dung!")
 
-    # Generate slug first so thumbnail can be named after it
-    date_suffix = datetime.now().strftime("%Y%m%d")
-    raw_slug = f"{slugify(clean_title[:45])}-{date_suffix}"
-    slug = raw_slug[:75].rstrip("-")
-    # Select unique thumbnail with slug binding
-    thumbnail = get_unique_thumbnail(topic, target_slug=slug)
-
     clean_title = ai_data.get("clean_title", "").strip().strip('"')
+    if not clean_title:
+        clean_title = title_raw.strip()
     if len(clean_title) < 40 or len(clean_title) > 65:
         clean_title = f"{clean_title[:59]}..." if len(clean_title) > 62 else clean_title
 
     slug_base = ai_data.get("slug_base") or slugify(clean_title)
     slug = f"{slug_base[:50].strip('-')}-{date_slug}"
+
+    # Select unique thumbnail bound directly to final slug
+    thumbnail = get_unique_thumbnail(topic, target_slug=slug)
     excerpt = ai_data.get("excerpt", f"Bài học sâu sắc đúc kết từ video của {channel}.")
     content = ai_data.get("content", "")
     
