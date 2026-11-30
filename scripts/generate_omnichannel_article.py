@@ -92,7 +92,7 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
         import numpy as np
         thumb_matches = re.findall(r'["\']thumbnail["\']:\s*["\']([^"\']+)["\']', existing_content)
         for thumb in set(thumb_matches):
-            tpath = os.path.join(project_root, "public", thumb.lstrip("/"))
+            tpath = os.path.join(BASE_DIR, "public", thumb.lstrip("/"))
             if os.path.exists(tpath):
                 try:
                     timg = Image.open(tpath).convert("RGB").resize((64, 64))
