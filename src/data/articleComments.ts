@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "atomic-habits-ky-luat-khong-gong-20261201": [
+      {
+          "id": "atomic-1",
+          "name": "Bùi Thanh Hà (Mẹ hai con • 33 tuổi)",
+          "content": "Đọc bài '1% Mỗi Ngày: Kỷ Luật Không Gồng Để Trở Về Phiên Bản Tươi Mới' xong, mình nhận ra mình đã gọi sai tên vấn đề của mình. Mình là mẹ hai con, thời gian rời rạc lắm. Thay vì cố một tiếng liền mạch, mình chia thành ba khúc mười phút. Ba tuần rồi vẫn giữ được, chuyện chưa từng xảy ra với mình.",
+          "date": "Hôm qua",
+          "likes": 51,
+          "isLongStory": true
+      },
+      {
+          "id": "atomic-2",
+          "name": "Trần Thị Mai Phương (Content Strategist)",
+          "content": "Chỗ mình gạch chân là đoạn 'Kỷ Luật Không Gồng Để Trở Về Phiên Bản Tươi Mới'. Mình vừa áp dụng thử một việc nhỏ và thấy khác thật.",
+          "date": "Vừa xong",
+          "likes": 26
+      },
+      {
+          "id": "atomic-3",
+          "name": "Phan Anh Tú (Chủ tiệm cà phê nhỏ)",
+          "content": "Mình đọc chậm nhất ở phần 'Kỷ Luật Không Gồng Để Trở Về Phiên Bản Tươi Mới'. Mình làm luôn, không chờ có động lực: viết ra ba việc quan trọng nhất mỗi sáng trước khi mở điện thoại.",
+          "date": "3 ngày trước",
+          "likes": 18
+      }
+  ],
   "thoat-bay-suy-nghi-qua-nhieu-ky-thuat-neo-dau-20261130": [
       {
           "id": "thoat-1",
