@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "10-thoi-quen-de-khong-bo-cuoc-va-ky-luat-khong-gon-20261202": [
+      {
+          "id": "10tho-1",
+          "name": "Phan Anh Tú (Chủ tiệm cà phê nhỏ)",
+          "content": "Đọc bài '10 Thói Quen Để Không Bỏ Cuộc Giữa Đường Và Kỷ Luật Không Gồng' xong, mình ngồi im một lúc lâu. Mình mở tiệm cà phê nhỏ, sáng nào cũng mở cửa lúc 6 giờ. Mình tận dụng đúng 15 phút trước khi khách tới để viết ra ba việc quan trọng nhất. Ngày nào làm vậy là ngày đó đỡ rối.",
+          "date": "3 ngày trước",
+          "likes": 61,
+          "isLongStory": true
+      },
+      {
+          "id": "10tho-2",
+          "name": "Lê Quốc Bảo (Sinh viên năm cuối)",
+          "content": "Mình gửi cho đứa bạn đúng đoạn '10 Thói Quen Để Không Bỏ Cuộc Giữa Đường Và Kỷ Luật Không Gồng'. Mình đã thử và thấy đúng: bớt ma sát thì bớt phải gồng.",
+          "date": "1 ngày trước",
+          "likes": 71
+      },
+      {
+          "id": "10tho-3",
+          "name": "Đặng Minh Quân (Project Manager)",
+          "content": "Mình dừng lại lâu nhất ở phần '10 Thói Quen Để Không Bỏ Cuộc Giữa Đường Và Kỷ Luật Không Gồng'. Mình làm luôn, không chờ có động lực: đặt điện thoại ở phòng khác khi làm việc, hôm nay làm liền 45 phút không gián đoạn.",
+          "date": "Hôm qua",
+          "likes": 53
+      }
+  ],
   "atomic-habits-ky-luat-khong-gong-20261201": [
       {
           "id": "atomic-1",
