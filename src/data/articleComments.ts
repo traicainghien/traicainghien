@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "tai-sao-nguoi-thong-minh-van-chon-sai-va-cach-be-k-20261203": [
+      {
+          "id": "taisa-1",
+          "name": "Hồ Nhật Trường (Nhân viên IT helpdesk)",
+          "content": "Đọc bài 'Tại sao người thông minh vẫn chọn sai và cách bẻ khóa não bộ' xong, mình hiểu ra tại sao mình cứ thất bại hoài. Mình từng cài đủ loại app chặn mạng xã hội rồi lại gỡ. Bài viết chỉ ra chỗ mình sai: mình chặn bằng ý chí thay vì dời cái ma sát đi. Hôm nay mình chỉ đổi một việc là sạc điện thoại ở nhà bếp thay vì đầu giường.",
+          "date": "Hôm qua",
+          "likes": 93,
+          "isLongStory": true
+      },
+      {
+          "id": "taisa-2",
+          "name": "Vũ Thu Trang (Dược sĩ lâm sàng • 29 tuổi)",
+          "content": "Mình vừa đọc to đoạn này cho vợ nghe, phần 'Tại sao người thông minh vẫn chọn sai và cách bẻ khóa não bộ'. Viết gọn, không lan man, đọc một mạch hết bài.",
+          "date": "Vừa xong",
+          "likes": 40
+      },
+      {
+          "id": "taisa-3",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Mình đã chụp màn hình lại phần 'Tại sao người thông minh vẫn chọn sai và cách bẻ khóa não bộ'. Mình làm luôn, không chờ có động lực: nói với một người bạn để có người nhắc mình.",
+          "date": "2 giờ trước",
+          "likes": 61
+      }
+  ],
   "10-thoi-quen-de-khong-bo-cuoc-va-ky-luat-khong-gon-20261202": [
       {
           "id": "10tho-1",
