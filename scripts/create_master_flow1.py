@@ -1,4 +1,9 @@
 import json
+import os
+
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+if not BOT_TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
 
 with open('scripts/daily_articles_feed.json', 'r', encoding='utf-8') as f:
     articles = json.load(f)
@@ -116,7 +121,7 @@ nodes = [
     {
         "parameters": {
             "method": "POST",
-            "url": "https://api.telegram.org/bot9249970693:AAEm8Fm77TROqU81PRhfWThlSqguMMZcfYs/sendPhoto",
+            "url": "https://api.telegram.org/bot__TELEGRAM_BOT_TOKEN__/sendPhoto",
             "sendBody": True,
             "bodyParameters": {
                 "parameters": [
@@ -183,6 +188,8 @@ updated_flow = {
         "executionOrder": "v1"
     }
 }
+
+updated_flow = json.loads(json.dumps(updated_flow).replace("__TELEGRAM_BOT_TOKEN__", BOT_TOKEN))
 
 with open('scripts/flow_01_master.json', 'w', encoding='utf-8') as f:
     json.dump(updated_flow, f, ensure_ascii=False, indent=2)

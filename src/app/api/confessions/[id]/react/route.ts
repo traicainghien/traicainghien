@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { addReaction } from '@/lib/confessionsStorage';
+import { getClientIp, readJsonBody, RequestBodyTooLargeError } from '@/lib/security';
 import { ReactionType } from '@/types/confession';
 
 export async function POST(
@@ -8,20 +9,20 @@ export async function POST(
 ) {
   try {
     const { id } = await params;
-    const body = await request.json();
-    const reactionType: ReactionType = body.reactionType;
+    const body = await readJsonBody<{ reactionType?: ReactionType }>(request, 4 * 1024);
+    const reactionType = body.reactionType;
 
-    if (!['feel_you', 'hug', 'not_alone'].includes(reactionType)) {
+    const allowedReactionTypes: ReactionType[] = ['feel_you', 'hug', 'not_alone'];
+    if (typeof reactionType !== 'string' || !allowedReactionTypes.includes(reactionType as ReactionType)) {
       return NextResponse.json(
         { success: false, message: 'Loại cảm xúc không hợp lệ.' },
         { status: 400 }
       );
     }
 
-    const forwarded = request.headers.get('x-forwarded-for');
-    const ip = forwarded ? forwarded.split(',')[0].trim() : '127.0.0.1';
+    const ip = getClientIp(request);
 
-    const result = await addReaction(id, reactionType, ip);
+    const result = await addReaction(id, reactionType as ReactionType, ip);
 
     if (!result.success) {
       return NextResponse.json(
@@ -37,6 +38,9 @@ export async function POST(
     });
   } catch (error) {
     console.error('Error adding reaction:', error);
+    if (error instanceof RequestBodyTooLargeError) {
+      return NextResponse.json({ success: false, message: 'Dá»¯ liá»‡u gá»­i lÃªn quÃ¡ lá»›n.' }, { status: 413 });
+    }
     return NextResponse.json(
       { success: false, message: 'Lỗi cập nhật phản hồi.' },
       { status: 500 }

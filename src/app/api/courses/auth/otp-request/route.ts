@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { generateAndStoreOtp } from '@/lib/courseOtpStorage';
 import { sendEmail } from '@/lib/resend';
 import { generateOtpEmailHtml } from '@/lib/courseEmailTemplates';
+import { readJsonBody, RequestBodyTooLargeError } from '@/lib/security';
 
 const COURSE_TITLES: Record<string, string> = {
   '7-ngay-tap-trung': '7 Ngày Lấy Lại Sự Tập Trung',
@@ -10,7 +11,7 @@ const COURSE_TITLES: Record<string, string> = {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const body = await readJsonBody<{ email?: unknown; courseSlug?: string }>(request, 8 * 1024);
     const { email, courseSlug } = body;
 
     if (!email || typeof email !== 'string') {
@@ -76,6 +77,9 @@ export async function POST(request: NextRequest) {
     });
   } catch (err: any) {
     console.error('[OTP Request Error]', err);
+    if (err instanceof RequestBodyTooLargeError) {
+      return NextResponse.json({ success: false, error: 'Dá»¯ liá»‡u gá»­i lÃªn quÃ¡ lá»›n.' }, { status: 413 });
+    }
     return NextResponse.json(
       { success: false, error: 'Đã xảy ra lỗi máy chủ. Vui lòng thử lại sau.' },
       { status: 500 }

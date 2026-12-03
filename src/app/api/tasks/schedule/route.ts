@@ -1,9 +1,14 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { isAuthorizedRequest, requireSecret } from '@/lib/security';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    if (!isAuthorizedRequest(request, requireSecret('MODERATION_SECRET'), ['authorization', 'x-task-token'])) {
+      return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
+    }
+
     const scheduleFile = path.join(process.cwd(), 'scripts', 'tcn_workflow_schedules.json');
     if (fs.existsSync(scheduleFile)) {
       const data = JSON.parse(fs.readFileSync(scheduleFile, 'utf-8'));

@@ -26,7 +26,7 @@ sys.path.append(os.path.join(ROOT_DIR, "scripts"))
 from gemini_client import generate_content
 
 PAGE_ID = "1232949796570940"
-ACCESS_TOKEN = os.environ.get("FB_PAGE_ACCESS_TOKEN") or os.environ.get("FB_PAGE_TOKEN")
+ACCESS_TOKEN = os.environ.get("FB_PAGE_TOKEN") or os.environ.get("FB_PAGE_ACCESS_TOKEN", "")
 
 if not ACCESS_TOKEN:
     # Read from .env.local or .env
@@ -42,13 +42,15 @@ if not ACCESS_TOKEN:
 
 # Fallback token
 if not ACCESS_TOKEN:
-    ACCESS_TOKEN = "EAAgoZBziOULEBS2m26aZCCjri7654NsjaAomxRUvwIdg8fDGALUu9tRbZBhI2kXQrmVqocDjCne3WeRaOZApZB4fcgcb5Iqo2iMSsBtOjjZBZAFjdCaO9ng3VpcgqvCWEh5LZCZBE6JTBzvU3iGx9eDkptX1ZBQZAl32nH7N3TsF3I4fOUTZC4MqGI4yyh0j1OAhA5CwuoVt6xe4oM8fSpwdoSpB"
+    raise RuntimeError("FB_PAGE_ACCESS_TOKEN or FB_PAGE_TOKEN is required")
 
 HISTORY_FILE = os.path.join(ROOT_DIR, "scripts", "tcn_fb_teaser_history.json")
 ARTICLES_TS_FILE = os.path.join(ROOT_DIR, "src", "data", "articles.ts")
 
 # Telegram HĐQT Topic 19
-TELEGRAM_BOT_TOKEN = "7604381831:AAHfWkO8T-2vJb8hUfZ17uYn_Qp4N5oH6w8"
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+if not TELEGRAM_BOT_TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
 TELEGRAM_HDQT_GROUP_ID = "-1004401199553"
 TELEGRAM_HDQT_TOPIC_ID = 19
 

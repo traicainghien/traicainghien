@@ -20,7 +20,9 @@ from gemini_client import generate_content
 sys.stdout.reconfigure(encoding='utf-8')
 
 PAGE_ID = "1510006125521990"
-PAGE_ACCESS_TOKEN = "EAAgoZBziOULEBS3Jx3vkxk1vogIEOkBPj06ZBNFP3YEK7ZB8gvwHFDWZBifmZAbaakwthwt8IPwTr8CXEWWIZC15k4yyNZBWDZCdRUFdZCkMIkdgPBIX7hY2f5OyOQCxfjAfNB194ZCRbf7vClwDjos49xYenFyJcKDy4V86P2xeBu4qt4b8agCNZANcIbYwSGNApfA8UWbaLmBJABgABLz0xqD"
+PAGE_ACCESS_TOKEN = os.environ.get("FB_PAGE_ACCESS_TOKEN") or os.environ.get("FB_PAGE_TOKEN", "")
+if not PAGE_ACCESS_TOKEN:
+    raise RuntimeError("FB_PAGE_ACCESS_TOKEN or FB_PAGE_TOKEN is required")
 HISTORY_FILE = os.path.join(ROOT_DIR, "ttcuc_quote_history.json")
 
 def load_history():
@@ -417,7 +419,7 @@ def publish_quote_flow(force_slot=None):
         
         comments_list = [
             first_comment,
-            "🌿 Ghé thăm trang chính Trại Cai Nghiện để đọc thêm các bài viết chuyên sâu về khoa học hành vi, thói quen và cách làm chủ sự chú ý: https://facebook.com/traicainghien",
+            "🌿 Ghé thăm trang chính Trại Cai Nghiện để đọc thêm các bài viết chuyên sâu về khoa học hành vi, thói quen và cách làm chủ sự chú ý: https://www.facebook.com/traicainghienvn2026",
             "📢 Tham gia cùng chúng mình tại Kênh Telegram để nhận bản tin tâm lý học và những lời nhắc dịu dàng mỗi sáng: https://t.me/traicainghiendaily"
         ]
 

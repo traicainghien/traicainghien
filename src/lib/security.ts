@@ -5,6 +5,15 @@ type SignedEnvelope<T> = {
   data: T;
 };
 
+export class RequestBodyTooLargeError extends Error {
+  readonly status = 413;
+
+  constructor() {
+    super('Request body too large');
+    this.name = 'RequestBodyTooLargeError';
+  }
+}
+
 function encode(value: unknown): string {
   return Buffer.from(JSON.stringify(value), 'utf8').toString('base64url');
 }
@@ -23,6 +32,26 @@ export function requireSecret(name: string): string {
     throw new Error(`Missing required environment secret: ${name}`);
   }
   return value;
+}
+
+export function getClientIp(request: Request): string {
+  const realIp = request.headers.get('x-real-ip')?.trim();
+  if (realIp && /^[A-Fa-f0-9:.]+$/.test(realIp)) return realIp;
+
+  const forwarded = request.headers.get('x-forwarded-for');
+  const nearestProxyIp = forwarded?.split(',').map((value) => value.trim()).filter(Boolean).at(-1);
+  if (nearestProxyIp && /^[A-Fa-f0-9:.]+$/.test(nearestProxyIp)) return nearestProxyIp;
+
+  return 'unknown';
+}
+
+export async function readJsonBody<T>(request: Request, maxBytes = 32 * 1024): Promise<T> {
+  const declaredLength = Number(request.headers.get('content-length') || 0);
+  if (declaredLength > maxBytes) throw new RequestBodyTooLargeError();
+
+  const raw = await request.text();
+  if (Buffer.byteLength(raw, 'utf8') > maxBytes) throw new RequestBodyTooLargeError();
+  return JSON.parse(raw) as T;
 }
 
 export function isAuthorizedRequest(

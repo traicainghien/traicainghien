@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyStoredOtp } from '@/lib/courseOtpStorage';
 import { saveCourseLead } from '@/lib/courseLeadsStorage';
-import { createSignedToken, requireSecret } from '@/lib/security';
+import { createSignedToken, readJsonBody, requireSecret, RequestBodyTooLargeError, getClientIp } from '@/lib/security';
 
 const ALLOWED_COURSE_SLUGS = new Set(['7-ngay-tap-trung', '25-ngay-thoi-quen']);
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const body = await readJsonBody<{ email?: unknown; courseSlug?: string; otpCode?: string }>(request, 8 * 1024);
     const { email, courseSlug, otpCode } = body;
 
     if (typeof email !== 'string' || typeof otpCode !== 'string' || !email || !otpCode) {
@@ -37,8 +37,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Capture IP
-    const forwardedFor = request.headers.get('x-forwarded-for');
-    const ip = forwardedFor ? forwardedFor.split(',')[0].trim() : '127.0.0.1';
+    const ip = getClientIp(request);
 
     // Save Verified Lead
     await saveCourseLead({
@@ -73,6 +72,9 @@ export async function POST(request: NextRequest) {
     return response;
   } catch (err: any) {
     console.error('[OTP Verify Error]', err);
+    if (err instanceof RequestBodyTooLargeError) {
+      return NextResponse.json({ success: false, error: 'Dá»¯ liá»‡u gá»­i lÃªn quÃ¡ lá»›n.' }, { status: 413 });
+    }
     return NextResponse.json(
       { success: false, error: 'Lỗi xác thực hệ thống. Vui lòng thử lại.' },
       { status: 500 }

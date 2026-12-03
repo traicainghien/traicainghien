@@ -17,7 +17,9 @@ if BASE_DIR not in sys.path:
 from scripts.gemini_client import generate_content
 
 HISTORY_FILE = os.path.join(BASE_DIR, "scripts", "daily_news_history.json")
-BOT_TOKEN = "9249970693:AAFnHi-ZCx7N576orPkdMqapeRLWfHQLH6Q"
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+if not BOT_TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
 CHANNEL_ID = "-1004488309634"  # @traicainghiendaily
 
 INTERNATIONAL_SOURCES = [
@@ -307,7 +309,7 @@ Hãy trả về định dạng JSON thuần túy (không code block markdown) v�
             f"📖 <b>Nguồn:</b> {article.get('source_name', 'Psychology Today')}\n\n"
             "======\n"
             "🌿 <b>Trại Cai Nghiện — Trở về phiên bản tốt nhất của bạn</b>\n"
-            '<a href="https://traicainghien.com">Website</a> | <a href="https://traicainghien.com/trac-nghiem">Trắc nghiệm</a> | <a href="https://facebook.com/traicainghien">Fanpage</a>'
+            '<a href="https://traicainghien.com">Website</a> | <a href="https://traicainghien.com/trac-nghiem">Trắc nghiệm</a> | <a href="https://www.facebook.com/traicainghienvn2026">Fanpage</a>'
         )
 
     clean_json = re.sub(r"^```json\s*", "", generated_text.strip(), flags=re.MULTILINE)
@@ -337,7 +339,7 @@ Hãy trả về định dạng JSON thuần túy (không code block markdown) v�
         f"📖 <b>Nguồn:</b> {source_label}\n\n"
         "======\n"
         "🌿 <b>Trại Cai Nghiện — Trở về phiên bản tốt nhất của bạn</b>\n"
-        '<a href="https://traicainghien.com">Website</a> | <a href="https://traicainghien.com/trac-nghiem">Trắc nghiệm</a> | <a href="https://facebook.com/traicainghien">Fanpage</a>'
+        '<a href="https://traicainghien.com">Website</a> | <a href="https://traicainghien.com/trac-nghiem">Trắc nghiệm</a> | <a href="https://www.facebook.com/traicainghienvn2026">Fanpage</a>'
     )
 
     caption = header + body
@@ -369,7 +371,7 @@ Hãy trả về định dạng JSON thuần túy (không code block markdown) v�
             f"📖 <b>Nguồn:</b> {source_label}\n\n"
             "======\n"
             "🌿 <b>Trại Cai Nghiện — Trở về phiên bản tốt nhất của bạn</b>\n"
-            '<a href="https://traicainghien.com">Website</a> | <a href="https://traicainghien.com/trac-nghiem">Trắc nghiệm</a> | <a href="https://facebook.com/traicainghien">Fanpage</a>'
+            '<a href="https://traicainghien.com">Website</a> | <a href="https://traicainghien.com/trac-nghiem">Trắc nghiệm</a> | <a href="https://www.facebook.com/traicainghienvn2026">Fanpage</a>'
         )
         caption = header + body
 

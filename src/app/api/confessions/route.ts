@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getApprovedConfessions, createConfession } from '@/lib/confessionsStorage';
 import { ConfessionSubmission, MoodTag, Confession } from '@/types/confession';
-import { createSignedToken, requireSecret } from '@/lib/security';
+import { createSignedToken, getClientIp, readJsonBody, requireSecret, RequestBodyTooLargeError } from '@/lib/security';
 
 const HDQT_GROUP_ID = process.env.TELEGRAM_HDQT_GROUP_ID || '-1004401199553';
 const HDQT_TOPIC_ID = process.env.TELEGRAM_HDQT_TOPIC_ID || '19';
@@ -118,7 +118,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const body: ConfessionSubmission = await request.json();
+    const body: ConfessionSubmission = await readJsonBody<ConfessionSubmission>(request);
 
     if (!body.content || body.content.trim().length < 10) {
       return NextResponse.json(
@@ -131,8 +131,7 @@ export async function POST(request: NextRequest) {
       body.moodTag = 'xao_nhang';
     }
 
-    const forwarded = request.headers.get('x-forwarded-for');
-    const ip = forwarded ? forwarded.split(',')[0].trim() : '127.0.0.1';
+    const ip = getClientIp(request);
 
     // Sinh lời hồi đáp tự trắc ẩn từ Mây
     const aiReply = generateCompassionReply(body.moodTag);
@@ -159,6 +158,9 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error('Error creating confession:', error);
+    if (error instanceof RequestBodyTooLargeError) {
+      return NextResponse.json({ success: false, message: 'Ná»™i dung gá»­i lÃªn quÃ¡ lá»›n.' }, { status: 413 });
+    }
     return NextResponse.json(
       {
         success: false,

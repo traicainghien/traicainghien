@@ -9,6 +9,10 @@ Gom: cron 0 10,21 | timeout 300000 | jsonBody dung JSON.stringify | bao cao co t
 import json
 import os
 
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+if not BOT_TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
+
 WORKFLOW_JSON = r'''
 {
   "id": "Lj3wvfAe0CEqnWbQ",
@@ -84,7 +88,7 @@ WORKFLOW_JSON = r'''
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.telegram.org/bot9249970693:AAFnHi-ZCx7N576orPkdMqapeRLWfHQLH6Q/sendMessage",
+        "url": "https://api.telegram.org/bot__TELEGRAM_BOT_TOKEN__/sendMessage",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ chat_id: $json.chat_id, text: $json.text, parse_mode: 'HTML' }) }}",
@@ -153,7 +157,7 @@ WORKFLOW_JSON = r'''
 }
 '''
 
-workflow = json.loads(WORKFLOW_JSON)
+workflow = json.loads(WORKFLOW_JSON.replace("__TELEGRAM_BOT_TOKEN__", BOT_TOKEN))
 
 OUT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "flow_03_n8n.json")
 

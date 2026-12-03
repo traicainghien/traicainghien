@@ -73,7 +73,7 @@
       {
         "parameters": {
           "method": "POST",
-          "url": "https://api.telegram.org/bot9249970693:AAFnHi-ZCx7N576orPkdMqapeRLWfHQLH6Q/sendMessage",
+          "url": "https://api.telegram.org/bot__TELEGRAM_BOT_TOKEN__/sendMessage",
           "sendBody": true,
           "specifyBody": "json",
           "jsonBody": "={{ JSON.stringify({ chat_id: $json.chat_id, text: $json.text, parse_mode: 'HTML' }) }}",

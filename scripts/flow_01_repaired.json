@@ -166,7 +166,7 @@
       {
         "parameters": {
           "method": "POST",
-          "url": "https://api.telegram.org/bot9249970693:AAFnHi-ZCx7N576orPkdMqapeRLWfHQLH6Q/sendPhoto",
+          "url": "https://api.telegram.org/bot__TELEGRAM_BOT_TOKEN__/sendPhoto",
           "sendBody": true,
           "bodyParameters": {
             "parameters": [

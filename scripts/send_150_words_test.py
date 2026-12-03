@@ -4,10 +4,13 @@ import json
 import re
 import html
 import sys
+import os
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-BOT_TOKEN = "9249970693:AAFnHi-ZCx7N576orPkdMqapeRLWfHQLH6Q"
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+if not BOT_TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
 CHANNEL_ID = "-1004488309634" # @traicainghiendaily
 
 photo_url = "https://cdn2.psychologytoday.com/assets/styles/manual_crop_1_91_1_1528x800/public/field_blog_entry_images/2026-11/k_michels-malaysia-10445550.jpg?itok=Vxqou15Q"

@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -7,7 +8,9 @@ OUTPUT_FILE = ROOT / "flow_01_repaired.json"
 WORKFLOW_ID = "wWXJoMhbchKzrkqr"
 WORKFLOW_NAME = "Trại Cai Nghiện Daily - Tự Động Hóa Tin Tức Tâm Lý"
 
-BOT_TOKEN = "9249970693:AAFnHi-ZCx7N576orPkdMqapeRLWfHQLH6Q"
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+if not BOT_TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
 CHANNEL_ID = "-1004488309634"
 
 DEDUP_CODE = r"""

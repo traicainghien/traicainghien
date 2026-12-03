@@ -14,7 +14,7 @@ test('privileged routes do not contain credential fallbacks', () => {
 
   for (const file of files) {
     const source = read(file);
-    assert.doesNotMatch(source, /tcn-mod-secret-2026|tcn-secret-key-2026|traicainghien2026|9249970693:/, file);
+    assert.doesNotMatch(source, /(?:TELEGRAM_BOT_TOKEN|MODERATION_SECRET)\s*=\s*["'][^"']+["']/, file);
   }
 });
 
@@ -26,4 +26,10 @@ test('task log reads and course lead exports require server-side authorization',
   assert.match(tasks, /if \(!isAuthorizedRequest\(/);
   assert.match(leads, /requireSecret\(/);
   assert.doesNotMatch(leads, /searchParams\.get\(['"]secret['"]\)/);
+});
+
+test('internal schedule route requires server-side authorization', () => {
+  const schedule = read('src/app/api/tasks/schedule/route.ts');
+  assert.match(schedule, /requireSecret\(['"]MODERATION_SECRET['"]\)/);
+  assert.match(schedule, /isAuthorizedRequest\(/);
 });

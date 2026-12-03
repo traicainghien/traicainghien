@@ -40,11 +40,15 @@ def get_env_variable(var_name):
                 pass
     return ""
 
-BOT_TOKEN = get_env_variable("TELEGRAM_BOT_TOKEN") or "9249970693:AAFnHi-ZCx7N576orPkdMqapeRLWfHQLH6Q"
+BOT_TOKEN = get_env_variable("TELEGRAM_BOT_TOKEN")
+if not BOT_TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
 ADMIN_CHAT_ID = get_env_variable("TELEGRAM_ADMIN_CHAT_ID") or "488901419"
 HDQT_GROUP_CHAT_ID = get_env_variable("TELEGRAM_HDQT_GROUP_ID") or "-1004401199553"
 HDQT_TOPIC_THREAD_ID = int(get_env_variable("TELEGRAM_HDQT_TOPIC_ID") or 19)
-MOD_SECRET = get_env_variable("MODERATION_SECRET") or "tcn-mod-secret-2026"
+MOD_SECRET = get_env_variable("MODERATION_SECRET")
+if not MOD_SECRET:
+    raise RuntimeError("MODERATION_SECRET is required")
 SITE_URL = get_env_variable("NEXT_PUBLIC_SITE_URL") or "https://www.traicainghien.com"
 
 # Đường dẫn thư mục Hermes trên máy cá nhân của Bố (nếu có trên môi trường local)

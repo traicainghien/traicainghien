@@ -30,13 +30,17 @@ sys.path.append(os.path.join(ROOT_DIR, "scripts"))
 from gemini_client import generate_content
 
 PAGE_ID = "1232949796570940"
-ACCESS_TOKEN = os.environ.get("FB_PAGE_TOKEN") or "EAAgoZBziOULEBS2m26aZCCjri7654NsjaAomxRUvwIdg8fDGALUu9tRbZBhI2kXQrmVqocDjCne3WeRaOZApZB4fcgcb5Iqo2iMSsBtOjjZBZAFjdCaO9ng3VpcgqvCWEh5LZCZBE6JTBzvU3iGx9eDkptX1ZBQZAl32nH7N3TsF3I4fOUTZC4MqGI4yyh0j1OAhA5CwuoVt6xe4oM8fSpwdoSpB"
+ACCESS_TOKEN = os.environ.get("FB_PAGE_TOKEN") or os.environ.get("FB_PAGE_ACCESS_TOKEN", "")
+if not ACCESS_TOKEN:
+    raise RuntimeError("FB_PAGE_TOKEN or FB_PAGE_ACCESS_TOKEN is required")
 
 HISTORY_FILE = os.path.join(ROOT_DIR, "scripts", "tcn_behavior_history.json")
 ARTICLES_TS_FILE = os.path.join(ROOT_DIR, "src", "data", "articles.ts")
 
 # Telegram config
-TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or "9249970693:AAFnHi-ZCx7N576orPkdMqapeRLWfHQLH6Q"
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+if not TELEGRAM_BOT_TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
 TELEGRAM_ADMIN_CHAT_ID = os.environ.get("TELEGRAM_ADMIN_CHAT_ID") or "488901419"
 TELEGRAM_HDQT_GROUP_ID = os.environ.get("TELEGRAM_HDQT_GROUP_ID") or "-1004401199553"
 TELEGRAM_HDQT_TOPIC_ID = int(os.environ.get("TELEGRAM_HDQT_TOPIC_ID") or 19)
@@ -55,10 +59,8 @@ def notify_telegram(message: str):
                             break
             if bot_token:
                 break
-    bot_token = bot_token or "9249970693:AAFnHi-ZCx7N576orPkdMqapeRLWfHQLH6Q"
     if not bot_token:
-        print("[Telegram] No bot token configured, skipping Telegram notification.")
-        return
+        raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
 
     url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
     payload = {

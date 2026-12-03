@@ -23,3 +23,14 @@ test('GitHub Actions validates the production quality gates', () => {
   assert.match(workflow, /npx tsc --noEmit/);
   assert.match(workflow, /npm run build/);
 });
+
+test('security hardening is declared in Next and CI configuration', () => {
+  const nextConfig = read('next.config.mjs');
+  const workflow = fs.readFileSync('.github/workflows/quality.yml', 'utf8');
+
+  assert.match(nextConfig, /async headers\(\)/);
+  assert.match(nextConfig, /Strict-Transport-Security/);
+  assert.match(nextConfig, /Content-Security-Policy/);
+  assert.match(workflow, /REQUIRE_VISUAL_AUDIT:\s*['"]?1/);
+  assert.match(workflow, /pillow/i);
+});

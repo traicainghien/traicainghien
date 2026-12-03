@@ -25,7 +25,9 @@ if sys.stdout.encoding != 'utf-8':
 ROOT_DIR = "/root/traicainghien" if os.path.exists("/root/traicainghien") else os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(os.path.join(ROOT_DIR, "scripts"))
 
-BOT_TOKEN = "9249970693:AAFnHi-ZCx7N576orPkdMqapeRLWfHQLH6Q"
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+if not BOT_TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
 CHANNEL_ID = "-1004488309634" # @traicainghiendaily
 PAGE_ID = "1232949796570940" # Fanpage Trại Cai Nghiện
 
@@ -45,7 +47,7 @@ if not FB_PAGE_TOKEN:
             break
 
 if not FB_PAGE_TOKEN:
-    FB_PAGE_TOKEN = "EAAYJubTf5xMBS6EMJZBkxFwB7IWqtiH7DKMFEeeBIakLUjaiMcG2CBWF9iYHcF6tMiGrF1O7x7zdmmgGgnZAfZCHbe2yzUvHnArSD6VRcmqnWTwLu7TuEyoOgNK89jawQSvjSZC2wJ0vBkyeh26jcMGG5ZBn8Q0jIER77vhZBXVbxAkeZAJ6hfjY6V03ZBSrLrwysl4ZCTH86"
+    raise RuntimeError("FB_PAGE_ACCESS_TOKEN or FB_PAGE_TOKEN is required")
 
 BEDTIME_QUOTES = [
     "Cả ngày bạn đã cố gắng nhiều rồi. Đêm nay, hãy trả lại sự bình yên trọn vẹn cho chiếc giường của bạn.",

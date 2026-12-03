@@ -27,6 +27,8 @@ def get_env_variable(var_name):
     return ""
 
 BOT_TOKEN = get_env_variable("TELEGRAM_BOT_TOKEN")
+if not BOT_TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
 CHANNEL_ID = get_env_variable("TELEGRAM_CHANNEL_ID") or "-1004488309634"
 PAGE_ID = get_env_variable("FB_PAGE_ID") or "1232949796570940"
 
