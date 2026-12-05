@@ -15,11 +15,11 @@ export async function GET(request: NextRequest) {
     if (all) {
       return NextResponse.json({
         success: true,
-        data: getAllTaskLogs(),
+        data: await getAllTaskLogs(),
       });
     }
 
-    const summary = getTodayTasksSummary();
+    const summary = await getTodayTasksSummary();
 
     if (format === 'md' || format === 'text') {
       let md = `# 📊 BÁO CÁO CÁC TASK N8N TRẠI CAI NGHIỆN • ${summary.date}\n\n`;
@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const recorded = recordTaskExecution({
+    const recorded = await recordTaskExecution({
       timeStr: body.timeStr || body.time,
       task: body.task,
       channel: body.channel || 'Hệ thống tự động',

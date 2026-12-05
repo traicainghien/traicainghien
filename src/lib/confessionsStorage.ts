@@ -3,6 +3,7 @@ import path from 'path';
 import os from 'os';
 import crypto from 'crypto';
 import { Confession, ConfessionSubmission, ContactLead, ReactionRecord, ReactionType, MoodTag } from '@/types/confession';
+import { getDatabase, ensureDatabaseSchema } from './db';
 
 // Global in-memory cache singletons to guarantee instant availability across serverless turns
 declare global {
@@ -139,6 +140,24 @@ const SEED_CONFESSIONS: Confession[] = [
   },
 ];
 
+async function readRuntimeDocument<T>(key: string, fallback: T): Promise<T> {
+  const db = getDatabase();
+  if (!db) return fallback;
+  await ensureDatabaseSchema();
+  const rows = await db`SELECT payload FROM runtime_documents WHERE key = ${key}`;
+  const row = (rows as unknown as Array<{ payload: T }>)[0];
+  if (row) return row.payload;
+  await db`INSERT INTO runtime_documents (key, payload) VALUES (${key}, ${JSON.stringify(fallback)}::jsonb) ON CONFLICT (key) DO NOTHING`;
+  return fallback;
+}
+
+async function writeRuntimeDocument<T>(key: string, payload: T): Promise<void> {
+  const db = getDatabase();
+  if (!db) return;
+  await ensureDatabaseSchema();
+  await db`INSERT INTO runtime_documents (key, payload, updated_at) VALUES (${key}, ${JSON.stringify(payload)}::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()`;
+}
+
 function readJsonSafely<T>(filename: string, defaultValue: T): T {
   const filePath = getFilePath(filename);
   const bundledPath = getBundledFilePath(filename);
@@ -243,6 +262,12 @@ export function generateSlug(content: string): string {
 
 export async function getApprovedConfessions(mood?: string): Promise<Confession[]> {
   try {
+    if (getDatabase()) {
+      const all = await readRuntimeDocument<Confession[]>('confessions', SEED_CONFESSIONS);
+      const approved = all.filter((c) => c.status === 'approved' && c.isPublic);
+      const filtered = mood && mood !== 'all' ? approved.filter((c) => c.moodTag === mood) : approved;
+      return filtered.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    }
     const all = getConfessionsList();
     const approved = all.filter((c) => c.status === 'approved' && c.isPublic);
 
@@ -260,6 +285,10 @@ export async function getApprovedConfessions(mood?: string): Promise<Confession[
 
 export async function getConfessionById(id: string): Promise<Confession | null> {
   try {
+    if (getDatabase()) {
+      const all = await readRuntimeDocument<Confession[]>('confessions', SEED_CONFESSIONS);
+      return all.find((c) => c.id === id) || null;
+    }
     const all = getConfessionsList();
     return all.find((c) => c.id === id) || null;
   } catch {
@@ -272,6 +301,21 @@ export async function createConfession(
   ip: string,
   aiReply?: string
 ): Promise<{ confession: Confession; leadSaved: boolean }> {
+  if (getDatabase()) {
+    const all = await readRuntimeDocument<Confession[]>('confessions', SEED_CONFESSIONS);
+    const colors: Array<'yellow' | 'mint' | 'rose' | 'blue' | 'lavender'> = ['yellow', 'mint', 'rose', 'blue', 'lavender'];
+    const newConfession: Confession = { id: `cf-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`, slug: generateSlug(data.content), moodTag: data.moodTag, content: data.content.trim(), createdAt: new Date().toISOString(), isPublic: data.isPublic, status: 'pending', aiCompassionReply: aiReply || 'Cảm ơn bạn đã dũng cảm thành thật với chính mình. Hãy thở một hơi thật sâu và đón nhận bản thân trọn vẹn nhé.', reactions: { feel_you: 1, hug: 1, not_alone: 1 }, cardColorTheme: colors[Math.floor(Math.random() * colors.length)] };
+    all.unshift(newConfession);
+    await writeRuntimeDocument('confessions', all);
+    let leadSaved = false;
+    if (data.email && data.email.includes('@')) {
+      const contacts = await readRuntimeDocument<ContactLead[]>('confession_contacts', []);
+      const cleanEmail = data.email.trim().toLowerCase(); const existing = contacts.find((c) => c.email === cleanEmail);
+      if (existing) { if (!existing.tags.includes('LEAD_GOC_TAM_SU')) existing.tags.push('LEAD_GOC_TAM_SU'); } else contacts.push({ id: `lead-${Date.now()}`, email: cleanEmail, source: 'goc_tam_su', tags: ['LEAD_GOC_TAM_SU', `MOOD_${data.moodTag.toUpperCase()}`], createdAt: new Date().toISOString(), metadata: { wantHealingLetter: !!data.wantHealingLetter, firstConfessionId: newConfession.id } });
+      await writeRuntimeDocument('confession_contacts', contacts); leadSaved = true;
+    }
+    return { confession: newConfession, leadSaved };
+  }
   const all = getConfessionsList();
 
   const colors: Array<'yellow' | 'mint' | 'rose' | 'blue' | 'lavender'> = [
@@ -343,6 +387,14 @@ export async function addReaction(
   type: ReactionType,
   ip: string
 ): Promise<{ success: boolean; counts: Record<ReactionType, number>; message?: string }> {
+  if (getDatabase()) {
+    const all = await readRuntimeDocument<Confession[]>('confessions', SEED_CONFESSIONS); const target = all.find((c) => c.id === id);
+    if (!target) return { success: false, counts: { feel_you: 0, hug: 0, not_alone: 0 }, message: 'Không tìm thấy bài viết' };
+    const hashedIp = hashIp(ip); const reactions = await readRuntimeDocument<ReactionRecord[]>('confession_reactions', []);
+    if (reactions.some((r) => r.confessionId === id && r.reactionType === type && r.ipHash === hashedIp)) return { success: true, counts: target.reactions, message: 'Bạn đã gửi cảm xúc này rồi' };
+    target.reactions[type] = (target.reactions[type] || 0) + 1; reactions.push({ confessionId: id, reactionType: type, ipHash: hashedIp, createdAt: new Date().toISOString() });
+    await writeRuntimeDocument('confessions', all); await writeRuntimeDocument('confession_reactions', reactions); return { success: true, counts: target.reactions };
+  }
   const all = getConfessionsList();
   const target = all.find((c) => c.id === id);
 
@@ -381,6 +433,12 @@ export async function moderateConfession(
   reviewer: string,
   fallbackData?: Partial<Confession>
 ): Promise<Confession | null> {
+  if (getDatabase()) {
+    const all = await readRuntimeDocument<Confession[]>('confessions', SEED_CONFESSIONS); let target = all.find((c) => c.id === id);
+    if (action === 'delete') { if (!target) return null; await writeRuntimeDocument('confessions', all.filter((c) => c.id !== id)); return target; }
+    if (!target && fallbackData?.content) { target = { id, slug: fallbackData.slug || generateSlug(fallbackData.content), moodTag: fallbackData.moodTag || 'xao_nhang', content: fallbackData.content, createdAt: fallbackData.createdAt || new Date().toISOString(), isPublic: true, status: action === 'approve' ? 'approved' : 'rejected', approvedAt: new Date().toISOString(), approvedBy: reviewer, aiCompassionReply: fallbackData.aiCompassionReply || '', reactions: fallbackData.reactions || { feel_you: 1, hug: 1, not_alone: 1 }, cardColorTheme: fallbackData.cardColorTheme || 'yellow' }; all.unshift(target); await writeRuntimeDocument('confessions', all); return target; }
+    if (!target) return null; target.status = action === 'approve' ? 'approved' : 'rejected'; target.approvedAt = new Date().toISOString(); target.approvedBy = reviewer; await writeRuntimeDocument('confessions', all); return target;
+  }
   const all = getConfessionsList();
   let target = all.find((c) => c.id === id);
 

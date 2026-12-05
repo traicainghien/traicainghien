@@ -9,12 +9,53 @@ from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
 import subprocess
 import urllib.parse
+import urllib.request
 import os
 import sys
 import time
 
 PORT = 5005
 BIND_HOST = "0.0.0.0"
+
+
+def send_flow03_report(body):
+    """Send the Flow 03 report with the server-side Telegram secret."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token:
+        return {"ok": False, "error": "TELEGRAM_BOT_TOKEN is not configured"}, 500
+
+    chat_id = str(body.get("chat_id", "")).strip()
+    allowed_chat_ids = {
+        value.strip()
+        for value in (
+            os.environ.get("TELEGRAM_ADMIN_CHAT_ID", ""),
+            os.environ.get("TELEGRAM_HDQT_GROUP_ID", ""),
+        )
+        if value.strip()
+    }
+    if not chat_id or chat_id not in allowed_chat_ids:
+        return {"ok": False, "error": "chat_id is not an allowed project report destination"}, 403
+
+    payload = {
+        "chat_id": chat_id,
+        "text": str(body.get("text", ""))[:4096],
+        "parse_mode": "HTML",
+    }
+    topic_id = str(body.get("message_thread_id", "")).strip()
+    if topic_id.isdigit():
+        payload["message_thread_id"] = int(topic_id)
+
+    request = urllib.request.Request(
+        f"https://api.telegram.org/bot{token}/sendMessage",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "User-Agent": "TraiCaiNghienPublisher/1.0"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            telegram_response = json.loads(response.read().decode("utf-8"))
+        return telegram_response, 200 if telegram_response.get("ok") else 502
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}, 502
 
 
 def run_subprocess_with_retry(cmd, cwd="/root/traicainghien", timeout=180, max_retries=3, delay=10):
@@ -102,6 +143,15 @@ class PublisherHandler(BaseHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(json.dumps({"status": "error", "error": str(e)}).encode("utf-8"))
                 return
+
+        # Flow 03 report: keep Telegram credentials server-side, never in n8n JSON.
+        elif parsed_url.path == "/flow03-report":
+            response_data, status_code = send_flow03_report(body)
+            self.send_response(status_code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(response_data, ensure_ascii=False).encode("utf-8"))
+            return
 
         # 2. Luồng Trạm Tích Cực (Quote Động Lực Facebook 10h00, 14h30 & 21h00) - Auto-Retry
         elif parsed_url.path == "/tram-tich-cuc":

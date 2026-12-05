@@ -1,0 +1,16 @@
+[Unit]
+Description=Trai Cai Nghien Publisher Bridge Service for n8n
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/traicainghien
+EnvironmentFile=-/root/traicainghien/.env.local
+UMask=0077
+ExecStart=/usr/bin/python3 /root/traicainghien/scripts/publisher_bridge_service.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
