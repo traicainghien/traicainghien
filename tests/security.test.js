@@ -78,3 +78,13 @@ test('public request helpers bound body size and normalize proxy IPs', async () 
   });
   await assert.rejects(() => readJsonBody(oversized, 10), /Request body too large/);
 });
+
+test('CSP uses request-scoped script nonces instead of unsafe inline scripts', () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const nextConfig = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');
+  const middleware = fs.readFileSync(path.join(root, 'src', 'middleware.ts'), 'utf8');
+  const layout = fs.readFileSync(path.join(root, 'src', 'app', 'layout.tsx'), 'utf8');
+  assert.doesNotMatch(nextConfig, /script-src[^;]*'unsafe-inline'/);
+  assert.match(middleware, /nonce-/);
+  assert.match(layout, /nonce=/);
+});

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { articles } from "@/data/articles";
 import { ArrowLeft, Clock, Calendar, Sparkles, CheckCircle2 } from "lucide-react";
@@ -319,6 +320,7 @@ export default async function ArticleDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   const { slug } = await params;
   const article = articles.find((a) => a.slug === slug);
 
@@ -383,6 +385,7 @@ export default async function ArticleDetailPage({
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
+        nonce={nonce}
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       
