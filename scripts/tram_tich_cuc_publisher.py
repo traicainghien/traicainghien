@@ -209,7 +209,7 @@ Hãy chuyển hóa thành JSON format với cấu trúc:
 {{
   "quote_vn": "Câu châm ngôn VĂN XUÔI sâu sắc (25-45 từ, KHÔNG PHẢI THƠ). Ngắt 2-4 dòng bằng dấu \\n tự nhiên để in lên ảnh thẻ vuông 1080x1080.",
   "caption": "Bài viết đi kèm 3-4 đoạn văn xuôi sâu sắc, liên hệ đời thực, truyền cảm hứng sống tích cực, có lời chúc ấm áp và hashtag #TramTichCuc #TraiCaiNghien #SongCoChuDich #YeuCuocSong #SongOThucTai",
-  "comment": "Bình luận đầu tiên dịu dàng, khéo léo dẫn link về cẩm nang và bài viết chữa lành tại https://www.traicainghien.com/bai-viet"
+  "comment": "Bình luận đầu tiên dịu dàng, khéo léo dẫn link về cẩm nang và bài viết chữa lành tại https://traicainghien.com/bai-viet"
 }}
 Chỉ trả về JSON thuần túy, không có code blocks markdown ```json.
 """

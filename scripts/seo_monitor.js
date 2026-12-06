@@ -144,7 +144,7 @@ async function main() {
   const pageData = await getSearchAnalytics(token, 28, 'page');
   if (pageData.rows && pageData.rows.length > 0) {
     console.table(pageData.rows.map(r => ({
-      'Đường dẫn URL': r.keys[0].replace('https://www.traicainghien.com', ''),
+      'Đường dẫn URL': r.keys[0].replace('https://traicainghien.com', ''),
       'Lượt hiển thị': r.impressions,
       'Lượt click': r.clicks,
       'Vị trí TB': r.position.toFixed(1)

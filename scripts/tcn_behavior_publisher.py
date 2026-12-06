@@ -221,7 +221,7 @@ Dựa vào bài viết chuyên sâu trên website sau đây:
 - Tiêu đề: {article['title']}
 - Trích đoạn: {article['excerpt']}
 - Nội dung tóm tắt: {article['content'][:1500] if article.get('content') else article['excerpt']}
-- Đường dẫn đọc bài: https://www.traicainghien.com/bai-viet/{article['slug']}
+- Đường dẫn đọc bài: https://traicainghien.com/bai-viet/{article['slug']}
 
 Yêu cầu định dạng theo đúng phong cách viral của Page 'Khoa Học Hành Vi':
 1. hook_lines: Danh sách 2 đến 3 dòng chữ ngắn gọn, gây tò mò tột độ (Curiosity Gap) hoặc nghịch lý hành vi để in lên ảnh (ví dụ: 'Vì sao bộ não khiến bạn kiệt sức / dù cả ngày chưa hoàn thành nổi / một việc gì ra hồn?'). Tối đa 8-10 từ mỗi dòng.
@@ -229,7 +229,7 @@ Yêu cầu định dạng theo đúng phong cách viral của Page 'Khoa Học H
 3. comment_1: Tiêu đề in hoa + Cơ chế sinh học thần kinh (neuroscience / dopamine receptors / prefrontal cortex / ego depletion...) giải thích sâu sắc nguyên nhân gốc rễ.
 4. comment_2: Bẫy tâm lý hành vi đời thực (vì sao chúng ta mắc kẹt, thấu cảm, không phán xét).
 5. comment_3: 3 bước hành động vi mô 1% làm được ngay (Kaizen / Atomic Habits / ma sát môi trường).
-6. comment_4: CTA điều hướng đọc bài đầy đủ kèm link https://www.traicainghien.com/bai-viet/{article['slug']}
+6. comment_4: CTA điều hướng đọc bài đầy đủ kèm link https://traicainghien.com/bai-viet/{article['slug']}
 
 Trả về DUY NHẤT một khối JSON hợp lệ theo cấu trúc sau (không kèm markdown ngoài khối json):
 {{
@@ -367,7 +367,7 @@ def main():
             channel="🧠 Fanpage Facebook Trại Cai Nghiện",
             post_url=fb_result['permalink'],
             title=target_article['title'],
-            extra_info=f"Hook: {' / '.join(hook_lines)} | Web: https://www.traicainghien.com/bai-viet/{target_article['slug']}"
+            extra_info=f"Hook: {' / '.join(hook_lines)} | Web: https://traicainghien.com/bai-viet/{target_article['slug']}"
         )
         print("[Telegram] Notification sent to Bố and HĐQT Topic 19.")
     except Exception as e:

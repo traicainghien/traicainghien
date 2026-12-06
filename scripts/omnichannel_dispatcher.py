@@ -245,7 +245,7 @@ def run_omnichannel_pipeline(topic="focus"):
         notify_task_success(
             task_name="Đào YouTube 21 Kênh & Xuất Bản Website (15h00)",
             channel="🌐 Website traicainghien.com & Fanpage Trại Cai Nghiện",
-            post_url=f"https://www.traicainghien.com/bai-viet/{slug}",
+            post_url=f"https://traicainghien.com/bai-viet/{slug}",
             title=article_obj['title'],
             extra_info=f"Nguồn: [{video_data.get('channel', 'YouTube')}] {video_data.get('title')} | Kèm thumbnail Zen Watercolor độc bản & 3 bình luận seeding."
         )

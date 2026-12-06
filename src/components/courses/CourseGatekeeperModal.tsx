@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Mail, KeyRound, ArrowRight, ShieldCheck, RefreshCw, X, Sparkles, CheckCircle2 } from 'lucide-react';
+import { trackEvent } from '@/lib/analytics';
 
 interface CourseGatekeeperModalProps {
   isOpen: boolean;
@@ -45,6 +46,10 @@ export default function CourseGatekeeperModal({
       }, 100);
     }
   }, [step]);
+
+  useEffect(() => {
+    if (isOpen) trackEvent('course_gate_open', { course_slug: courseSlug });
+  }, [courseSlug, isOpen]);
 
   if (!isOpen) return null;
 
@@ -158,11 +163,14 @@ export default function CourseGatekeeperModal({
       const data = await res.json();
       if (!res.ok || !data.success) {
         setError(data.error || 'Mã xác thực không đúng hoặc đã hết hạn.');
+        trackEvent('course_otp_verified', { course_slug: courseSlug, outcome: 'error' });
       } else {
+        trackEvent('course_otp_verified', { course_slug: courseSlug, outcome: 'success' });
         onVerified(email.trim().toLowerCase());
         onClose();
       }
     } catch {
+      trackEvent('course_otp_verified', { course_slug: courseSlug, outcome: 'error' });
       setError('Lỗi kết nối khi xác thực. Vui lòng thử lại.');
     } finally {
       setLoading(false);

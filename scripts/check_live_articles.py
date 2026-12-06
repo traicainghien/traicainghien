@@ -3,7 +3,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 import urllib.request
 import re
 
-req = urllib.request.Request('https://www.traicainghien.com/bai-viet', headers={'User-Agent': 'Mozilla/5.0'})
+req = urllib.request.Request('https://traicainghien.com/bai-viet', headers={'User-Agent': 'Mozilla/5.0'})
 html = urllib.request.urlopen(req).read().decode('utf-8')
 
 slugs = set(re.findall(r'/bai-viet/([a-zA-Z0-9\-]+)', html))

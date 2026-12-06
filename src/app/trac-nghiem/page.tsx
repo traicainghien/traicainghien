@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { assessmentQuestions, calculateDetailedResult, DetailedResult } from "@/data/questions";
+import { trackEvent } from "@/lib/analytics";
 import {
   Sparkles,
   ArrowRight,
@@ -25,6 +26,13 @@ export default function TracNghiemPage() {
   const [isCompleted, setIsCompleted] = useState(false);
   const [result, setResult] = useState<DetailedResult | null>(null);
   const [copied, setCopied] = useState(false);
+  const quizStartedRef = useRef(false);
+
+  const handleStartQuiz = () => {
+    if (quizStartedRef.current) return;
+    quizStartedRef.current = true;
+    trackEvent("quiz_start", { outcome: "started" });
+  };
 
   const currentQ = assessmentQuestions[currentQuestionIndex];
   const progressPercent = Math.round(((currentQuestionIndex + 1) / assessmentQuestions.length) * 100);
@@ -48,6 +56,10 @@ export default function TracNghiemPage() {
     const calculated = calculateDetailedResult(answers);
     setResult(calculated);
     setIsCompleted(true);
+    trackEvent("quiz_complete", {
+      outcome: "completed",
+      score_bucket: calculated.level,
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -56,12 +68,13 @@ export default function TracNghiemPage() {
     setCurrentQuestionIndex(0);
     setIsCompleted(false);
     setResult(null);
+    quizStartedRef.current = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleCopyResult = () => {
     if (!result) return;
-    const textToCopy = `🌿 [TRẠI CAI NGHIỆN] Kết quả đo mức độ tập trung & xao nhãng số của tôi:\n• Điểm số: ${result.totalScore}/${result.maxScore} điểm (${result.percentage}% mức độ phân mảnh)\n• Trạng thái: ${result.archetype.name} (${result.archetype.tagline})\n• Đánh giá: ${result.title}\n👉 Tự đo mức độ tập trung của bạn tại: https://www.traicainghien.com/trac-nghiem`;
+    const textToCopy = `🌿 [TRẠI CAI NGHIỆN] Kết quả đo mức độ tập trung & xao nhãng số của tôi:\n• Điểm số: ${result.totalScore}/${result.maxScore} điểm (${result.percentage}% mức độ phân mảnh)\n• Trạng thái: ${result.archetype.name} (${result.archetype.tagline})\n• Đánh giá: ${result.title}\n👉 Tự đo mức độ tập trung của bạn tại: https://traicainghien.com/trac-nghiem`;
     navigator.clipboard.writeText(textToCopy);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
@@ -132,7 +145,10 @@ export default function TracNghiemPage() {
                 return (
                   <button
                     key={idx}
-                    onClick={() => handleSelectOption(opt.score)}
+                    onClick={() => {
+                      handleStartQuiz();
+                      handleSelectOption(opt.score);
+                    }}
                     className={`w-full text-left p-4 rounded-2xl border transition-all flex items-start gap-3.5 text-xs md:text-sm ${
                       isSelected
                         ? "border-[#3A5A40] bg-[#EBF0EC] text-[#2D312E] font-medium shadow-sm"

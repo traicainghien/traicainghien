@@ -13,6 +13,8 @@ test('article audit has an explicit optional visual-audit fallback', () => {
 test('lint is non-interactive and uses the ESLint CLI', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.scripts.lint, 'eslint .');
+  assert.match(pkg.scripts.build, /seo:audit/);
+  assert.match(pkg.scripts.build, /next build --webpack/);
 });
 
 test('GitHub Actions validates the production quality gates', () => {

@@ -7,11 +7,8 @@ import { getDatabase, ensureDatabaseSchema } from './db';
 
 // Global in-memory cache singletons to guarantee instant availability across serverless turns
 declare global {
-  // eslint-disable-next-line no-var
   var __tcn_confessions: Confession[] | undefined;
-  // eslint-disable-next-line no-var
   var __tcn_contacts: ContactLead[] | undefined;
-  // eslint-disable-next-line no-var
   var __tcn_reactions: ReactionRecord[] | undefined;
 }
 

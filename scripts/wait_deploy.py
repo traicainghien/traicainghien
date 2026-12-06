@@ -1,7 +1,7 @@
 import urllib.request
 import time
 
-url = "https://www.traicainghien.com/bai-viet/khi-chi-con-10-phan-tram-nang-luong-giao-an-cho-ngay-kiet-que"
+url = "https://traicainghien.com/bai-viet/khi-chi-con-10-phan-tram-nang-luong-giao-an-cho-ngay-kiet-que"
 print(f"Waiting for Vercel deployment on {url}...")
 
 for i in range(12):
