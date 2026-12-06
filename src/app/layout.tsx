@@ -23,6 +23,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: SITE_URL,
+  },
   title: "Trại Cai Nghiện — Làm chủ sự tập trung, sống có chủ đích",
   description: "Chúng tôi ở đây để cùng bạn đối diện và vượt qua xao nhãng số, giành lại quyền làm chủ tâm trí — làm chủ sự tập trung, sống có chủ đích.",
   keywords: ["trại cai nghiện", "sự tập trung", "làm chủ sự tập trung", "sống có chủ đích", "cai nghiện dopamine", "deep work", "trị não phân tâm", "sương mù não", "kaizen", "ikigai"],
