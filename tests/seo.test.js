@@ -47,4 +47,5 @@ test('SEO audit command exists and passes the current article graph', () => {
   assert.equal(packageJson.scripts['seo:audit'], 'node scripts/audit_seo.js');
   const output = execFileSync(process.execPath, ['scripts/audit_seo.js'], { encoding: 'utf8' });
   assert.match(output, /SEO_AUDIT_OK/);
+  assert.match(output, /warnings=0/);
 });
