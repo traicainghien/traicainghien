@@ -82,7 +82,7 @@ async function notifyUrl(token, url, type = 'URL_UPDATED') {
 
 async function fetchSitemapUrls() {
   return new Promise((resolve, reject) => {
-    https.get('https://www.traicainghien.com/sitemap.xml', (res) => {
+    https.get('https://traicainghien.com/sitemap.xml', (res) => {
       let xml = '';
       res.on('data', chunk => xml += chunk);
       res.on('end', () => {

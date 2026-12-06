@@ -74,7 +74,7 @@ export default function TracNghiemPage() {
 
   const handleCopyResult = () => {
     if (!result) return;
-    const textToCopy = `🌿 [TRẠI CAI NGHIỆN] Kết quả đo mức độ tập trung & xao nhãng số của tôi:\n• Điểm số: ${result.totalScore}/${result.maxScore} điểm (${result.percentage}% mức độ phân mảnh)\n• Trạng thái: ${result.archetype.name} (${result.archetype.tagline})\n• Đánh giá: ${result.title}\n👉 Tự đo mức độ tập trung của bạn tại: https://www.traicainghien.com/trac-nghiem`;
+    const textToCopy = `🌿 [TRẠI CAI NGHIỆN] Kết quả đo mức độ tập trung & xao nhãng số của tôi:\n• Điểm số: ${result.totalScore}/${result.maxScore} điểm (${result.percentage}% mức độ phân mảnh)\n• Trạng thái: ${result.archetype.name} (${result.archetype.tagline})\n• Đánh giá: ${result.title}\n👉 Tự đo mức độ tập trung của bạn tại: https://traicainghien.com/trac-nghiem`;
     navigator.clipboard.writeText(textToCopy);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);

@@ -38,7 +38,7 @@ export async function generateMetadata({
 
   const ogImageUrl = article.thumbnail.startsWith("http")
     ? article.thumbnail
-    : `https://www.traicainghien.com${article.thumbnail}`;
+    : absoluteUrl(article.thumbnail);
 
   return {
     title,
@@ -369,16 +369,16 @@ export default async function ArticleDetailPage({
     author: {
       "@type": "Organization",
       name: "Trại Cai Nghiện",
-      url: "https://www.traicainghien.com",
+      url: absoluteUrl("/"),
     },
     publisher: {
       "@type": "Organization",
       name: "Trại Cai Nghiện",
-      url: "https://www.traicainghien.com",
+      url: absoluteUrl("/"),
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://www.traicainghien.com/bai-viet/${article.slug}`,
+      "@id": absoluteUrl(`/bai-viet/${article.slug}`),
     },
   };
 

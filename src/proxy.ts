@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 export function proxy(request: NextRequest) {
+  if (request.nextUrl.hostname === 'www.traicainghien.com') {
+    const canonicalUrl = new URL(request.nextUrl.pathname + request.nextUrl.search, 'https://traicainghien.com');
+    return NextResponse.redirect(canonicalUrl, 308);
+  }
+
   const nonce = btoa(crypto.randomUUID());
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);

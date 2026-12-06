@@ -1,7 +1,7 @@
 import urllib.request
 import time
 
-url = "https://www.traicainghien.com/bai-viet/dung-flex-doc-sach-vi-sao-doc-nhieu-doi-van-tri-tre"
+url = "https://traicainghien.com/bai-viet/dung-flex-doc-sach-vi-sao-doc-nhieu-doi-van-tri-tre"
 print(f"Checking {url}...")
 
 for attempt in range(1, 10):

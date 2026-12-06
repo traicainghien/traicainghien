@@ -10,7 +10,7 @@ exact_slugs = [
 ]
 
 for s in exact_slugs:
-    url = f'https://www.traicainghien.com/bai-viet/{s}'
+    url = f'https://traicainghien.com/bai-viet/{s}'
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=10) as r:

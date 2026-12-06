@@ -49,7 +49,7 @@ HDQT_TOPIC_THREAD_ID = int(get_env_variable("TELEGRAM_HDQT_TOPIC_ID") or 19)
 MOD_SECRET = get_env_variable("MODERATION_SECRET")
 if not MOD_SECRET:
     raise RuntimeError("MODERATION_SECRET is required")
-SITE_URL = get_env_variable("NEXT_PUBLIC_SITE_URL") or "https://www.traicainghien.com"
+SITE_URL = get_env_variable("NEXT_PUBLIC_SITE_URL") or "https://traicainghien.com"
 
 # Đường dẫn thư mục Hermes trên máy cá nhân của Bố (nếu có trên môi trường local)
 HERMES_DIR = r"C:\Users\MrFine\Documents\Hermes"

@@ -15,8 +15,8 @@ test('sitemap includes public learning hubs and stable article dates', () => {
 });
 
 test('SEO helper creates stable absolute URLs and BreadcrumbList schema', () => {
-  assert.equal(SITE_URL, 'https://www.traicainghien.com');
-  assert.equal(absoluteUrl('/bai-viet/demo'), 'https://www.traicainghien.com/bai-viet/demo');
+  assert.equal(SITE_URL, 'https://traicainghien.com');
+  assert.equal(absoluteUrl('/bai-viet/demo'), 'https://traicainghien.com/bai-viet/demo');
   assert.deepEqual(createBreadcrumbJsonLd([
     { name: 'Trang chủ', path: '/' },
     { name: 'Bài viết', path: '/bai-viet' },
@@ -25,9 +25,9 @@ test('SEO helper creates stable absolute URLs and BreadcrumbList schema', () => 
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://www.traicainghien.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Bài viết', item: 'https://www.traicainghien.com/bai-viet' },
-      { '@type': 'ListItem', position: 3, name: 'Demo', item: 'https://www.traicainghien.com/bai-viet/demo' },
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://traicainghien.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Bài viết', item: 'https://traicainghien.com/bai-viet' },
+      { '@type': 'ListItem', position: 3, name: 'Demo', item: 'https://traicainghien.com/bai-viet/demo' },
     ],
   });
 });

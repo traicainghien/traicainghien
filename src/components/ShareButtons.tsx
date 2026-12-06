@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Share2, Check, Copy } from "lucide-react";
+import { absoluteUrl } from "@/lib/seo";
 
 interface ShareButtonsProps {
   title: string;
@@ -15,7 +16,7 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
     if (typeof window !== "undefined") {
       return window.location.href;
     }
-    return `https://www.traicainghien.com/bai-viet/${slug}`;
+    return absoluteUrl(`/bai-viet/${slug}`);
   };
 
   const handleCopyLink = () => {

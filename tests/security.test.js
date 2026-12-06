@@ -86,5 +86,7 @@ test('CSP uses request-scoped script nonces instead of unsafe inline scripts', (
   const layout = fs.readFileSync(path.join(root, 'src', 'app', 'layout.tsx'), 'utf8');
   assert.doesNotMatch(nextConfig, /script-src[^;]*'unsafe-inline'/);
   assert.match(proxy, /nonce-/);
+  assert.match(proxy, /www\.traicainghien\.com/);
+  assert.match(proxy, /NextResponse\.redirect/);
   assert.match(layout, /nonce=/);
 });

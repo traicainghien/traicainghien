@@ -1,4 +1,4 @@
-export const SITE_URL = "https://www.traicainghien.com";
+export const SITE_URL = "https://traicainghien.com";
 
 export function absoluteUrl(path: string): string {
   if (/^https?:\/\//i.test(path)) return path;
