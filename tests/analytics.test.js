@@ -75,3 +75,11 @@ test('article detail page mounts the analytics boundary and related cards emit c
   assert.match(page, /ArticleAnalytics/);
   assert.match(related, /article_related_click/);
 });
+
+test('analytics operations document defines public IDs, consent, and forbidden data', () => {
+  const doc = read('docs/seo/analytics-dashboard.md');
+  assert.match(doc, /NEXT_PUBLIC_GA_MEASUREMENT_ID/);
+  assert.match(doc, /NEXT_PUBLIC_CLARITY_PROJECT_ID/);
+  assert.match(doc, /tcn_analytics_consent/);
+  assert.match(doc, /Không gửi email, IP/);
+});
