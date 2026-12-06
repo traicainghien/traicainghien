@@ -4,6 +4,7 @@ import { Lora, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AnalyticsProvider from "@/components/analytics/AnalyticsProvider";
 
 const lora = Lora({
   subsets: ["latin", "vietnamese"],
@@ -56,9 +57,11 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] font-sans antialiased selection:bg-[#3A5A40] selection:text-white">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <AnalyticsProvider nonce={nonce}>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </AnalyticsProvider>
       </body>
     </html>
   );
