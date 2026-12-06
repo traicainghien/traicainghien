@@ -1,8 +1,11 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { articles, Article } from "@/data/articles";
 import { ArrowRight, Clock, BookOpen } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 interface RelatedArticlesProps {
   currentSlug: string;
@@ -50,6 +53,7 @@ export default function RelatedArticles({ currentSlug, currentTag }: RelatedArti
             {/* Thumbnail - Tràn viền */}
             <Link
               href={`/bai-viet/${art.slug}`}
+              onClick={() => trackEvent("article_related_click", { source_pillar: currentTag || "unknown", target_pillar: art.pillarTag })}
               className="relative h-44 w-full overflow-hidden bg-[#FAF7F2] dark:bg-[#252B27] block shadow-inner"
             >
               <Image

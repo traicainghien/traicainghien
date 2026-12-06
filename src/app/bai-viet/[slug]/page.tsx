@@ -9,6 +9,7 @@ import { ArrowLeft, Clock, Calendar, Sparkles, CheckCircle2 } from "lucide-react
 import ShareButtons from "@/components/ShareButtons";
 import CommentSection from "@/components/CommentSection";
 import RelatedArticles from "@/components/RelatedArticles";
+import ArticleAnalytics from "@/components/analytics/ArticleAnalytics";
 
 export async function generateStaticParams() {
   return articles.map((article) => ({
@@ -382,6 +383,7 @@ export default async function ArticleDetailPage({
 
   return (
     <article className="max-w-3xl md:max-w-4xl lg:max-w-[920px] xl:max-w-[960px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 py-10 md:py-16 space-y-10 animate-fadeIn">
+      <ArticleAnalytics pillar={article.pillarTag} readTime={article.readTime} />
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
