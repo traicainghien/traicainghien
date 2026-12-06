@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { absoluteUrl, createBreadcrumbJsonLd, SITE_URL } from '../src/lib/seo.ts';
+import { absoluteUrl, createBreadcrumbJsonLd, createSiteJsonLd, SITE_URL } from '../src/lib/seo.ts';
 
 const sitemap = fs.readFileSync('src/app/sitemap.ts', 'utf8');
 
@@ -30,6 +30,14 @@ test('SEO helper creates stable absolute URLs and BreadcrumbList schema', () => 
       { '@type': 'ListItem', position: 3, name: 'Demo', item: 'https://www.traicainghien.com/bai-viet/demo' },
     ],
   });
+});
+
+test('SEO helper creates Organization and WebSite structured data', () => {
+  const schema = createSiteJsonLd();
+  assert.equal(schema.organization['@type'], 'Organization');
+  assert.equal(schema.organization.url, SITE_URL);
+  assert.equal(schema.website['@type'], 'WebSite');
+  assert.equal(schema.website.url, SITE_URL);
 });
 
 test('SEO metadata and page schemas declare the shared base and breadcrumbs', () => {

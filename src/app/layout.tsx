@@ -5,7 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AnalyticsProvider from "@/components/analytics/AnalyticsProvider";
-import { SITE_URL } from "@/lib/seo";
+import { createSiteJsonLd, SITE_URL } from "@/lib/seo";
 
 const lora = Lora({
   subsets: ["latin", "vietnamese"],
@@ -58,6 +58,12 @@ export default async function RootLayout({
   return (
     <html lang="vi" suppressHydrationWarning className={`${lora.variable} ${plusJakartaSans.variable}`}>
       <head>
+        <script
+          id="tcn-site-schema"
+          type="application/ld+json"
+          nonce={nonce}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(createSiteJsonLd()) }}
+        />
         <script
           nonce={nonce}
           dangerouslySetInnerHTML={{
