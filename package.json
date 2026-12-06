@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "test": "node --test tests/*.test.js",
     "seo:index": "node scripts/google_indexer.js",
-    "seo:report": "node scripts/seo_monitor.js"
+    "seo:report": "node scripts/seo_monitor.js",
+    "seo:audit": "node scripts/audit_seo.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

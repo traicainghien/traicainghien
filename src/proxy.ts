@@ -8,7 +8,7 @@ export function proxy(request: NextRequest) {
   response.headers.set('Content-Security-Policy', [
     "default-src 'self'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'", "object-src 'none'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`, "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://images.unsplash.com", "font-src 'self' data:",
+    "img-src 'self' data: blob: https://images.unsplash.com https://c.clarity.ms", "font-src 'self' data:",
          "connect-src 'self' https://api.telegram.org https://graph.facebook.com https://api.resend.com https://www.google-analytics.com https://region1.google-analytics.com https://*.clarity.ms",
   ].join('; '));
   return response;

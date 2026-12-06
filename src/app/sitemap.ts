@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { articles } from "@/data/articles";
 import { getAllCourses } from "@/data/courses";
+import { SITE_URL } from "@/lib/seo";
 
 const SITE_LAST_MODIFIED = new Date("2026-11-29T00:00:00+07:00");
 
@@ -16,7 +17,7 @@ function parseArticleDate(value: string): Date {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.traicainghien.com";
+  const baseUrl = SITE_URL;
 
   // Core static pages
   const staticRoutes: MetadataRoute.Sitemap = [

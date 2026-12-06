@@ -10,6 +10,7 @@ import ShareButtons from "@/components/ShareButtons";
 import CommentSection from "@/components/CommentSection";
 import RelatedArticles from "@/components/RelatedArticles";
 import ArticleAnalytics from "@/components/analytics/ArticleAnalytics";
+import { absoluteUrl, createBreadcrumbJsonLd } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return articles.map((article) => ({
@@ -33,7 +34,7 @@ export async function generateMetadata({
 
   const title = `${article.title} — Trại Cai Nghiện`;
   const description = article.excerpt;
-  const url = `https://www.traicainghien.com/bai-viet/${article.slug}`;
+  const url = absoluteUrl(`/bai-viet/${article.slug}`);
 
   const ogImageUrl = article.thumbnail.startsWith("http")
     ? article.thumbnail
@@ -363,7 +364,7 @@ export default async function ArticleDetailPage({
     "@type": "Article",
     headline: article.title,
     description: article.excerpt,
-    image: [article.thumbnail],
+    image: [absoluteUrl(article.thumbnail)],
     datePublished: article.date,
     author: {
       "@type": "Organization",
@@ -381,6 +382,12 @@ export default async function ArticleDetailPage({
     },
   };
 
+  const breadcrumbJsonLd = createBreadcrumbJsonLd([
+    { name: "Trang chủ", path: "/" },
+    { name: "Bài viết", path: "/bai-viet" },
+    { name: article.title, path: `/bai-viet/${article.slug}` },
+  ]);
+
   return (
     <article className="max-w-3xl md:max-w-4xl lg:max-w-[920px] xl:max-w-[960px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 py-10 md:py-16 space-y-10 animate-fadeIn">
       <ArticleAnalytics pillar={article.pillarTag} readTime={article.readTime} />
@@ -389,6 +396,11 @@ export default async function ArticleDetailPage({
         type="application/ld+json"
         nonce={nonce}
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       
       {/* Back button & Breadcrumb */}

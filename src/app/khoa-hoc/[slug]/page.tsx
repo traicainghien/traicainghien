@@ -5,6 +5,8 @@ import type { Metadata } from 'next';
 import { getCourseBySlug, getAllCourses } from '@/data/courses';
 import CourseView from '@/components/courses/CourseView';
 import { verifySignedToken } from '@/lib/security';
+import { absoluteUrl, createBreadcrumbJsonLd } from '@/lib/seo';
+import { headers } from 'next/headers';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = `${course.title} — Trại Cai Nghiện`;
   const description = course.tagline;
-  const url = `https://www.traicainghien.com/khoa-hoc/${course.slug}`;
+  const url = absoluteUrl(`/khoa-hoc/${course.slug}`);
 
   return {
     title,
@@ -54,6 +56,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function CourseDetailPage({ params }: PageProps) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   const { slug } = await params;
   const course = getCourseBySlug(slug);
 
@@ -73,5 +76,20 @@ export default async function CourseDetailPage({ params }: PageProps) {
     ? course
     : { ...course, days: [], totalDays: course.totalDays };
 
-  return <CourseView course={clientCourse} initialUserEmail={isAuthorized ? session.email : null} />;
+  const breadcrumbJsonLd = createBreadcrumbJsonLd([
+    { name: 'Trang chủ', path: '/' },
+    { name: 'Khóa học', path: '/khoa-hoc' },
+    { name: course.title, path: `/khoa-hoc/${course.slug}` },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <CourseView course={clientCourse} initialUserEmail={isAuthorized ? session.email : null} />
+    </>
+  );
 }

@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AnalyticsProvider from "@/components/analytics/AnalyticsProvider";
+import { SITE_URL } from "@/lib/seo";
 
 const lora = Lora({
   subsets: ["latin", "vietnamese"],
@@ -21,12 +22,30 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Trại Cai Nghiện — Làm chủ sự tập trung, sống có chủ đích",
   description: "Chúng tôi ở đây để cùng bạn đối diện và vượt qua xao nhãng số, giành lại quyền làm chủ tâm trí — làm chủ sự tập trung, sống có chủ đích.",
   keywords: ["trại cai nghiện", "sự tập trung", "làm chủ sự tập trung", "sống có chủ đích", "cai nghiện dopamine", "deep work", "trị não phân tâm", "sương mù não", "kaizen", "ikigai"],
   icons: {
     icon: "/images/logo-totem.webp",
     apple: "/images/logo-totem.webp",
+  },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    siteName: "Trại Cai Nghiện",
+    title: "Trại Cai Nghiện — Làm chủ sự tập trung, sống có chủ đích",
+    description: "Cùng bạn giành lại quyền làm chủ tâm trí và sống có chủ đích.",
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Trại Cai Nghiện — Làm chủ sự tập trung, sống có chủ đích",
+    description: "Cùng bạn giành lại quyền làm chủ tâm trí và sống có chủ đích.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
