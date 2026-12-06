@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { useState } from "react";
 import ConsentBanner, { type AnalyticsConsent, ANALYTICS_CONSENT_KEY } from "./ConsentBanner";
+import { getAnalyticsConfig } from "@/lib/analytics";
 
 interface AnalyticsProviderProps {
   children: React.ReactNode;
@@ -19,8 +20,7 @@ function currentConsent(): AnalyticsConsent | null {
 
 export default function AnalyticsProvider({ children, nonce }: AnalyticsProviderProps) {
   const [consent, setConsent] = useState<AnalyticsConsent | null>(currentConsent);
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
+  const { gaId, clarityId } = getAnalyticsConfig();
   const granted = consent === "granted";
 
   return (

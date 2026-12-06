@@ -16,6 +16,24 @@ export const ANALYTICS_EVENT_NAMES = [
 export type AnalyticsEventName = (typeof ANALYTICS_EVENT_NAMES)[number];
 export type SafeAnalyticsProperties = Record<string, string | number | boolean>;
 
+export interface AnalyticsConfigInput {
+  gaId?: string;
+  clarityId?: string;
+}
+
+export function getAnalyticsConfig(input: AnalyticsConfigInput = {
+  gaId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
+  clarityId: process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID,
+}): AnalyticsConfigInput {
+  const gaId = input.gaId?.trim();
+  const clarityId = input.clarityId?.trim();
+
+  return {
+    gaId: gaId && /^G-[A-Z0-9]+$/i.test(gaId) ? gaId : undefined,
+    clarityId: clarityId && /^[A-Za-z0-9_-]+$/.test(clarityId) ? clarityId : undefined,
+  };
+}
+
 const EVENT_FIELDS: Record<AnalyticsEventName, readonly string[]> = {
   article_view: ["content_type", "pillar", "read_time_bucket"],
   article_scroll_depth: ["content_type", "depth_bucket"],

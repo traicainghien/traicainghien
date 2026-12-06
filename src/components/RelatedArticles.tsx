@@ -1,11 +1,9 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { articles, Article } from "@/data/articles";
 import { ArrowRight, Clock, BookOpen } from "lucide-react";
-import { trackEvent } from "@/lib/analytics";
+import TrackedRelatedLink from "@/components/analytics/TrackedRelatedLink";
 
 interface RelatedArticlesProps {
   currentSlug: string;
@@ -51,9 +49,10 @@ export default function RelatedArticles({ currentSlug, currentTag }: RelatedArti
             className="group zen-card overflow-hidden flex flex-col bg-white dark:bg-[#1D221F] border border-[#E6E1D8] dark:border-[#2E3531] rounded-2xl hover:shadow-lg transition-all duration-300"
           >
             {/* Thumbnail - Tràn viền */}
-            <Link
+            <TrackedRelatedLink
               href={`/bai-viet/${art.slug}`}
-              onClick={() => trackEvent("article_related_click", { source_pillar: currentTag || "unknown", target_pillar: art.pillarTag })}
+              sourcePillar={currentTag || "unknown"}
+              targetPillar={art.pillarTag}
               className="relative h-44 w-full overflow-hidden bg-[#FAF7F2] dark:bg-[#252B27] block shadow-inner"
             >
               <Image
@@ -69,7 +68,7 @@ export default function RelatedArticles({ currentSlug, currentTag }: RelatedArti
               <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium backdrop-blur-md bg-black/60 text-white shadow-sm flex items-center gap-1">
                 <Clock className="w-2.5 h-2.5" /> {art.readTime}
               </span>
-            </Link>
+            </TrackedRelatedLink>
 
             <div className="p-4 sm:p-5 flex-1 flex flex-col">
               <div className="text-[10px] font-semibold text-[#6B726E] dark:text-[#9DA39F] uppercase mb-1">
