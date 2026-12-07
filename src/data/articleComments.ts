@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "giai-ma-con-bao-adhd-tai-sao-ban-khong-he-luoi-bie-20261208": [
+      {
+          "id": "giaim-1",
+          "name": "Trần Thị Mai Phương (Content Strategist • 27 tuổi)",
+          "content": "Đọc bài 'Giải mã cơn bão ADHD: Tại sao bạn không hề lười biếng?' xong, mình thấy trúng tim đen quá. Mình làm nội dung nên điện thoại là công cụ, không cất hẳn được. Nhưng mình học được cách để nó ở chế độ máy bay trong khung 45 phút. Ba ngày nay làm theo và thấy mình viết nhanh hơn thật.",
+          "date": "Hôm qua",
+          "likes": 67,
+          "isLongStory": true
+      },
+      {
+          "id": "giaim-2",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Mình dừng lại lâu nhất ở phần 'Tại sao bạn không hề lười biếng?'. Cái hay là bài không bảo mình phải mạnh mẽ hơn, chỉ bảo mình đổi cách sắp xếp.",
+          "date": "Vừa xong",
+          "likes": 31
+      },
+      {
+          "id": "giaim-3",
+          "name": "Hồ Nhật Trường (Nhân viên IT helpdesk)",
+          "content": "Cái này mình sẽ kể lại với học trò, nhất là phần 'Tại sao bạn không hề lười biếng?'. Mình làm luôn, không chờ có động lực: đi bộ mười phút sau bữa tối, không mang tai nghe.",
+          "date": "Vừa xong",
+          "likes": 49
+      }
+  ],
   "tai-sao-nguoi-thong-minh-van-chon-sai-va-cach-be-k-20261203": [
       {
           "id": "taisa-1",
