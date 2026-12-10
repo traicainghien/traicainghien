@@ -13,7 +13,7 @@ def test_local_cover_ranking_prefers_article_theme():
     assert stock.rank_local_covers(paths, "xay-dung-thoi-quen", "habit")[0].endswith("kaizen-cinematic.webp")
 
 
-def test_weekly_preparation_is_valid_and_idempotent(tmp_path, monkeypatch):
+def test_weekly_preparation_is_valid_and_idempotent(tmp_path, monkeypatch, capsys):
     images = tmp_path / "public" / "images" / "articles"
     scripts = tmp_path / "scripts"
     articles = tmp_path / "src" / "data"
@@ -56,6 +56,10 @@ def test_weekly_preparation_is_valid_and_idempotent(tmp_path, monkeypatch):
     first = stock.prepare_week(date(2026, 12, 13), target_count=2, announce=False)
     second = stock.prepare_week(date(2026, 12, 13), target_count=2, announce=False)
     assert first["ready"] == second["ready"] == 2
+    assert first["shortfall"] == second["shortfall"] == 0
+    report_text = capsys.readouterr().out
+    assert "Pool URL cũ còn 0 ứng viên" in report_text
+    assert "Cần tạo và kiểm duyệt thêm" not in report_text
     assert first["added"] == 2 and second["added"] == 0
     assert len(calls) == 2
     assert all(Image.open(p).size == (1200, 675) and p.stat().st_size < 115 * 1024

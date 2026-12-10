@@ -203,13 +203,15 @@ def prepare_week(start_date: date, target_count: int = 14, announce: bool = True
              and item.get("url", "").split("?")[0] not in social_urls)
         for item in candidates
     )
+    shortfall = max(0, target_count - len(ready))
     result = {"ready": len(ready), "target": target_count, "added": added,
-              "remaining_sources": remaining_sources, "errors": errors}
+              "shortfall": shortfall, "remaining_sources": remaining_sources, "errors": errors}
     status = "✅" if len(ready) >= target_count else "⚠️"
-    message = (f"{status} Kho ảnh web tuần {start_date}: {len(ready)}/{target_count} ảnh đạt chuẩn "
-               f"1200×675 WebP <115KB; nạp mới {added}; nguồn còn {remaining_sources}.")
-    if remaining_sources < target_count:
-        message += " Cần bổ sung nguồn ảnh cho tuần kế tiếp."
+    message = (f"{status} Kho ảnh web tuần {start_date}: {len(ready)}/{target_count} ảnh thành phẩm sẵn dùng "
+               f"1200×675 WebP <115KB; nạp mới {added}. "
+               f"Pool URL cũ còn {remaining_sources} ứng viên (không tính là ảnh sẵn dùng).")
+    if shortfall:
+        message += f" Cần tạo và kiểm duyệt thêm {shortfall} ảnh mới trước lịch đăng."
     print(message)
     for error in errors:
         print("Bỏ qua:", error)
