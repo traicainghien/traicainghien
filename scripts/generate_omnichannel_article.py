@@ -45,7 +45,6 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
     BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     articles_ts_path = os.path.join(BASE_DIR, "src", "data", "articles.ts")
     used_db_path = os.path.join(BASE_DIR, "scripts", "used_curated_images.json")
-    pool_path = os.path.join(BASE_DIR, "scripts", "curated_cinematic_pool.json")
     images_dir = os.path.join(BASE_DIR, "public", "images", "articles")
     os.makedirs(images_dir, exist_ok=True)
 
@@ -57,7 +56,6 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
 
     existing_content = ""
     used_hashes = set()
-    used_unsplash = set()
 
     if os.path.exists(articles_ts_path):
         with open(articles_ts_path, "r", encoding="utf-8") as f:
@@ -81,8 +79,6 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
                 for r in records:
                     if "hash" in r:
                         used_hashes.add(r["hash"])
-                    if "unsplash_id" in r:
-                        used_unsplash.add(r["unsplash_id"])
         except Exception:
             pass
 
@@ -127,7 +123,11 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
 
     # 2. Tìm ảnh có sẵn trong thư mục đạt chuẩn Cinematic (-cinematic.webp) chưa dùng và độc bản thị giác
     candidates = glob.glob(os.path.join(images_dir, "*-cinematic.webp"))
-    candidates.sort()
+    try:
+        from weekly_web_image_stock import rank_local_covers
+    except ImportError:
+        from scripts.weekly_web_image_stock import rank_local_covers
+    candidates = rank_local_covers(candidates, target_slug, topic)
     for cand in candidates:
         fname = os.path.basename(cand)
         if fname in existing_content:
@@ -147,93 +147,10 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
         except Exception:
             pass
 
-    # 3. Kéo ảnh mới từ Kho Curated Cinematic Pool (36+ ảnh Unsplash thiên nhiên/tĩnh lặng đã qua kiểm duyệt)
-    if os.path.exists(pool_path):
-        try:
-            with open(pool_path, "r", encoding="utf-8") as f:
-                pool_data = json.load(f)
-            verified_pool = pool_data.get("verified_pool", [])
-            for item in verified_pool:
-                pid = item.get("unsplash_id")
-                if not pid or pid in used_unsplash:
-                    continue
-                url = item.get("url") or f"https://images.unsplash.com/{pid}?w=1600&auto=format&fit=crop&q=85"
-                print(f"🌊 [AUTO-CINEMATIC] Đang tải tác phẩm nhiếp ảnh nghệ thuật mới '{pid}' từ Unsplash...")
-                import urllib.request
-                import io
-                from datetime import datetime
-                req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-                with urllib.request.urlopen(req, timeout=15) as resp:
-                    img_bytes = resp.read()
+    # Weekly preflight owns remote downloads and quality checks. The daily
+    # publisher only consumes already approved, local cinematic files.
+    raise NoUniqueThumbnailError("Kho anh web tuan chua du 7 anh dat chuan; can bo sung va chay weekly_web_image_stock.py.")
 
-                img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
-                orig_w, orig_h = img.size
-                target_ratio = 16.0 / 9.0
-                current_ratio = orig_w / float(orig_h)
-                if current_ratio > target_ratio:
-                    new_w = int(orig_h * target_ratio)
-                    left = (orig_w - new_w) // 2
-                    img_cropped = img.crop((left, 0, left + new_w, orig_h))
-                else:
-                    new_h = int(orig_w / target_ratio)
-                    top = (orig_h - new_h) // 2
-                    img_cropped = img.crop((0, top, orig_w, top + new_h))
-
-                if not is_visually_unique(img_cropped):
-                    print(f"⚠️ [AUTO-CINEMATIC] Ảnh '{pid}' quá giống với ảnh bài viết đã có trên web (Visual Diff < 18.0), tự động chuyển ảnh khác...")
-                    continue
-
-                file_slug = target_slug or f"cinematic-{topic}-{int(datetime.now().timestamp())}"
-                new_fname = f"{file_slug}-cinematic.webp"
-                new_fpath = os.path.join(images_dir, new_fname)
-
-                final_data = None
-                for target_w, target_h in [(1200, 675), (960, 540), (800, 450)]:
-                    img_resized = img_cropped.resize((target_w, target_h), Image.Resampling.LANCZOS)
-                    quality = 85
-                    while quality >= 30:
-                        buf = io.BytesIO()
-                        img_resized.save(buf, format="WEBP", quality=quality, method=6)
-                        data = buf.getvalue()
-                        if len(data) <= 115 * 1024:
-                            final_data = data
-                            break
-                        quality -= 5
-                    if final_data is not None:
-                        break
-
-                if final_data is None:
-                    print(f"⚠️ [AUTO-CINEMATIC] Ảnh '{pid}' vẫn vượt trần 115KB sau khi nén tối đa, bỏ qua...")
-                    continue
-
-                new_hash = hashlib.md5(final_data).hexdigest()
-                if new_hash in used_hashes:
-                    print(f"⚠️ [AUTO-CINEMATIC] Ảnh '{pid}' trùng hash MD5, bỏ qua...")
-                    continue
-
-                with open(new_fpath, "wb") as f_out:
-                    f_out.write(final_data)
-                # Ghi nhận vào used_curated_images.json
-                used_record = {
-                    "slug": file_slug,
-                    "unsplash_id": pid,
-                    "filename": new_fname,
-                    "hash": new_hash,
-                    "size_kb": round(len(final_data)/1024, 1)
-                }
-                if os.path.exists(used_db_path):
-                    with open(used_db_path, "r", encoding="utf-8") as f:
-                        ud = json.load(f)
-                    ud.setdefault("records", []).append(used_record)
-                    with open(used_db_path, "w", encoding="utf-8") as f:
-                        json.dump(ud, f, ensure_ascii=False, indent=2)
-
-                print(f"✅ [AUTO-CINEMATIC] Tạo thành công thumbnail chuẩn Cinematic: {new_fname} ({len(final_data)/1024:.1f}KB)")
-                return f"/images/articles/{new_fname}"
-        except Exception as e:
-            print(f"⚠️ [CINEMATIC POOL DOWNLOAD NOTE] {e}")
-
-    raise NoUniqueThumbnailError("Khong con anh Cinematic nao dat chuan va khong the tai anh moi tu kho Unsplash.")
 
 def generate_article_with_gemini(video_data: Dict[str, Any], topic: str) -> Dict[str, Any]:
     """
