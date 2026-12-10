@@ -1,4 +1,4 @@
-"""Prepare seven vetted website thumbnails ahead of the publishing week."""
+"""Prepare seven website thumbnails plus seven reserves ahead of each week."""
 
 from __future__ import annotations
 
@@ -35,6 +35,13 @@ SCENE_KEYWORDS = {
     "new-growth": ("bat-dau", "thay-doi", "tai-thiet", "lam-lai"),
     "one-path": ("muc-tieu", "hanh-trinh", "dinh-huong", "lo-trinh"),
     "mindful-rest": ("nghi-ngoi", "binh-yen", "giac-ngu", "ngu-ngon"),
+    "threshold": ("bat-dau", "khoi-dau", "buoc-dau", "thay-doi"),
+    "hourglass": ("thoi-gian", "thoi-luong", "cham-tre", "lang-phi"),
+    "still-water": ("binh-tinh", "tinh-lang", "tam-tri", "hien-dien"),
+    "single-seed": ("thoi-quen", "kaizen", "tung-buoc", "khoi-dau"),
+    "quiet-lantern": ("nang-luong", "phuc-hoi", "nghi-ngoi", "kiet-suc"),
+    "compass": ("dinh-huong", "muc-tieu", "lua-chon", "hanh-trinh"),
+    "paper-boat": ("buong-bo", "xao-nhang", "chu-y", "binh-yen"),
 }
 
 
@@ -102,7 +109,7 @@ def _save_manifest(records, rejected):
     os.replace(temp, MANIFEST)
 
 
-def prepare_week(start_date: date, target_count: int = 7, announce: bool = True) -> dict:
+def prepare_week(start_date: date, target_count: int = 14, announce: bool = True) -> dict:
     """Fill only the shortfall from pre-curated sources and report it once per week."""
     IMAGES.mkdir(parents=True, exist_ok=True)
     referenced = _thumbnail_names()

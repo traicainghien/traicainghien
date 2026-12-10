@@ -10,7 +10,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from weekly_web_image_stock import ROOT, IMAGES, _distinct, _fingerprint, _render_webp, _thumbnail_names
+try:
+    from weekly_web_image_stock import ROOT, IMAGES, _distinct, _fingerprint, _render_webp, _thumbnail_names
+except ImportError:
+    from scripts.weekly_web_image_stock import ROOT, IMAGES, _distinct, _fingerprint, _render_webp, _thumbnail_names
 
 
 def curate(start: str, labeled_sources: dict[str, Path]) -> list[dict]:
@@ -26,6 +29,18 @@ def curate(start: str, labeled_sources: dict[str, Path]) -> list[dict]:
         except (OSError, ValueError):
             continue
     IMAGES.mkdir(parents=True, exist_ok=True)
+    # Reserve every approved local cover too, including images waiting for a
+    # future article. Published-only comparisons could accept a duplicate of
+    # last week's unused stock.
+    for path in IMAGES.glob("*-cinematic.webp"):
+        if "/images/articles/" + path.name in published:
+            continue
+        try:
+            with Image.open(path) as image:
+                references.append(_fingerprint(image))
+            used_hashes.add(hashlib.md5(path.read_bytes()).hexdigest())
+        except (OSError, ValueError):
+            continue
     results = []
     for label, source in labeled_sources.items():
         if not re.fullmatch(r"[a-z0-9-]{3,40}", label):

@@ -149,7 +149,7 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
 
     # Weekly preflight owns remote downloads and quality checks. The daily
     # publisher only consumes already approved, local cinematic files.
-    raise NoUniqueThumbnailError("Kho anh web tuan chua du 7 anh dat chuan; can bo sung va chay weekly_web_image_stock.py.")
+    raise NoUniqueThumbnailError("Kho anh web da het anh dat chuan; can bo sung va chay weekly_web_image_stock.py.")
 
 
 def generate_article_with_gemini(video_data: Dict[str, Any], topic: str) -> Dict[str, Any]:
