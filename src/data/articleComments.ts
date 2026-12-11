@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "cach-hack-nao-bo-thoat-khoi-tuong-tuong-tieu-cuc-20261211": [
+      {
+          "id": "cachh-1",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Đọc bài 'Cách hack não bộ thoát khỏi những tưởng tượng tiêu cực' xong, mình muốn gửi ngay cho mấy đứa bạn cùng cảnh. Mình đang trên xe buýt về nhà thì mở bài này ra, và thấy hơi xấu hổ vì đã tự mắng mình quá nhiều. Hóa ra cảm giác mục rỗng kia là phản ứng bình thường của một bộ não bị lấy cắp sự chú ý mỗi ngày.",
+          "date": "Vừa xong",
+          "likes": 49,
+          "isLongStory": true
+      },
+      {
+          "id": "cachh-2",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Có một chỗ mình thấy như được gọi tên, đó là phần 'Cách hack não bộ thoát khỏi những tưởng tượng tiêu cực'. Mình vừa áp dụng thử một việc nhỏ và thấy khác thật.",
+          "date": "Vừa xong",
+          "likes": 51
+      },
+      {
+          "id": "cachh-3",
+          "name": "Lê Quốc Bảo (Sinh viên năm cuối)",
+          "content": "Mình dừng lại lâu nhất ở phần 'Cách hack não bộ thoát khỏi những tưởng tượng tiêu cực'. Mình làm luôn, không chờ có động lực: chỉ giữ một thói quen mới thay vì bảy cái như tháng trước.",
+          "date": "2 ngày trước",
+          "likes": 27
+      }
+  ],
   "tai-sao-luot-dien-thoai-cang-lau-ban-cang-thay-kie-20261211": [
       {
           "id": "taisa-1",
