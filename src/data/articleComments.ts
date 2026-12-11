@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "tai-sao-luot-dien-thoai-cang-lau-ban-cang-thay-kie-20261211": [
+      {
+          "id": "taisa-1",
+          "name": "Trần Thị Mai Phương (Content Strategist • 27 tuổi)",
+          "content": "Đọc bài 'Tại Sao Lướt Điện Thoại Càng Lâu Bạn Càng Thấy Kiệt Sức?' xong, mình thấy nhẹ hơn hẳn. Mình làm nội dung nên điện thoại là công cụ, không cất hẳn được. Nhưng mình học được cách để nó ở chế độ máy bay trong khung 45 phút. Ba ngày nay làm theo và thấy mình viết nhanh hơn thật.",
+          "date": "3 ngày trước",
+          "likes": 94,
+          "isLongStory": true
+      },
+      {
+          "id": "taisa-2",
+          "name": "Đặng Minh Quân (Project Manager)",
+          "content": "Mình gửi cho đứa bạn đúng đoạn 'Tại Sao Lướt Điện Thoại Càng Lâu Bạn Càng Thấy Kiệt Sức?'. Cách giải thích bằng sinh học thần kinh làm mình thôi tự mắng mình.",
+          "date": "3 ngày trước",
+          "likes": 69
+      },
+      {
+          "id": "taisa-3",
+          "name": "Phan Anh Tú (Chủ tiệm cà phê nhỏ)",
+          "content": "Mình đã chụp màn hình lại phần 'Tại Sao Lướt Điện Thoại Càng Lâu Bạn Càng Thấy Kiệt Sức?'. Mình làm luôn, không chờ có động lực: để một cuốn sách trên gối thay vì điện thoại.",
+          "date": "3 ngày trước",
+          "likes": 41
+      }
+  ],
   "giai-ma-con-bao-adhd-tai-sao-ban-khong-he-luoi-bie-20261208": [
       {
           "id": "giaim-1",
