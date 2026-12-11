@@ -20,10 +20,54 @@ from gemini_client import generate_content
 sys.stdout.reconfigure(encoding='utf-8')
 
 PAGE_ID = "1510006125521990"
-PAGE_ACCESS_TOKEN = os.environ.get("FB_PAGE_ACCESS_TOKEN") or os.environ.get("FB_PAGE_TOKEN", "")
+PAGE_ACCESS_TOKEN = os.environ.get("TRAM_TICH_CUC_PAGE_ACCESS_TOKEN", "")
 if not PAGE_ACCESS_TOKEN:
-    raise RuntimeError("FB_PAGE_ACCESS_TOKEN or FB_PAGE_TOKEN is required")
+    raise RuntimeError("TRAM_TICH_CUC_PAGE_ACCESS_TOKEN is required for Page Trạm Tích Cực")
 HISTORY_FILE = os.path.join(ROOT_DIR, "ttcuc_quote_history.json")
+
+
+class FacebookPublishPermissionError(RuntimeError):
+    """Raised when the Page token can read the Page but cannot publish."""
+
+
+def parse_graph_response(response):
+    """Return a safe, actionable Graph API error without exposing a token."""
+    try:
+        payload = response.json()
+    except ValueError:
+        payload = {"raw": response.text[:300]}
+
+    graph_error = payload.get("error") if isinstance(payload, dict) else None
+    if isinstance(graph_error, dict):
+        code = graph_error.get("code", "unknown")
+        message = graph_error.get("message", "Unknown Graph API error")
+        return f"HTTP {response.status_code}; Graph error {code}: {message}"
+    return f"HTTP {response.status_code}; Graph response: {payload}"
+
+
+def validate_page_can_publish(http_client=requests, access_token=PAGE_ACCESS_TOKEN):
+    """Fail before AI/image work when the configured Page token cannot publish."""
+    response = http_client.get(
+        f"https://graph.facebook.com/v20.0/{PAGE_ID}",
+        params={"fields": "id,name,can_post", "access_token": access_token},
+        timeout=15,
+    )
+    if response.status_code >= 400:
+        raise FacebookPublishPermissionError(parse_graph_response(response))
+
+    try:
+        payload = response.json()
+    except ValueError as exc:
+        raise FacebookPublishPermissionError(
+            f"Facebook preflight returned invalid JSON (HTTP {response.status_code})"
+        ) from exc
+
+    if payload.get("can_post") is False:
+        raise FacebookPublishPermissionError(
+            "Facebook Page publish permission denied: can_post=false; "
+            "refresh the Page access token with publishing permissions."
+        )
+    return payload
 
 def load_history():
     if os.path.exists(HISTORY_FILE):
@@ -311,6 +355,9 @@ def render_quote_image(
     return output_path
 
 def publish_quote_flow(force_slot=None):
+    # Do this before fetching AI content or rendering an image. A read-only or
+    # expired Page token must not create work that will inevitably be discarded.
+    validate_page_can_publish()
     now = datetime.datetime.now()
     if force_slot:
         slot = force_slot
@@ -395,7 +442,10 @@ def publish_quote_flow(force_slot=None):
             "published": "true"
         }
         res = requests.post(url, data=data, files=files, timeout=30)
-        res_data = res.json()
+        try:
+            res_data = res.json()
+        except ValueError:
+            res_data = {"raw": res.text[:300]}
 
     if "id" in res_data or "post_id" in res_data:
         published_post_id = res_data.get("post_id") or res_data.get("id")
@@ -480,7 +530,7 @@ def publish_quote_flow(force_slot=None):
             "quote_vn": quote_vn
         }
     else:
-        err_msg = f"Facebook Graph API error: {res_data}"
+        err_msg = parse_graph_response(res)
         try:
             try:
                 from task_notifier import notify_task_error
