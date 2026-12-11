@@ -307,21 +307,16 @@ Hãy trả về định dạng JSON thuần túy (không code block markdown) v�
             print(f"Gemini bulletin warning: invalid JSON ({exc.msg}); using source fallback.")
 
     if data is None:
-        # Fallback tổng hợp trực tiếp nếu Gemini API gặp sự cố
-        title_vn = article['title'][:40]
-        desc = article.get('description', 'Hiểu cơ chế não bộ để thôi tự trách móc bản thân.')
+        # Keep the source's own facts when synthesis is unavailable.
+        title = html.escape(article.get("title", "Bản tin tâm lý học")[:110])
+        description = html.escape((article.get("description") or "Bạn có thể đọc bài gốc để xem nội dung đầy đủ.")[:450])
+        source = html.escape(article.get("source_name") or "Nguồn bài gốc")
         return (
             "🌿 <b>TRẠI CAI NGHIỆN DAILY</b>\n"
             "🧠 <b>[TÂM LÝ HỌC &amp; HÀNH VI]</b>\n\n"
-            f"👉 <b>{title_vn}</b>\n\n"
-            f"{desc}\n\n"
-            "📌 <b>3 Cơ chế cần nhớ:</b>\n"
-            "• <b>Nhận thức:</b> Thừa nhận cảm giác kháng cự tự nhiên của não bộ.\n"
-            "• <b>Môi trường:</b> Giảm ma sát cho hành vi tốt, tăng rào cản cho xao nhãng.\n"
-            "• <b>Tự trắc ẩn:</b> Tha thứ cho những lần trượt chân để đứng dậy nhanh hơn.\n\n"
-            "💡 <b>Hành động hôm nay (Key Action):</b>\nĐặt điện thoại cách xa tầm với 2 mét khi bắt đầu làm việc sâu.\n\n"
-            "🌱 <i>\"Kỷ luật không phải là sự trừng phạt, mà là tình yêu thương bản thân đúng cách.\"</i>\n\n"
-            f"📖 <b>Nguồn:</b> {article.get('source_name', 'Psychology Today')}\n\n"
+            f"👉 <b>{title}</b>\n\n"
+            f"{description}\n\n"
+            f"📖 <b>Nguồn:</b> {source}\n\n"
             "======\n"
             "🌿 <b>Trại Cai Nghiện — Trở về phiên bản tốt nhất của bạn</b>\n"
             '<a href="https://traicainghien.com">Website</a> | <a href="https://traicainghien.com/trac-nghiem">Trắc nghiệm</a> | <a href="https://www.facebook.com/traicainghienvn2026">Fanpage</a>'
