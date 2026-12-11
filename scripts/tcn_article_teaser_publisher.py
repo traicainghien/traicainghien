@@ -225,6 +225,9 @@ def publish_teaser():
     print("=" * 60)
 
     article = get_target_article()
+    global ACCESS_TOKEN
+    from refresh_tcn_page_token import get_valid_page_token
+    ACCESS_TOKEN = get_valid_page_token()
     slug = article["slug"]
     thumbnail_rel = article["thumbnail"].lstrip("/")
     photo_path = os.path.join(ROOT_DIR, "public", thumbnail_rel)

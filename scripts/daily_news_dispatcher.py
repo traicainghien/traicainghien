@@ -291,7 +291,22 @@ Hãy trả về định dạng JSON thuần túy (không code block markdown) v�
     except Exception as ge:
         print(f"Gemini API warning: {ge}")
 
-    if not generated_text:
+    data = None
+    if generated_text:
+        clean_json = re.sub(r"^```json\s*", "", generated_text.strip(), flags=re.MULTILINE)
+        clean_json = re.sub(r"^```\s*", "", clean_json.strip(), flags=re.MULTILINE)
+        clean_json = re.sub(r"```$", "", clean_json.strip())
+        try:
+            parsed = json.loads(clean_json)
+            required = ("title_vn", "intro", "point_1", "point_2", "point_3", "action", "quote")
+            if isinstance(parsed, dict) and all(isinstance(parsed.get(key), str) for key in required):
+                data = parsed
+            else:
+                print("Gemini bulletin warning: missing required JSON fields; using source fallback.")
+        except json.JSONDecodeError as exc:
+            print(f"Gemini bulletin warning: invalid JSON ({exc.msg}); using source fallback.")
+
+    if data is None:
         # Fallback tổng hợp trực tiếp nếu Gemini API gặp sự cố
         title_vn = article['title'][:40]
         desc = article.get('description', 'Hiểu cơ chế não bộ để thôi tự trách móc bản thân.')
@@ -311,12 +326,6 @@ Hãy trả về định dạng JSON thuần túy (không code block markdown) v�
             "🌿 <b>Trại Cai Nghiện — Trở về phiên bản tốt nhất của bạn</b>\n"
             '<a href="https://traicainghien.com">Website</a> | <a href="https://traicainghien.com/trac-nghiem">Trắc nghiệm</a> | <a href="https://www.facebook.com/traicainghienvn2026">Fanpage</a>'
         )
-
-    clean_json = re.sub(r"^```json\s*", "", generated_text.strip(), flags=re.MULTILINE)
-    clean_json = re.sub(r"^```\s*", "", clean_json.strip(), flags=re.MULTILINE)
-    clean_json = re.sub(r"```$", "", clean_json.strip())
-    
-    data = json.loads(clean_json)
 
     source_label = article.get("source_name", "Psychology Today")
     if "psychology today" in source_label.lower():

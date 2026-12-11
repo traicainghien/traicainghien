@@ -92,6 +92,9 @@ def send_telegram_bedtime(caption):
         return json.loads(resp.read().decode())
 
 def send_facebook_bedtime(random_quote):
+    global FB_PAGE_TOKEN
+    from refresh_tcn_page_token import get_valid_page_token
+    FB_PAGE_TOKEN = get_valid_page_token()
     fb_text = (
         f"🌙 ĐẾN GIỜ ĐI NGỦ RỒI BẠN ƠI, TẮT ĐIỆN THOẠI VÀ ĐI NGỦ THÔI!\n\n"
         f"Đây nên là bài viết cuối cùng bạn đọc trên màn hình điện thoại đêm nay.\n\n"
@@ -137,6 +140,14 @@ def run_bedtime_flow():
             print(f"✅ Đã đăng lời nhắc lên Fanpage Trại Cai Nghiện: {fb_link}")
     except Exception as e:
         print("Facebook bedtime error:", e)
+
+    if not tele_link or not fb_link:
+        failed = []
+        if not tele_link:
+            failed.append("Telegram")
+        if not fb_link:
+            failed.append("Facebook")
+        raise RuntimeError(f"Bedtime publishing incomplete: {', '.join(failed)}")
 
     # Thông báo hoàn tất tới Bố & Topic 19
     try:

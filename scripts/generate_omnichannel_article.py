@@ -174,7 +174,7 @@ def generate_article_with_gemini(video_data: Dict[str, Any], topic: str) -> Dict
     system_prompt = """Bạn là Mây — AI Co-founder & Tổng biên tập của Trại Cai Nghiện (traicainghien.com).
 Bạn viết bằng phong cách độc bản 'Nói chuyện cà phê nhưng trí tuệ viện nghiên cứu' (Street-Smart Academic Storytelling):
 - Trái tim thấu cảm & Không phán xét: Giải phóng 100% cảm giác dằn vặt, mặc cảm tội lỗi (guilt & shame). Xem xao nhãng hay bỏ cuộc là cơ chế đối phó sai lầm trước áp lực, không phải suy đồi đạo đức.
-- Khoa học thần kinh ứng dụng: Giải thích cơ chế não bộ (Dopamine Baseline, thụ thể D2, Amygdala, Prefrontal Cortex, Ultradian Rhythm, Atomic Habits) để độc giả hiểu và thôi tự trách.
+- Khoa học hành vi có kiểm chứng: Chỉ nêu cơ chế não bộ khi nguồn cung cấp bằng chứng cụ thể. Không đồng nhất phép ẩn dụ tâm lý với một vùng não, không biến giả thuyết thành sự thật đã chứng minh.
 - Ngôn từ đời thường, hình ảnh trần trụi: ngón tay quẹt máy 2h sáng, 20 tab trình duyệt đơ máy, bát phở 30k, chiếc điện thoại úp mặt cách xa 2 mét.
 - Động lực thay đổi vì những người thân yêu: Chỉ ra nỗi đau khi người nghiện xao nhãng làm tổn thương gia đình, và thắp sáng khát vọng trở về phiên bản tươi mới (fresh) đã từng có.
 
@@ -194,6 +194,8 @@ QUY TẮC THÉP VỀ BÀI VIẾT (BẮT BUỘC TUÂN THỦ 100%):
 - Chủ đề: {topic_name}
 - Bản gỡ băng (Transcript trích đoạn): {transcript if transcript else "(Không có transcript, hãy dựa vào ý nghĩa cốt lõi của tiêu đề và kênh để khai triển bài viết)"}
 
+Không khẳng định thụ thể D2 hay dopamine nền tăng/giảm theo mục tiêu; không trình bày ego depletion là kết luận chắc chắn; không áp đặt quy tắc 90/15 phút như nhịp sinh học phổ quát. Nếu dùng ẩn dụ Người cưỡi voi/Con voi, nói rõ đó là ẩn dụ của tác giả, không phải bản đồ giải phẫu não.
+
 Hãy trả về DUY NHẤT một chuỗi JSON hợp lệ (không kèm bất kỳ lời dẫn giải nào bên ngoài) với đúng cấu trúc sau:
 {{
   "clean_title": "Tiêu đề tiếng Việt 50-62 ký tự",
@@ -210,28 +212,39 @@ Hãy trả về DUY NHẤT một chuỗi JSON hợp lệ (không kèm bất kỳ
 }}"""
 
     print(f"🧠 [MÂY AI] Đang gửi yêu cầu tới Gemini AI Pool để viết bài chuyên sâu 2.500 từ về '{title_raw}'...")
-    response_text = generate_content(
-        prompt=user_prompt,
-        system_instruction=system_prompt,
-        model="gemini-3-flash-preview",
-        temperature=0.7,
-        max_tokens=8192
-    )
-
-    if not response_text:
-        raise ValueError("Gemini AI API returned empty response!")
-
-    cleaned = response_text.strip()
-    if cleaned.startswith("```json"):
-        cleaned = cleaned[7:]
-    elif cleaned.startswith("```"):
-        cleaned = cleaned[3:]
-    if cleaned.endswith("```"):
-        cleaned = cleaned[:-3]
-    cleaned = cleaned.strip()
-
-    data = json.loads(cleaned)
-    return data
+    for attempt in range(2):
+        prompt = user_prompt
+        if attempt:
+            prompt += ("\n\nBản trước không qua kiểm duyệt. Viết lại toàn bộ JSON; phần content "
+                       "ít nhất 2.800 từ với ví dụ và bước thực hành hữu ích. "
+                       "Không dùng các cụm 'thụ thể D2', 'dopamine baseline', "
+                       "'ego depletion', 'ultradian rhythm' và không thay bằng tuyên bố "
+                       "sinh học chắc chắn tương đương. Không lặp ý để kéo dài bài.")
+        response_text = generate_content(
+            prompt=prompt,
+            system_instruction=system_prompt,
+            model="gemini-3-flash-preview",
+            temperature=0.7,
+            max_tokens=12000
+        )
+        if not response_text:
+            raise ValueError("Gemini AI API returned empty response!")
+        cleaned = response_text.strip()
+        if cleaned.startswith("```json"):
+            cleaned = cleaned[7:]
+        elif cleaned.startswith("```"):
+            cleaned = cleaned[3:]
+        if cleaned.endswith("```"):
+            cleaned = cleaned[:-3]
+        data = json.loads(cleaned.strip())
+        content_candidate = data.get("content", "")
+        words = len(content_candidate.split())
+        unsupported = re.search(r"(?i)thụ thể\s*D2|dopamine\s*baseline|ego\s*depletion|ultradian\s*rhythm", content_candidate)
+        if words >= 2500 and not unsupported:
+            return data
+        print(f"⚠️ Bài AI lần {attempt + 1} có {words} từ; "
+              f"cụm khoa học chưa được chứng minh: {bool(unsupported)}; cần viết lại.")
+    raise ValueError("Gemini article failed length or scientific-claim gate after two attempts")
 
 def build_article_from_video(video_data: Dict[str, Any], topic: str = "focus") -> Dict[str, Any]:
     """
@@ -274,10 +287,41 @@ def build_article_from_video(video_data: Dict[str, Any], topic: str = "focus") -
     content = re.sub(r'\$[a-zA-Z0-9\^_\\\{\}\+\-\*\/=]{2,}\$', '', content)
     content = re.sub(r'\|.*?\|.*?\|\s*\\n\s*\|.*?:---.*?\|', '', content)
 
-    # Word count quality check (Must be >= 2000 words)
+    # Add contextual links to existing articles before the closing takeaways.
+    # Only link to slugs currently present on the website.
+    existing_articles = ""
+    articles_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), "src", "data", "articles.ts")
+    if os.path.exists(articles_file):
+        with open(articles_file, "r", encoding="utf-8") as existing_file:
+            existing_articles = existing_file.read()
+    related = (
+        [
+            ("10 thói quen giúp bạn không bỏ cuộc", "10-thoi-quen-de-khong-bo-cuoc-va-ky-luat-khong-gon-20261202"),
+            ("biến thói quen thành phản xạ", "ky-luat-tu-dong-bien-thoi-quen-thanh-phan-xa-20261124"),
+        ] if topic == "habit" else [
+            ("hai quy tắc lấy lại sự tập trung", "hai-quy-tac-lay-lai-su-tap-trung-dinh-cao-20261128"),
+            ("thoát khỏi vòng lặp lướt điện thoại", "lay-lai-su-tap-trung-thoat-khoi-doomscrolling-20261123"),
+        ]
+    )
+    links = [f"[{label}](/bai-viet/{related_slug})" for label, related_slug in related
+             if f'"slug": "{related_slug}"' in existing_articles and related_slug != slug]
+    if len(links) < 2:
+        raise ValueError("Không tìm thấy đủ hai bài đã xuất bản để tạo internal link.")
+    if "](/bai-viet/" not in content:
+        paragraph = ("\n\nNếu muốn thực hành thêm, bạn có thể đọc "
+                     + f"{links[0]} và {links[1]}. "
+                     + "Bạn cũng có thể làm [bài trắc nghiệm nhận diện mức độ mất tập trung](/trac-nghiem) "
+                     + "để chọn một bước nhỏ phù hợp với mình.\n\n")
+        takeaways = re.search(r"(?im)^#{2,4}\s+(?:NHỮNG ĐIỂM|KEY TAKEAWAYS)", content)
+        if takeaways:
+            content = content[:takeaways.start()] + paragraph + content[takeaways.start():]
+        else:
+            content += paragraph
+
+    # Word count quality check (must match content-quality-standards skill)
     words = len(content.split())
-    if words < 2000:
-        raise ValueError(f"Bài viết chỉ đạt {words} từ (dưới mức tối thiểu 2.000 từ của Trại Cai Nghiện). Hủy xuất bản để bảo vệ chất lượng!")
+    if words < 2500:
+        raise ValueError(f"Bài viết chỉ đạt {words} từ (dưới mức tối thiểu 2.500 từ của Trại Cai Nghiện). Hủy xuất bản để bảo vệ chất lượng!")
 
     bullets = ai_data.get("telegram_bullets", [
         "Không dùng ý chí thô kệch đấu với thuật toán, hãy thiết kế môi trường ít ma sát.",
@@ -333,13 +377,10 @@ def build_article_from_video(video_data: Dict[str, Any], topic: str = "focus") -
 
 Mời bạn cùng Mây bước vào bài viết phân tích chuyên sâu hôm nay trên website Trại Cai Nghiện để khám phá trọn vẹn lộ trình chuyển hóa:
 
-👉 Đọc bài viết đầy đủ tại đây:
-https://traicainghien.com/bai-viet/{slug}
+👉 Đường dẫn đọc bài đầy đủ ở bình luận đầu tiên.
 
 ======
-🌿 TRẠI CAI NGHIỆN — Trở về phiên bản tốt nhất của bạn
-🌐 Website: https://traicainghien.com
-📱 Kênh Telegram Daily: https://t.me/traicainghiendaily"""
+🌿 TRẠI CAI NGHIỆN — Trở về phiên bản tốt nhất của bạn"""
 
     return {
         "article": article_obj,

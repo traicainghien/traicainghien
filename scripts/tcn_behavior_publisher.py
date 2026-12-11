@@ -261,6 +261,9 @@ Trả về DUY NHẤT một khối JSON hợp lệ theo cấu trúc sau (không 
 
 def publish_to_facebook(image_path: str, caption: str, comments: list) -> dict:
     """Uploads photo and posts sequential comments to Facebook Fanpage."""
+    global ACCESS_TOKEN
+    from refresh_tcn_page_token import get_valid_page_token
+    ACCESS_TOKEN = get_valid_page_token()
     url = f"https://graph.facebook.com/v20.0/{PAGE_ID}/photos"
     with open(image_path, "rb") as f:
         files = {"source": f}
