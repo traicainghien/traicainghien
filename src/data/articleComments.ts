@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "ngung-sua-the-gioi-khi-chua-the-don-dep-xong-can-p-20261212": [
+      {
+          "id": "ngung-1",
+          "name": "Hoàng Thùy Linh (Giáo viên Ngữ văn • 31 tuổi)",
+          "content": "Đọc bài 'Ngừng sửa thế giới khi chưa thể dọn dẹp xong căn phòng của mình' xong, mình thấy bớt cô đơn trong cái chuyện này. Mình là giáo viên, tối nào cũng mang bài về nhà chấm. Trước đây vừa chấm vừa bật video cho đỡ buồn, xong chẳng nhớ gì. Bây giờ mình chấm 25 phút rồi nghỉ 5 phút, thấy nhẹ người hơn nhiều.",
+          "date": "3 ngày trước",
+          "likes": 43,
+          "isLongStory": true
+      },
+      {
+          "id": "ngung-2",
+          "name": "Nguyễn Hoàng Nam (Lập trình viên Backend • 28 tuổi)",
+          "content": "Chỗ mình gạch chân là đoạn 'Ngừng sửa thế giới khi chưa thể dọn dẹp xong căn phòng của mình'. Mình thích chỗ tác giả tự nhận mình cũng từng vấp, không đứng trên cao giảng.",
+          "date": "3 ngày trước",
+          "likes": 77
+      },
+      {
+          "id": "ngung-3",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Chỗ mình gạch chân là đoạn 'Ngừng sửa thế giới khi chưa thể dọn dẹp xong căn phòng của mình'. Mình làm luôn, không chờ có động lực: bắt đầu bằng đúng hai phút, không đặt mục tiêu cao hơn.",
+          "date": "2 ngày trước",
+          "likes": 22
+      }
+  ],
   "cach-hack-nao-bo-thoat-khoi-tuong-tuong-tieu-cuc-20261211": [
       {
           "id": "cachh-1",
