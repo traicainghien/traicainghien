@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "ky-luat-khong-can-gong-dan-dat-con-voi-20261212": [
+      {
+          "id": "kylua-1",
+          "name": "Đỗ Văn Sơn (Kỹ sư cơ khí • 27 tuổi)",
+          "content": "Đọc bài 'Kỷ luật không cần gồng: Cách dẫn dắt con voi trong bạn' xong, mình hiểu ra tại sao mình cứ thất bại hoài. Bao nhiêu lần mình tự hứa từ mai sẽ dậy 5 giờ sáng, tập thể dục, đọc sách. Được ba ngày là bỏ, rồi tự dằn vặt cả tháng. Giờ mình mới hiểu là mình đặt mục tiêu to quá so với cái hạch hạnh nhân sợ thay đổi.",
+          "date": "2 ngày trước",
+          "likes": 87,
+          "isLongStory": true
+      },
+      {
+          "id": "kylua-2",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Thứ mình cần nhất hôm nay là đoạn 'Cách dẫn dắt con voi trong bạn'. Mình đọc xong mới hiểu vì sao mấy lần trước mình bỏ cuộc.",
+          "date": "3 ngày trước",
+          "likes": 46
+      },
+      {
+          "id": "kylua-3",
+          "name": "Hoàng Thùy Linh (Giáo viên Ngữ văn • 31 tuổi)",
+          "content": "Mình đã chụp màn hình lại phần 'Cách dẫn dắt con voi trong bạn'. Mình làm luôn, không chờ có động lực: ghi lại mỗi tối một câu mình đã làm được trong ngày.",
+          "date": "2 ngày trước",
+          "likes": 21
+      }
+  ],
   "ngung-sua-the-gioi-khi-chua-the-don-dep-xong-can-p-20261212": [
       {
           "id": "ngung-1",
