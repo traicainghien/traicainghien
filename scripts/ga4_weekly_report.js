@@ -90,11 +90,12 @@ async function main() {
   ];
   const output = { propertyId: PROPERTY_ID, periods: {} };
   for (const period of periods) {
-    const [totals, events, campaigns, pages] = await Promise.all([
+    const [totals, events, campaigns, pages, sources] = await Promise.all([
       report(token, period.startDate, period.endDate, [], metrics),
       report(token, period.startDate, period.endDate, ['eventName'], ['eventCount']),
       report(token, period.startDate, period.endDate, ['sessionCampaignName'], ['sessions']),
-      report(token, period.startDate, period.endDate, ['pagePath'], ['screenPageViews'])
+      report(token, period.startDate, period.endDate, ['pagePath'], ['screenPageViews']),
+      report(token, period.startDate, period.endDate, ['sessionSourceMedium'], ['sessions'])
     ]);
     output.periods[period.name] = {
       startDate: period.startDate,
@@ -102,7 +103,8 @@ async function main() {
       totals: firstMetrics(totals, metrics),
       events: (events.rows || []).map(row => ({ name: row.dimensionValues[0].value, count: Number(row.metricValues[0].value) })),
       campaigns: (campaigns.rows || []).map(row => ({ name: row.dimensionValues[0].value, sessions: Number(row.metricValues[0].value) })),
-      pages: (pages.rows || []).map(row => ({ path: row.dimensionValues[0].value, views: Number(row.metricValues[0].value) }))
+      pages: (pages.rows || []).map(row => ({ path: row.dimensionValues[0].value, views: Number(row.metricValues[0].value) })),
+      trafficSources: (sources.rows || []).map(row => ({ sourceMedium: row.dimensionValues[0].value, sessions: Number(row.metricValues[0].value) }))
     };
   }
   process.stdout.write(`${JSON.stringify(output, null, 2)}\n`);
