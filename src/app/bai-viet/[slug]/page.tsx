@@ -10,6 +10,7 @@ import ShareButtons from "@/components/ShareButtons";
 import CommentSection from "@/components/CommentSection";
 import RelatedArticles from "@/components/RelatedArticles";
 import ArticleAnalytics from "@/components/analytics/ArticleAnalytics";
+import TrackedCtaLink from "@/components/analytics/TrackedCtaLink";
 import { absoluteUrl, createBreadcrumbJsonLd } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -632,12 +633,14 @@ export default async function ArticleDetailPage({
           Thực hiện bài trắc nghiệm 25 câu hỏi khoa học để nhận diện các bẫy xao nhãng vô thức, bóc tách &apos;khoản thuế vô hình&apos; đang đánh cắp thời gian và nhận ngay lộ trình Kaizen lấy lại sự tập trung đỉnh cao.
         </p>
         <div className="pt-2">
-          <Link
+          <TrackedCtaLink
             href="/trac-nghiem"
+            name="focus_quiz"
+            placement="article_footer"
             className="inline-block px-8 py-3.5 rounded-xl text-xs md:text-sm font-semibold text-white bg-[#3A5A40] hover:bg-[#2F4A34] dark:bg-[#4E7655] dark:hover:bg-[#3D6244] transition-all shadow-md hover:scale-105"
           >
             Đo chỉ số tập trung sâu (3 phút)
-          </Link>
+          </TrackedCtaLink>
         </div>
       </div>
 

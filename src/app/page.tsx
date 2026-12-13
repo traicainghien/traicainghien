@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Sparkles, ArrowRight, BookOpen, Compass, ShieldCheck, Heart, CheckCircle2, Clock, Calendar } from "lucide-react";
 import { articles } from "@/data/articles";
+import TrackedCtaLink from "@/components/analytics/TrackedCtaLink";
 
 export default function HomePage() {
   return (
@@ -29,13 +30,15 @@ export default function HomePage() {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <Link
+            <TrackedCtaLink
               href="/trac-nghiem"
+              name="focus_quiz"
+              placement="home_hero"
               className="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-semibold text-white bg-[#3A5A40] hover:bg-[#2F4A34] shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
             >
               <span>Đo mức độ mất tập trung (3 phút)</span>
               <ArrowRight className="w-4 h-4" />
-            </Link>
+            </TrackedCtaLink>
             <Link
               href="/gioi-thieu"
               className="w-full sm:w-auto px-7 py-4 rounded-2xl text-base font-semibold border border-[#E6E1D8] text-[#2D312E] hover:bg-black/5 transition-all"
