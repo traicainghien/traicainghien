@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "george-washington-ky-luat-khong-can-gong-20261213": [
+      {
+          "id": "george-1",
+          "name": "Đỗ Văn Sơn (Kỹ sư cơ khí • 27 tuổi)",
+          "content": "Đọc bài 'George Washington: Bí Quyết Kỷ Luật Tự Thân Không Cần Phải Gồng' xong, mình thấy bớt cô đơn trong cái chuyện này. Bao nhiêu lần mình tự hứa từ mai sẽ dậy 5 giờ sáng, tập thể dục, đọc sách. Được ba ngày là bỏ, rồi tự dằn vặt cả tháng. Giờ mình mới hiểu là mình đặt mục tiêu to quá so với cái hạch hạnh nhân sợ thay đổi.",
+          "date": "1 ngày trước",
+          "likes": 86,
+          "isLongStory": true
+      },
+      {
+          "id": "george-2",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Mình dừng lại lâu nhất ở phần 'Bí Quyết Kỷ Luật Tự Thân Không Cần Phải Gồng'. Mình đọc xong mới hiểu vì sao mấy lần trước mình bỏ cuộc.",
+          "date": "2 giờ trước",
+          "likes": 63
+      },
+      {
+          "id": "george-3",
+          "name": "Ngô Tuấn Kiệt (Nhân viên thiết kế đồ họa)",
+          "content": "Thứ mình cần nhất hôm nay là đoạn 'Bí Quyết Kỷ Luật Tự Thân Không Cần Phải Gồng'. Mình làm luôn, không chờ có động lực: nói với một người bạn để có người nhắc mình.",
+          "date": "2 ngày trước",
+          "likes": 21
+      }
+  ],
   "cach-bat-nao-bo-lam-viec-kho-dopamine-detox-20261213": [
       {
           "id": "cachb-1",
