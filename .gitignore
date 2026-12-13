@@ -22,6 +22,7 @@
 .env.local.bak-*
 backups/
 scripts/.tmp/
+.secrets/
 scripts/*.bak-*
 scripts/*.pre-*
 scripts/*history.json
