@@ -12,7 +12,8 @@
     "seo:index": "node scripts/google_indexer.js",
     "seo:report": "node scripts/seo_monitor.js",
     "seo:audit": "node scripts/audit_seo.js",
-    "seo:links": "node scripts/ensure_internal_links.js"
+    "seo:links": "node scripts/ensure_internal_links.js",
+    "analytics:weekly": "node scripts/ga4_weekly_report.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
