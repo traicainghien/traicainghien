@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "tap-chan-de-nao-khoe-bi-thuat-tap-trung-sang-tao-20261213": [
+      {
+          "id": "tapch-1",
+          "name": "Nguyễn Hoàng Nam (Lập trình viên Backend • 28 tuổi)",
+          "content": "Đọc bài 'Tập Chân Để Não Khỏe: Bí Thuật Để Tập Trung Và Sáng Tạo Hơn' xong, mình mới dám thừa nhận với bản thân một chuyện. Suốt nửa năm nay mình vật lộn với mấy cơn nhảy tab liên tục. Đang code dở là ngón tay tự bật sang mạng xã hội, lướt mười phút rồi quay lại quên mất mình đang làm gì. Đọc phần giải thích về dopamine mình mới hiểu não mình không lười, nó chỉ đang bị bơm kích thích quá liều.",
+          "date": "2 ngày trước",
+          "likes": 93,
+          "isLongStory": true
+      },
+      {
+          "id": "tapch-2",
+          "name": "Trịnh Công Minh (Nhân viên kinh doanh • 26 tuổi)",
+          "content": "Mình vừa đọc to đoạn này cho vợ nghe, phần 'Bí Thuật Để Tập Trung Và Sáng Tạo Hơn'. Mình đọc xong mới hiểu vì sao mấy lần trước mình bỏ cuộc.",
+          "date": "3 ngày trước",
+          "likes": 52
+      },
+      {
+          "id": "tapch-3",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Cái mình thích là cách bài nói về 'Bí Thuật Để Tập Trung Và Sáng Tạo Hơn'. Mình làm luôn, không chờ có động lực: nói với một người bạn để có người nhắc mình.",
+          "date": "3 ngày trước",
+          "likes": 21
+      }
+  ],
   "ky-luat-khong-can-gong-dan-dat-con-voi-20261212": [
       {
           "id": "kylua-1",
