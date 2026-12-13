@@ -41,14 +41,10 @@ def get_env_variable(var_name):
     return ""
 
 BOT_TOKEN = get_env_variable("TELEGRAM_BOT_TOKEN")
-if not BOT_TOKEN:
-    raise RuntimeError("TELEGRAM_BOT_TOKEN is required")
 ADMIN_CHAT_ID = get_env_variable("TELEGRAM_ADMIN_CHAT_ID") or "488901419"
 HDQT_GROUP_CHAT_ID = get_env_variable("TELEGRAM_HDQT_GROUP_ID") or "-1004401199553"
 HDQT_TOPIC_THREAD_ID = int(get_env_variable("TELEGRAM_HDQT_TOPIC_ID") or 19)
 MOD_SECRET = get_env_variable("MODERATION_SECRET")
-if not MOD_SECRET:
-    raise RuntimeError("MODERATION_SECRET is required")
 SITE_URL = get_env_variable("NEXT_PUBLIC_SITE_URL") or "https://traicainghien.com"
 
 # Đường dẫn thư mục Hermes trên máy cá nhân của Bố (nếu có trên môi trường local)
@@ -162,6 +158,8 @@ def record_task_log(task_name: str, status: str, channel: str, time_str: str = N
 
     # 5. Đồng bộ nhanh về Website API (để Hermes có thể query bất kỳ lúc nào qua HTTP)
     try:
+        if not MOD_SECRET:
+            raise ValueError("MODERATION_SECRET missing; website sync skipped")
         api_url = f"{SITE_URL}/api/tasks"
         req_data = {
             "task": task_name,
@@ -182,8 +180,8 @@ def record_task_log(task_name: str, status: str, channel: str, time_str: str = N
         )
         urllib.request.urlopen(req, timeout=5)
     except Exception as e:
-        # Website sync failure is non-fatal
-        pass
+        # Website sync failure is non-fatal; local logs remain available.
+        print(f"[Task Logger] Website sync skipped: {type(e).__name__}")
 
     print(f"[Task Logger] ✅ Đã lưu vết task: [{status.upper()}] {task_name} lúc {time_str}")
 
@@ -193,6 +191,8 @@ def send_telegram_direct_and_group(text: str):
     """
     if not ENABLE_TELEGRAM_REALTIME:
         return {"disabled": True, "note": "Real-time Telegram notifications disabled by Bố"}
+    if not BOT_TOKEN:
+        return {"ok": False, "error": "TELEGRAM_BOT_TOKEN missing"}
 
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     try:

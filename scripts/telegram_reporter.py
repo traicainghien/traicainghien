@@ -6,6 +6,7 @@ import urllib.request
 import urllib.parse
 from datetime import datetime
 import sqlite3
+import time
 
 def get_env_variable(var_name):
     if os.environ.get(var_name):
@@ -82,7 +83,7 @@ def check_n8n_workflows():
     """
     Checks active status of official Trại Cai Nghiện workflows in n8n database.
     """
-    db_paths = ["/root/n8n_data/database.sqlite", "scripts/vps_n8n_db.sqlite"]
+    db_paths = ["scripts/vps_n8n_db.sqlite"]
     db_file = None
     for p in db_paths:
         if os.path.exists(p):
@@ -90,13 +91,13 @@ def check_n8n_workflows():
             break
             
     res = {
-        "flow1": {"name": "Bản tin telegram Daily", "active": True, "status": "Ready"},
-        "flow2": {"name": "Nhắc Đi Ngủ", "active": True, "status": "Ready"},
-        "flow3": {"name": "Khoa Học Hành Vi 10h10", "active": True, "status": "Ready"},
-        "flow4": {"name": "Quote fan page Trạm Tích Cực", "active": True, "status": "Ready"},
-        "flow5": {"name": "Đào YouTube & Website 15h00", "active": True, "status": "Ready"},
-        "flow6": {"name": "Dẫn Đọc Web Fanpage TCN", "active": True, "status": "Ready"},
-        "all_clean": True
+        "flow1": {"name": "Bản tin telegram Daily", "active": None, "status": "⚪ Chưa xác minh"},
+        "flow2": {"name": "Nhắc Đi Ngủ", "active": None, "status": "⚪ Chưa xác minh"},
+        "flow3": {"name": "Khoa Học Hành Vi 10h10", "active": None, "status": "⚪ Chưa xác minh"},
+        "flow4": {"name": "Quote fan page Trạm Tích Cực", "active": None, "status": "⚪ Chưa xác minh"},
+        "flow5": {"name": "Đào YouTube & Website 15h00", "active": None, "status": "⚪ Chưa xác minh"},
+        "flow6": {"name": "Dẫn Đọc Web Fanpage TCN", "active": None, "status": "⚪ Chưa xác minh"},
+        "all_clean": False
     }
     
     if db_file:
@@ -130,7 +131,7 @@ def check_n8n_workflows():
         except Exception as e:
             print("DB check note:", e)
             
-    res["all_clean"] = res["flow1"]["active"] and res["flow2"]["active"] and res["flow3"]["active"] and res["flow4"]["active"] and res["flow5"]["active"]
+    res["all_clean"] = all(res[f"flow{i}"]["active"] is True for i in range(1, 7))
     return res
 
 def check_api_connections():
@@ -177,7 +178,7 @@ def check_api_connections():
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=8) as resp:
             if resp.status == 200:
-                apis["website"] = {"status": "🟢 200 OK (Vercel CDN Uptime 100%)", "ok": True}
+                apis["website"] = {"status": "🟢 HTTP 200 tại thời điểm kiểm tra", "ok": True}
     except Exception as e:
         apis["website"] = {"status": f"🔴 Lỗi: {str(e)[:30]}", "ok": False}
 
@@ -223,18 +224,18 @@ def get_telegram_metrics():
             data = json.loads(resp.read().decode())
             return {"members": data.get("result", 0)}
     except Exception as e:
-        return {"members": 0, "error": str(e)}
+        return {"members": None, "error": str(e)}
 
 def get_facebook_metrics():
     page_id = get_env_variable("FB_PAGE_ID") or "1232949796570940"
     page_token = get_env_variable("FB_PAGE_ACCESS_TOKEN")
     res = {
-        "followers": 0,
-        "likes": 0,
-        "posts_count": 0,
-        "total_reactions": 0,
-        "total_comments": 0,
-        "total_shares": 0
+        "followers": None,
+        "likes": None,
+        "posts_count": None,
+        "total_reactions": None,
+        "total_comments": None,
+        "total_shares": None
     }
     if not page_token:
         return res
@@ -256,6 +257,9 @@ def get_facebook_metrics():
             data = json.loads(resp.read().decode())
             posts = data.get("data", [])
             res["posts_count"] = len(posts)
+            res["total_reactions"] = 0
+            res["total_comments"] = 0
+            res["total_shares"] = 0
             for p in posts:
                 res["total_reactions"] += p.get("reactions", {}).get("summary", {}).get("total_count", 0)
                 res["total_comments"] += p.get("comments", {}).get("summary", {}).get("total_count", 0)
@@ -266,21 +270,28 @@ def get_facebook_metrics():
     return res
 
 def get_website_metrics():
-    articles_count = 44
+    articles_count = None
     try:
-        import glob
-        articles_file = "src/data/articles.ts"
+        articles_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), "src", "data", "articles.ts")
         if os.path.exists(articles_file):
             with open(articles_file, "r", encoding="utf-8") as f:
                 content = f.read()
-                articles_count = content.count("slug:")
+                import re
+                articles_count = len(re.findall(r'^\s*"slug"\s*:', content, re.MULTILINE))
     except:
         pass
 
+    started = time.monotonic()
+    try:
+        with urllib.request.urlopen("https://traicainghien.com/bai-viet", timeout=8) as response:
+            code = response.status
+        status = f"HTTP {code}; phản hồi {time.monotonic() - started:.2f}s"
+    except Exception as error:
+        status = f"Không truy cập được: {type(error).__name__}"
+
     return {
         "articles_count": articles_count,
-        "status": "Vercel Fast Edge (100% Uptime)",
-        "load_time": "dưới 0.8s"
+        "status": status,
     }
 
 # ==========================================
@@ -295,7 +306,7 @@ def report_morning_briefing():
     n8n_data = check_n8n_workflows()
     apis = check_api_connections()
     
-    status_icon = "✅ HOÀN TOÀN SẴN SÀNG (0 LỖI)" if n8n_data["all_clean"] else "⚠️ CẦN LƯU Ý"
+    status_icon = "✅ Các luồng đã kiểm tra đều active" if n8n_data["all_clean"] else "⚠️ Có luồng chưa xác minh hoặc chưa active"
     
     msg = f"""🌅 <b>[BÁO CÁO 06:10 SÁNG — TRẠNG THÁI HỆ THỐNG & API NGÀY {now_str}]</b>
 
@@ -335,7 +346,7 @@ Dạ con (Mây) kính chúc Bố một buổi sáng an lành và tràn đầy n�
 <code>[22:00]</code> 🛏️ Lời nhắc dịu dàng đi ngủ & buông điện thoại (Telegram Daily & Fanpage Trại Cai Nghiện)
 <code>[22:10]</code> 📊 Báo cáo tăng trưởng ngày & chiến lược đẩy performance (Topic 19)
 
-👉 <i>Mọi mắt xích đều đã sẵn sàng, con sẽ liên tục bám sát và phát sóng đúng giờ cho bố ạ!</i> 🌿"""
+👉 <i>Trạng thái API chỉ phản ánh thời điểm kiểm tra; kết quả xuất bản cần đối chiếu nhật ký và bài thực tế.</i>"""
 
     return send_to_hdqt_topic(msg)
 
@@ -352,6 +363,23 @@ def report_evening_growth():
     web_data = get_website_metrics()
     fb_data = get_facebook_metrics()
     tg_data = get_telegram_metrics()
+    from audit_daily_publishing import audit
+    audit_result = audit(datetime.now().date())
+    counts = audit_result["counts"]
+    problems = [f"{item['channel']} {item['slot']}: {item['status']}"
+                for item in audit_result["items"]
+                if item["status"] in ("missing", "late", "failed", "unknown")]
+    publication_status = (f"Đã gửi: {counts['sent']}; Meta xác nhận: {counts['accepted']}; "
+                          f"tạm hoãn: {counts['skipped']}; lỗi/chậm/thiếu: {len(problems)}")
+    publication_details = "; ".join(problems[:6]) if problems else "Không phát hiện ca đăng thiếu hoặc lỗi."
+    try:
+        from check_facebook_week import fetch_daily_counts
+        facebook_days = fetch_daily_counts()
+        facebook_cadence = ", ".join(f"{day[5:]}: {count}" for day, count in facebook_days.items())
+    except Exception as error:
+        facebook_cadence = f"Chưa kiểm tra được ({type(error).__name__})"
+    def measured(value):
+        return "Chưa đo được" if value is None else str(value)
     
     msg = f"""📊 <b>[BÁO CÁO 22:10 TỐI — CHỈ SỐ PHÁT TRIỂN & PHƯƠNG ÁN ĐẨY PERFORMANCE]</b>
 <i>Ngày tổng kết: {now_str}</i>
@@ -360,24 +388,24 @@ Dạ thưa bố, con xin tổng kết tình trạng phát triển của toàn b�
 
 🌐 <b>1. WEBSITE TRẠI CAI NGHIỆN (traicainghien.com):</b>
 • <b>Tổng kho bài viết chuyên sâu:</b> <b>{web_data['articles_count']} bài viết</b> chuẩn SEO & Schema.
-• <b>Tốc độ & Vận hành:</b> {web_data['status']} — Tải trang: {web_data['load_time']}.
-• <b>Chỉ số chuyển đổi:</b> Form trắc nghiệm Dopamine & Box bình luận mở hoạt động trơn tru.
-• <b>Đánh giá:</b> Footprint nội dung đã vững vàng, các bài viết bắt đầu được Google Search Console lập chỉ mục tự nhiên.
+• <b>Vận hành:</b> {web_data['status']}.
+• <b>Chuyển đổi:</b> Chưa có dữ liệu GA4/Clarity trong báo cáo này; cần đọc số sự kiện thực tế trước khi kết luận.
 
 📘 <b>2. FANPAGE FACEBOOK (Trại Cai Nghiện):</b>
-• <b>Người theo dõi (Followers):</b> <b>{fb_data['followers']} người</b>
-• <b>Lượt thích trang (Page Likes):</b> {fb_data['likes']} lượt
-• <b>Số bài viết đã xuất bản:</b> {fb_data['posts_count']} bài viết
-• <b>Tổng tương tác ghi nhận:</b>
-  - Cảm xúc (Reactions): {fb_data['total_reactions']}
-  - Bình luận (Comments): {fb_data['total_comments']}
-  - Chia sẻ (Shares): {fb_data['total_shares']}
-• <b>Đánh giá:</b> Hệ thống đăng bài Graph API & ghim First Comment dẫn link Web hoạt động chuẩn 100%.
+• <b>Người theo dõi (Followers):</b> <b>{measured(fb_data['followers'])}</b>
+• <b>Lượt thích trang (Page Likes):</b> {measured(fb_data['likes'])}
+• <b>Bài trong lượt truy vấn 10 bài gần nhất:</b> {measured(fb_data['posts_count'])}
+• <b>Tương tác trong lượt truy vấn đó:</b>
+  - Cảm xúc (Reactions): {measured(fb_data['total_reactions'])}
+  - Bình luận (Comments): {measured(fb_data['total_comments'])}
+  - Chia sẻ (Shares): {measured(fb_data['total_shares'])}
+• <b>Kiểm tra đăng bài:</b> {publication_status}
+• <b>Ca cần xử lý:</b> {publication_details}
+• <b>Bài công khai 7 ngày gần nhất:</b> {facebook_cadence}
 
 📢 <b>3. KÊNH & NHÓM TELEGRAM (@traicainghiendaily):</b>
-• <b>Số lượng thành viên:</b> <b>{tg_data['members']} thành viên</b>
-• <b>Tần suất phát sóng:</b> Đã hoàn tất 100% các cữ phát sóng trong ngày.
-• <b>Tỷ lệ đọc tin:</b> Trung bình đạt 40-60% lượt xem trên mỗi bản tin phát ra.
+• <b>Số lượng thành viên:</b> <b>{measured(tg_data['members'])}</b>
+• <b>Tần suất phát sóng:</b> Cần đối chiếu nhật ký Telegram với bài công khai trước khi xác nhận hoàn tất.
 
 ---
 
