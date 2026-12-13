@@ -7,6 +7,8 @@
 - Sitemap không có lỗi/cảnh báo khi Google tải. Trường `contents[].indexed` của Sitemaps API đã deprecated; không dùng nó để báo cáo số trang được lập chỉ mục.
 - URL Inspection cho thấy trang chủ và bốn bài mẫu đã được lập chỉ mục; bài Deep Work đang ở trạng thái `Discovered - currently not indexed`. Đây là mẫu 6 URL, chưa phải số liệu toàn site.
 - Lượt hiển thị cũ phần lớn ghi nhận ở `www`; chuyển hướng 308 từ `www` sang domain chuẩn `traicainghien.com` hoạt động khi kiểm tra ngày 13/12.
+- GA4 property `567604900`, tuần 6–12/12: 2 người dùng hoạt động, 2 người dùng mới, 5 phiên, 2 phiên tương tác và 9 lượt xem trang. Bảng campaign có 3 phiên `(direct)`, 2 phiên `(referral)`, chưa có phiên mang tên chiến dịch UTM. Mẫu quá nhỏ để kết luận về hiệu quả từng kênh.
+- Đối chiếu script đang chạy trên VPS cho thấy teaser Facebook 20:30, bình luận bài hành vi 10:10 và bình luận bài tự động đã gắn UTM cho link bài viết. Git `main` chưa chứa hết các chỉnh sửa trực tiếp trên VPS; không thay thế script VPS từ Git khi chưa đồng bộ đầy đủ. Không có campaign trong GA4 không chứng minh link UTM lỗi, vì có thể chưa có lượt nhấp được đo hoặc người đọc chưa đồng ý analytics.
 
 ## Việc đã làm
 
