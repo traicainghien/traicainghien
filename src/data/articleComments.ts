@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "cach-bat-nao-bo-lam-viec-kho-dopamine-detox-20261213": [
+      {
+          "id": "cachb-1",
+          "name": "Đặng Minh Quân (Project Manager • 30 tuổi)",
+          "content": "Đọc bài 'Cách bắt não bộ làm việc khó: Nghệ thuật cai nghiện Dopamine' xong, mình thấy nhẹ hơn hẳn. Mình từng nghĩ mình thiếu kỷ luật. Hóa ra là mình đang bắt một bộ não thời đồ đá chạy trong cái máy đánh bạc. Hôm nay mình để điện thoại ở phòng khác và làm liền một mạch 45 phút, cảm giác khác hẳn mọi hôm.",
+          "date": "2 ngày trước",
+          "likes": 83,
+          "isLongStory": true
+      },
+      {
+          "id": "cachb-2",
+          "name": "Trịnh Công Minh (Nhân viên kinh doanh • 26 tuổi)",
+          "content": "Đoạn mình thấy đắt giá nhất là phần 'Nghệ thuật cai nghiện Dopamine'. Mình thích cách bài viết chỉ ra hệ thống chứ không đổ lỗi cho người dùng.",
+          "date": "3 ngày trước",
+          "likes": 56
+      },
+      {
+          "id": "cachb-3",
+          "name": "Phan Anh Tú (Chủ tiệm cà phê nhỏ)",
+          "content": "Cái này mình sẽ kể lại với học trò, nhất là phần 'Nghệ thuật cai nghiện Dopamine'. Mình làm luôn, không chờ có động lực: dán một tờ giấy nhắc ngay trên màn hình máy tính.",
+          "date": "3 ngày trước",
+          "likes": 30
+      }
+  ],
   "tap-chan-de-nao-khoe-bi-thuat-tap-trung-sang-tao-20261213": [
       {
           "id": "tapch-1",
