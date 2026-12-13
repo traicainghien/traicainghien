@@ -116,7 +116,7 @@ async function main() {
       console.log(`       - Cảnh báo: ${sm.warnings} | Lỗi: ${sm.errors}`);
       if (sm.contents) {
         sm.contents.forEach(c => {
-          console.log(`       - Số URL đã gửi: ${c.submitted} | Số URL đã lập chỉ mục: ${c.indexed}`);
+          console.log(`       - Số URL đã gửi: ${c.submitted} | Lập chỉ mục: xem URL Inspection / Page indexing`);
         });
       }
     });
@@ -154,7 +154,7 @@ async function main() {
   }
 
   console.log('\n==================================================');
-  console.log('✅ Kết nối ổn định 100%. Sẵn sàng phục vụ bố!');
+  console.log('Đã đọc phản hồi Search Console. Số URL lập chỉ mục cần kiểm tra bằng URL Inspection / Page indexing.');
 }
 
 main().catch(console.error);

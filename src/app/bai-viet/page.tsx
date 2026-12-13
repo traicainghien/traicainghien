@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { articles } from "@/data/articles";
+import { focusReadingPath } from "@/data/focusReadingPath";
 import { ArrowRight, ArrowLeft, Clock } from "lucide-react";
 
 const ITEMS_PER_PAGE = 15;
@@ -249,6 +250,28 @@ function BaiVietContent() {
           </span>
         </button>
       </div>
+
+      <section aria-labelledby="focus-path-title" className="rounded-3xl border border-[#DDE5DC] dark:border-[#35463A] bg-[#F2F5EE] dark:bg-[#1E2921] p-6 sm:p-8">
+        <div className="max-w-3xl mb-6">
+          <h2 id="focus-path-title" className="font-serif text-2xl font-bold text-[#2D312E] dark:text-[#F0ECE6]">Bắt đầu lấy lại sự tập trung từ đâu?</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#526157] dark:text-[#B8C6BA]">Đọc theo 5 bước, từ nhận ra lúc mình xao nhãng đến xây một thói quen nhỏ có thể duy trì. Mỗi bài đều có một việc để thử ngay.</p>
+        </div>
+        <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {focusReadingPath.map((item, index) => {
+            const article = articles.find(candidate => candidate.slug === item.slug);
+            if (!article) return null;
+            return (
+              <li key={item.slug} className="rounded-2xl bg-white dark:bg-[#26352A] p-5 border border-[#E2E9DF] dark:border-[#3B4E3F]">
+                <span className="text-xs font-semibold text-[#3A5A40] dark:text-[#9ED3A6]">Bước {index + 1} · {item.step}</span>
+                <h3 className="mt-2 font-semibold text-[#2D312E] dark:text-[#F0ECE6] leading-snug">
+                  <Link href={`/bai-viet/${item.slug}`} className="hover:underline">{article.title}</Link>
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#526157] dark:text-[#B8C6BA]">{item.summary}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
 
       {/* Articles Grid (To hơn 25%, mở rộng sang 2 bên) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">

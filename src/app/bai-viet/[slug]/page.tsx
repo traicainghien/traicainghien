@@ -5,13 +5,14 @@ import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { articles } from "@/data/articles";
+import { focusReadingPathBySlug } from "@/data/focusReadingPath";
 import { ArrowLeft, Clock, Calendar, Sparkles, CheckCircle2 } from "lucide-react";
 import ShareButtons from "@/components/ShareButtons";
 import CommentSection from "@/components/CommentSection";
 import RelatedArticles from "@/components/RelatedArticles";
 import ArticleAnalytics from "@/components/analytics/ArticleAnalytics";
 import TrackedCtaLink from "@/components/analytics/TrackedCtaLink";
-import { absoluteUrl, createBreadcrumbJsonLd } from "@/lib/seo";
+import { absoluteUrl, articleDateIso, createBreadcrumbJsonLd } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return articles.map((article) => ({
@@ -61,7 +62,7 @@ export async function generateMetadata({
         },
       ],
       type: "article",
-      publishedTime: article.date,
+      publishedTime: articleDateIso(article.date),
     },
     twitter: {
       card: "summary_large_image",
@@ -356,6 +357,7 @@ export default async function ArticleDetailPage({
   };
 
   const allBlocks = parseMarkdownBlocks(article.content);
+  const focusGuide = focusReadingPathBySlug.get(article.slug);
   // Tách riêng khối "NHỮNG ĐIỂM CHÍNH" để đặt xuống phía dưới cùng, sau "Lời nhắn gửi từ Trại Cai Nghiện"
   const takeawaysBlocks = allBlocks.filter((b) => b.type === "key_takeaways");
   const mainBlocks = allBlocks.filter((b) => b.type !== "key_takeaways");
@@ -366,7 +368,7 @@ export default async function ArticleDetailPage({
     headline: article.title,
     description: article.excerpt,
     image: [absoluteUrl(article.thumbnail)],
-    datePublished: article.date,
+    datePublished: articleDateIso(article.date),
     author: {
       "@type": "Organization",
       name: "Trại Cai Nghiện",
@@ -482,6 +484,14 @@ export default async function ArticleDetailPage({
           </div>
         )}
       </div>
+
+      {focusGuide ? (
+        <section aria-label="Tóm tắt và bước thực hành" className="rounded-2xl border border-[#DDE5DC] dark:border-[#35463A] bg-[#F2F5EE] dark:bg-[#1E2921] p-6 sm:p-8">
+          <h2 className="text-xl font-serif font-bold text-[#2D312E] dark:text-[#F0ECE6]">Điều cần nhớ</h2>
+          <p className="mt-3 leading-relaxed text-[#3A453C] dark:text-[#D5E0D5]">{focusGuide.summary}</p>
+          <p className="mt-4 leading-relaxed text-[#3A453C] dark:text-[#D5E0D5]"><strong>Thử ngay:</strong> {focusGuide.action}</p>
+        </section>
+      ) : null}
 
       {/* Article Body - Trình bày thoáng đãng, chuẩn mực xuất bản, màu sáng nổi bật trong chế độ tối */}
       <div className="article-content text-[#2D312E]/90 dark:text-[#E6E4DF]">
