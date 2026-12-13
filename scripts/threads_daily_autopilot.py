@@ -27,6 +27,7 @@ except ImportError:
     generate_content = None
 
 from buffer_config import BUFFER_TOKEN
+from marketing_links import tracked_url
 from social_image_asset import render_social_card, upload_image_to_buffer, send_image_supply_alert, send_admin_message
 THREADS_CHANNEL_ID = "6aff0425ece6dfde5f1f2b33"
 HISTORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "threads_history.json")
@@ -339,6 +340,14 @@ def run_daily_autopilot(target_date=None):
         slot_name = slot_data["slot"]
         due_at = slot_data["time"]
         text = slot_data["text"]
+        if slot_name.startswith("12:00"):
+            focus_url = tracked_url(
+                "https://traicainghien.com/bai-viet", "threads", "daily_focus_path", target_date
+            )
+            invitation = f"🌐 Bắt đầu lộ trình 5 bước lấy lại sự tập trung: {focus_url}"
+            text = text.replace("🌐 traicainghien.com", invitation)
+            if invitation not in text:
+                text += f"\n\n{invitation}"
         need_img = slot_data["need_image"]
 
         # Kiểm tra nếu due_at đã qua so với thời gian thực thì bỏ qua
