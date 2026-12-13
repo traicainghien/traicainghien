@@ -15,7 +15,7 @@ Các file môi trường, token, lịch sử đăng bài, ảnh/video sinh ra, b
 
 VPS hiện có checkout cũ và nhiều thay đổi vận hành chưa commit. **Không chạy `git pull`, `git reset --hard` hay sao chép cả thư mục từ Git vào checkout đang chạy.** Khi cần cập nhật runtime, kiểm tra file đích và triển khai từng file đã kiểm thử bằng đường dẫn chính xác; giữ bản dự phòng trong thư mục dự án.
 
-`website_article_publisher.py` hiện có logic `git pull --rebase`/`stash` trên checkout đang chạy. Việc version hóa mã không sửa cơ chế này. Trước lần xuất bản bài tự động kế tiếp cần chuyển thao tác Git của publisher sang checkout riêng hoặc có quy trình đồng bộ an toàn; nếu để nguyên có thể xảy ra xung đột khi VPS còn file đã sửa.
+Luồng bài viết dùng `isolated_article_publisher.py`: lấy `origin/main` mới nhất, tạo Git worktree tạm trong `scripts/.tmp`, chèn bài và ảnh, chạy audit, commit đúng bốn file liên quan rồi đẩy `HEAD:main`. Bản checkout đang chạy không bị pull/rebase/stash; sau khi đẩy, ảnh được ghi vào registry runtime để lần sau không chọn lại. Thử bằng một lần chạy thực tế vào lịch kế tiếp và kiểm tra URL bài, commit cùng log nếu luồng báo lỗi.
 
 ## Kiểm tra
 

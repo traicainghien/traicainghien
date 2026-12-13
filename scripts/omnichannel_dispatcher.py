@@ -8,7 +8,7 @@ import urllib.error
 import urllib.parse
 from youtube_content_miner import get_best_video_content, save_processed_id
 from generate_omnichannel_article import build_article_from_video, NoUniqueThumbnailError
-from website_article_publisher import insert_article_to_website, git_commit_and_push
+from isolated_article_publisher import publish_article_to_website
 
 def get_env_variable(var_name):
     if os.environ.get(var_name):
@@ -203,8 +203,11 @@ def run_omnichannel_pipeline(topic="focus"):
     
     print(f"✅ Generated Article: '{article_obj['title']}' (Slug: {slug})")
     
-    # Step 3: Insert into website
-    insert_ok = insert_article_to_website(article_obj)
+    # Step 3: Audit and publish from a clean Git worktree.
+    insert_ok = publish_article_to_website(
+        article_obj,
+        f"feat: add new {actual_topic} article '{article_obj['title']}' from YouTube research",
+    )
     if not insert_ok:
         print("❌ [CRITICAL] Bài viết không vượt qua kiểm toán hoặc không chèn được vào website!")
         print("⛔ NGẮT MẠCH PIPELINE ĐỂ BẢO VỆ HỆ THỐNG — KHÔNG PHÁT SÓNG LINK CHẾT LÊN TELEGRAM & FACEBOOK!")
@@ -213,12 +216,6 @@ def run_omnichannel_pipeline(topic="focus"):
             send_to_hdqt_topic(f"⚠️ <b>[CẢNH BÁO FLOW 03]</b> Bài viết '{article_obj['title']}' không vượt qua kiểm toán website! Mây đã tự động ngắt mạch pipeline để bảo vệ kênh.")
         except:
             pass
-        return False
-        
-    if not git_commit_and_push(
-        f"feat: add new {actual_topic} article '{article_obj['title']}' from YouTube research"
-    ):
-        print("❌ Website deploy failed; keeping generated article locally and stopping broadcasts.")
         return False
         
     # Step 4: Share to Telegram

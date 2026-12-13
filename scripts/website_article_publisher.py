@@ -278,10 +278,10 @@ def _extract_existing_comment_texts(content):
     return texts
 
 
-def insert_comments_for_slug(article_obj):
-    if not os.path.exists(COMMENTS_FILE):
+def insert_comments_for_slug(article_obj, comments_file=COMMENTS_FILE):
+    if not os.path.exists(comments_file):
         return True
-    with open(COMMENTS_FILE, "r", encoding="utf-8") as f:
+    with open(comments_file, "r", encoding="utf-8") as f:
         content = f.read()
     slug = article_obj["slug"]
     if f'"{slug}":' in content or f"'{slug}':" in content:
@@ -298,52 +298,39 @@ def insert_comments_for_slug(article_obj):
     indented_comments = f'  "{slug}": ' + comments_json.replace("\n", "\n  ") + ",\n"
     
     new_content = content[:pos + len(marker)] + indented_comments + content[pos + len(marker):]
-    with open(COMMENTS_FILE, "w", encoding="utf-8") as f:
+    with open(comments_file, "w", encoding="utf-8") as f:
         f.write(new_content)
-    print(f"✅ Đã chèn 3 bình luận seeding độc bản cho '{slug}' vào {COMMENTS_FILE}")
+    print(f"✅ Đã chèn 3 bình luận seeding độc bản cho '{slug}' vào {comments_file}")
     return True
 
-def sync_latest_git():
-    """
-    Kéo mã nguồn mới nhất từ GitHub trước khi thao tác để không bao giờ bị đè code.
-    """
-    try:
-        print("🔄 [GIT SYNC] Đang kéo cập nhật mới nhất từ GitHub trước khi xuất bản...")
-        res = subprocess.run(["git", "pull", "--rebase"], capture_output=True, text=True)
-        print("Git pull result:", res.stdout.strip() if res.stdout else "Up to date")
-        return True
-    except Exception as e:
-        print(f"⚠️ [GIT SYNC NOTE] {e}")
-        return False
-
-def insert_article_to_website(article_obj):
+def insert_article_to_website(article_obj, project_root=BASE_DIR):
     """
     Chèn bài viết mới vào rawArticles trong src/data/articles.ts, bình luận vào articleComments.ts và chạy kiểm toán an toàn.
     """
-    # Bước 1: Luôn đồng bộ Git mới nhất
-    sync_latest_git()
+    articles_file = os.path.join(project_root, "src", "data", "articles.ts")
+    comments_file = os.path.join(project_root, "src", "data", "articleComments.ts")
 
-    if not os.path.exists(ARTICLES_FILE):
-        print(f"❌ File not found: {ARTICLES_FILE}")
+    if not os.path.exists(articles_file):
+        print(f"❌ File not found: {articles_file}")
         return False
         
-    with open(ARTICLES_FILE, "r", encoding="utf-8") as f:
+    with open(articles_file, "r", encoding="utf-8") as f:
         old_articles_content = f.read()
         
     old_comments_content = ""
-    if os.path.exists(COMMENTS_FILE):
-        with open(COMMENTS_FILE, "r", encoding="utf-8") as f:
+    if os.path.exists(comments_file):
+        with open(comments_file, "r", encoding="utf-8") as f:
             old_comments_content = f.read()
         
     slug = article_obj["slug"]
     if f'"slug": "{slug}"' in old_articles_content or f"'slug': '{slug}'" in old_articles_content:
-        print(f"ℹ️ Bài viết với slug '{slug}' đã tồn tại trong {ARTICLES_FILE}")
+        print(f"ℹ️ Bài viết với slug '{slug}' đã tồn tại trong {articles_file}")
         return True
         
     marker = "const rawArticles: Article[] = ["
     pos = old_articles_content.find(marker)
     if pos == -1:
-        print(f"❌ Marker '{marker}' not found in {ARTICLES_FILE}")
+        print(f"❌ Marker '{marker}' not found in {articles_file}")
         return False
         
     insert_pos = pos + len(marker)
@@ -351,82 +338,36 @@ def insert_article_to_website(article_obj):
     indented_json = "\n  " + article_json.replace("\n", "\n  ") + ","
     
     new_content = old_articles_content[:insert_pos] + indented_json + old_articles_content[insert_pos:]
-    with open(ARTICLES_FILE, "w", encoding="utf-8") as f:
+    with open(articles_file, "w", encoding="utf-8") as f:
         f.write(new_content)
         
-    print(f"✅ Đã chèn bài viết '{article_obj['title']}' vào {ARTICLES_FILE}")
+    print(f"✅ Đã chèn bài viết '{article_obj['title']}' vào {articles_file}")
 
     # Chèn bình luận seeding độc bản
-    insert_comments_for_slug(article_obj)
+    if not insert_comments_for_slug(article_obj, comments_file):
+        return False
 
     # Bước 2: Chạy kiểm toán tự động (Audit Gate) để cập nhật Registry và chống đè
     try:
         print("🛡️ [MÂY & AGENT 5] Khởi chạy kiểm toán bài viết tự động...")
-        audit_res = subprocess.run(["node", os.path.join(BASE_DIR, "scripts", "audit_all_articles.js")], cwd=BASE_DIR, capture_output=True, text=True)
+        audit_res = subprocess.run(["node", os.path.join(project_root, "scripts", "audit_all_articles.js")], cwd=project_root, capture_output=True, text=True)
         if audit_res.returncode != 0:
             print("❌ [LỖI KIỂM TOÁN] Bài viết không đạt chuẩn! Chi tiết:")
             print(audit_res.stderr or audit_res.stdout)
             # Revert files nếu audit fail
-            with open(ARTICLES_FILE, "w", encoding="utf-8") as f:
+            with open(articles_file, "w", encoding="utf-8") as f:
                 f.write(old_articles_content)
             if old_comments_content:
-                with open(COMMENTS_FILE, "w", encoding="utf-8") as f:
+                with open(comments_file, "w", encoding="utf-8") as f:
                     f.write(old_comments_content)
             print("↩️ Đã hoàn tác file articles.ts và articleComments.ts để bảo vệ hệ thống.")
             return False
         print("✅ Kiểm toán thành công! Sổ đăng ký article_registry.json đã được cập nhật tự động.")
     except Exception as e:
-        print(f"⚠️ Lưu ý kiểm toán: {e}")
+        print(f"❌ Không chạy được kiểm toán: {e}")
+        return False
 
     return True
 
-def git_commit_and_push(commit_message):
-    """
-    Commits changes và push lên tất cả remote GitHub để kích hoạt Vercel deploy.
-    Được trang bị cơ chế tự phục hồi, stash an toàn và kiểm tra mã lỗi nghiêm ngặt.
-    """
-    try:
-        # Add cả articles, registry, comments và thư mục ảnh
-        files_to_add = [ARTICLES_FILE]
-        if os.path.exists(REGISTRY_FILE):
-            files_to_add.append(REGISTRY_FILE)
-        if os.path.exists(COMMENTS_FILE):
-            files_to_add.append(COMMENTS_FILE)
-        art_dir = os.path.join(BASE_DIR, "public", "images", "articles")
-        if os.path.exists(art_dir):
-            files_to_add.append(art_dir)
-
-        subprocess.run(["git", "add"] + files_to_add, cwd=BASE_DIR, check=True)
-        subprocess.run(["git", "commit", "-m", commit_message], cwd=BASE_DIR, check=True)
-        print("Git commit thành công. Đang đồng bộ và đẩy lên GitHub...")
-
-        # Stash bất kỳ file nháp/log nào còn sót lại để pull --rebase không bao giờ bị nghẽn
-        stashed = False
-        stash_res = subprocess.run(["git", "stash"], cwd=BASE_DIR, capture_output=True, text=True)
-        if "Saved working directory" in (stash_res.stdout or ""):
-            stashed = True
-
-        try:
-            # Pull rebase từ origin main
-            pull_res = subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=BASE_DIR, capture_output=True, text=True)
-            if pull_res.returncode != 0:
-                print(f"⚠️ Cảnh báo git pull --rebase: {pull_res.stderr.strip()}")
-                subprocess.run(["git", "rebase", "--abort"], cwd=BASE_DIR, capture_output=True)
-        finally:
-            if stashed:
-                subprocess.run(["git", "stash", "pop"], cwd=BASE_DIR, capture_output=True)
-
-        # Push lên remote origin (sẽ tự đẩy vào cả 2 kho GitHub đã cấu hình)
-        push_res = subprocess.run(["git", "push", "origin", "main"], cwd=BASE_DIR, capture_output=True, text=True)
-        if push_res.returncode == 0:
-            print("🚀 Git push thành công lên GitHub! Vercel đã nhận webhook và đang deploy.")
-            return True
-        else:
-            print(f"❌ Git push thất bại (exit code {push_res.returncode}): {push_res.stderr.strip()}")
-            return False
-    except Exception as e:
-        print("Git commit/push exception:", e)
-        return False
-
 if __name__ == "__main__":
-    print("Article publisher ready with Auto Git-Sync & Data Integrity Gate.")
+    print("Article publisher ready with isolated Git worktree & Data Integrity Gate.")
