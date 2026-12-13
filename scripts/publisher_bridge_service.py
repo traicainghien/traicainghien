@@ -16,6 +16,18 @@ import time
 
 PORT = 5005
 BIND_HOST = "0.0.0.0"
+NON_RETRYABLE_MARKERS = (
+    "permission",
+    "access denied",
+    "invalid oauth",
+    "can_post=false",
+    "unauthorized",
+    "forbidden",
+    "kho tranh zen da can",
+    "kho tranh zen đã cạn",
+    "khong con anh cinematic",
+    "không còn ảnh cinematic",
+)
 
 
 def send_flow03_report(body):
@@ -79,15 +91,46 @@ def run_subprocess_with_retry(cmd, cwd="/root/traicainghien", timeout=180, max_r
             
             last_proc = proc
             print(f"[Bridge Engine] ⚠️ Lệnh kết thúc với returncode={proc.returncode} (lần {attempt}/{max_retries}).", flush=True)
-            if attempt < max_retries:
+            if proc.stderr:
+                print(f"[Bridge Engine] STDERR: {proc.stderr[-1200:]}", flush=True)
+            elif proc.stdout:
+                print(f"[Bridge Engine] STDOUT: {proc.stdout[-1200:]}", flush=True)
+            if attempt < max_retries and is_retryable_failure(proc):
                 print(f"[Bridge Engine] ⏳ Chờ {delay} giây trước khi thử lại...", flush=True)
                 time.sleep(delay)
+            elif attempt < max_retries:
+                print("[Bridge Engine] ⛔ Lỗi cố định, dừng retry để tránh lặp tác vụ.", flush=True)
         except Exception as e:
             print(f"[Bridge Engine] ❌ Ngoại lệ thực thi (lần {attempt}/{max_retries}): {e}", flush=True)
             if attempt < max_retries:
                 time.sleep(delay)
 
     return last_proc
+
+
+def is_retryable_failure(proc):
+    """Retry transient failures, but stop on auth/permission failures."""
+    detail = f"{getattr(proc, 'stderr', '')} {getattr(proc, 'stdout', '')}".lower()
+    return not any(marker in detail for marker in NON_RETRYABLE_MARKERS)
+
+
+def format_process_failure(flow, proc):
+    """Expose the child failure reason in logs without leaking credentials."""
+    stderr = (getattr(proc, "stderr", "") or "").strip()
+    stdout = (getattr(proc, "stdout", "") or "").strip()
+    detail = stderr or stdout or "no child output"
+    return f"{flow} failed (returncode={getattr(proc, 'returncode', 1)}): {detail[-1200:]}"
+
+
+def write_json_response(handler, status_code, payload):
+    """Write a response without turning a disconnected n8n client into noise."""
+    try:
+        handler.send_response(status_code)
+        handler.send_header("Content-Type", "application/json; charset=utf-8")
+        handler.end_headers()
+        handler.wfile.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
+    except BrokenPipeError:
+        print("[Bridge] Client disconnected before response was written.", flush=True)
 
 
 class PublisherHandler(BaseHTTPRequestHandler):
@@ -132,16 +175,10 @@ class PublisherHandler(BaseHTTPRequestHandler):
                     "stdout_snippet": output[-800:] if output else "",
                     "stderr_snippet": err_output[-400:] if err_output else ""
                 }
-                self.send_response(200 if returncode == 0 else 500)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.end_headers()
-                self.wfile.write(json.dumps(response_data, ensure_ascii=False).encode("utf-8"))
+                write_json_response(self, 200 if returncode == 0 else 500, response_data)
                 return
             except Exception as e:
-                self.send_response(500)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.end_headers()
-                self.wfile.write(json.dumps({"status": "error", "error": str(e)}).encode("utf-8"))
+                write_json_response(self, 500, {"status": "error", "error": str(e)})
                 return
 
         # Flow 03 report: keep Telegram credentials server-side, never in n8n JSON.
@@ -161,7 +198,10 @@ class PublisherHandler(BaseHTTPRequestHandler):
                 "/root/traicainghien/scripts/tram_tich_cuc_publisher.py"
             ]
             try:
-                proc = run_subprocess_with_retry(cmd, cwd="/root/traicainghien", timeout=120, max_retries=3, delay=8)
+                # This flow performs a Facebook permission preflight. A denied
+                # Page token is permanent until credentials are replaced, so
+                # retrying it only creates duplicate images and noisy failures.
+                proc = run_subprocess_with_retry(cmd, cwd="/root/traicainghien", timeout=120, max_retries=1, delay=8)
                 output = proc.stdout if proc else ""
                 err_output = proc.stderr if proc else ""
                 returncode = proc.returncode if proc else 1
@@ -173,16 +213,10 @@ class PublisherHandler(BaseHTTPRequestHandler):
                     "stdout_snippet": output[-800:] if output else "",
                     "stderr_snippet": err_output[-400:] if err_output else ""
                 }
-                self.send_response(200 if returncode == 0 else 500)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.end_headers()
-                self.wfile.write(json.dumps(response_data, ensure_ascii=False).encode("utf-8"))
+                write_json_response(self, 200 if returncode == 0 else 500, response_data)
                 return
             except Exception as e:
-                self.send_response(500)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.end_headers()
-                self.wfile.write(json.dumps({"status": "error", "error": str(e)}).encode("utf-8"))
+                write_json_response(self, 500, {"status": "error", "error": str(e)})
                 return
 
         # 3. Luồng Khoa Học Hành Vi Trại Cai Nghiện (10h10 Sáng hàng ngày) - Auto-Retry

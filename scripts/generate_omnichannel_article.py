@@ -45,7 +45,6 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
     BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     articles_ts_path = os.path.join(BASE_DIR, "src", "data", "articles.ts")
     used_db_path = os.path.join(BASE_DIR, "scripts", "used_curated_images.json")
-    pool_path = os.path.join(BASE_DIR, "scripts", "curated_cinematic_pool.json")
     images_dir = os.path.join(BASE_DIR, "public", "images", "articles")
     os.makedirs(images_dir, exist_ok=True)
 
@@ -57,7 +56,6 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
 
     existing_content = ""
     used_hashes = set()
-    used_unsplash = set()
 
     if os.path.exists(articles_ts_path):
         with open(articles_ts_path, "r", encoding="utf-8") as f:
@@ -81,8 +79,6 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
                 for r in records:
                     if "hash" in r:
                         used_hashes.add(r["hash"])
-                    if "unsplash_id" in r:
-                        used_unsplash.add(r["unsplash_id"])
         except Exception:
             pass
 
@@ -127,7 +123,11 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
 
     # 2. Tìm ảnh có sẵn trong thư mục đạt chuẩn Cinematic (-cinematic.webp) chưa dùng và độc bản thị giác
     candidates = glob.glob(os.path.join(images_dir, "*-cinematic.webp"))
-    candidates.sort()
+    try:
+        from weekly_web_image_stock import rank_local_covers
+    except ImportError:
+        from scripts.weekly_web_image_stock import rank_local_covers
+    candidates = rank_local_covers(candidates, target_slug, topic)
     for cand in candidates:
         fname = os.path.basename(cand)
         if fname in existing_content:
@@ -147,93 +147,10 @@ def get_unique_thumbnail(topic: str = "focus", target_slug: str = None) -> str:
         except Exception:
             pass
 
-    # 3. Kéo ảnh mới từ Kho Curated Cinematic Pool (36+ ảnh Unsplash thiên nhiên/tĩnh lặng đã qua kiểm duyệt)
-    if os.path.exists(pool_path):
-        try:
-            with open(pool_path, "r", encoding="utf-8") as f:
-                pool_data = json.load(f)
-            verified_pool = pool_data.get("verified_pool", [])
-            for item in verified_pool:
-                pid = item.get("unsplash_id")
-                if not pid or pid in used_unsplash:
-                    continue
-                url = item.get("url") or f"https://images.unsplash.com/{pid}?w=1600&auto=format&fit=crop&q=85"
-                print(f"🌊 [AUTO-CINEMATIC] Đang tải tác phẩm nhiếp ảnh nghệ thuật mới '{pid}' từ Unsplash...")
-                import urllib.request
-                import io
-                from datetime import datetime
-                req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-                with urllib.request.urlopen(req, timeout=15) as resp:
-                    img_bytes = resp.read()
+    # Weekly preflight owns remote downloads and quality checks. The daily
+    # publisher only consumes already approved, local cinematic files.
+    raise NoUniqueThumbnailError("Kho anh web da het anh dat chuan; can bo sung va chay weekly_web_image_stock.py.")
 
-                img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
-                orig_w, orig_h = img.size
-                target_ratio = 16.0 / 9.0
-                current_ratio = orig_w / float(orig_h)
-                if current_ratio > target_ratio:
-                    new_w = int(orig_h * target_ratio)
-                    left = (orig_w - new_w) // 2
-                    img_cropped = img.crop((left, 0, left + new_w, orig_h))
-                else:
-                    new_h = int(orig_w / target_ratio)
-                    top = (orig_h - new_h) // 2
-                    img_cropped = img.crop((0, top, orig_w, top + new_h))
-
-                if not is_visually_unique(img_cropped):
-                    print(f"⚠️ [AUTO-CINEMATIC] Ảnh '{pid}' quá giống với ảnh bài viết đã có trên web (Visual Diff < 18.0), tự động chuyển ảnh khác...")
-                    continue
-
-                file_slug = target_slug or f"cinematic-{topic}-{int(datetime.now().timestamp())}"
-                new_fname = f"{file_slug}-cinematic.webp"
-                new_fpath = os.path.join(images_dir, new_fname)
-
-                final_data = None
-                for target_w, target_h in [(1200, 675), (960, 540), (800, 450)]:
-                    img_resized = img_cropped.resize((target_w, target_h), Image.Resampling.LANCZOS)
-                    quality = 85
-                    while quality >= 30:
-                        buf = io.BytesIO()
-                        img_resized.save(buf, format="WEBP", quality=quality, method=6)
-                        data = buf.getvalue()
-                        if len(data) <= 115 * 1024:
-                            final_data = data
-                            break
-                        quality -= 5
-                    if final_data is not None:
-                        break
-
-                if final_data is None:
-                    print(f"⚠️ [AUTO-CINEMATIC] Ảnh '{pid}' vẫn vượt trần 115KB sau khi nén tối đa, bỏ qua...")
-                    continue
-
-                new_hash = hashlib.md5(final_data).hexdigest()
-                if new_hash in used_hashes:
-                    print(f"⚠️ [AUTO-CINEMATIC] Ảnh '{pid}' trùng hash MD5, bỏ qua...")
-                    continue
-
-                with open(new_fpath, "wb") as f_out:
-                    f_out.write(final_data)
-                # Ghi nhận vào used_curated_images.json
-                used_record = {
-                    "slug": file_slug,
-                    "unsplash_id": pid,
-                    "filename": new_fname,
-                    "hash": new_hash,
-                    "size_kb": round(len(final_data)/1024, 1)
-                }
-                if os.path.exists(used_db_path):
-                    with open(used_db_path, "r", encoding="utf-8") as f:
-                        ud = json.load(f)
-                    ud.setdefault("records", []).append(used_record)
-                    with open(used_db_path, "w", encoding="utf-8") as f:
-                        json.dump(ud, f, ensure_ascii=False, indent=2)
-
-                print(f"✅ [AUTO-CINEMATIC] Tạo thành công thumbnail chuẩn Cinematic: {new_fname} ({len(final_data)/1024:.1f}KB)")
-                return f"/images/articles/{new_fname}"
-        except Exception as e:
-            print(f"⚠️ [CINEMATIC POOL DOWNLOAD NOTE] {e}")
-
-    raise NoUniqueThumbnailError("Khong con anh Cinematic nao dat chuan va khong the tai anh moi tu kho Unsplash.")
 
 def generate_article_with_gemini(video_data: Dict[str, Any], topic: str) -> Dict[str, Any]:
     """
@@ -257,7 +174,7 @@ def generate_article_with_gemini(video_data: Dict[str, Any], topic: str) -> Dict
     system_prompt = """Bạn là Mây — AI Co-founder & Tổng biên tập của Trại Cai Nghiện (traicainghien.com).
 Bạn viết bằng phong cách độc bản 'Nói chuyện cà phê nhưng trí tuệ viện nghiên cứu' (Street-Smart Academic Storytelling):
 - Trái tim thấu cảm & Không phán xét: Giải phóng 100% cảm giác dằn vặt, mặc cảm tội lỗi (guilt & shame). Xem xao nhãng hay bỏ cuộc là cơ chế đối phó sai lầm trước áp lực, không phải suy đồi đạo đức.
-- Khoa học thần kinh ứng dụng: Giải thích cơ chế não bộ (Dopamine Baseline, thụ thể D2, Amygdala, Prefrontal Cortex, Ultradian Rhythm, Atomic Habits) để độc giả hiểu và thôi tự trách.
+- Khoa học hành vi có kiểm chứng: Chỉ nêu cơ chế não bộ khi nguồn cung cấp bằng chứng cụ thể. Không đồng nhất phép ẩn dụ tâm lý với một vùng não, không biến giả thuyết thành sự thật đã chứng minh.
 - Ngôn từ đời thường, hình ảnh trần trụi: ngón tay quẹt máy 2h sáng, 20 tab trình duyệt đơ máy, bát phở 30k, chiếc điện thoại úp mặt cách xa 2 mét.
 - Động lực thay đổi vì những người thân yêu: Chỉ ra nỗi đau khi người nghiện xao nhãng làm tổn thương gia đình, và thắp sáng khát vọng trở về phiên bản tươi mới (fresh) đã từng có.
 
@@ -277,6 +194,8 @@ QUY TẮC THÉP VỀ BÀI VIẾT (BẮT BUỘC TUÂN THỦ 100%):
 - Chủ đề: {topic_name}
 - Bản gỡ băng (Transcript trích đoạn): {transcript if transcript else "(Không có transcript, hãy dựa vào ý nghĩa cốt lõi của tiêu đề và kênh để khai triển bài viết)"}
 
+Không khẳng định thụ thể D2 hay dopamine nền tăng/giảm theo mục tiêu; không trình bày ego depletion là kết luận chắc chắn; không áp đặt quy tắc 90/15 phút như nhịp sinh học phổ quát. Nếu dùng ẩn dụ Người cưỡi voi/Con voi, nói rõ đó là ẩn dụ của tác giả, không phải bản đồ giải phẫu não.
+
 Hãy trả về DUY NHẤT một chuỗi JSON hợp lệ (không kèm bất kỳ lời dẫn giải nào bên ngoài) với đúng cấu trúc sau:
 {{
   "clean_title": "Tiêu đề tiếng Việt 50-62 ký tự",
@@ -293,28 +212,39 @@ Hãy trả về DUY NHẤT một chuỗi JSON hợp lệ (không kèm bất kỳ
 }}"""
 
     print(f"🧠 [MÂY AI] Đang gửi yêu cầu tới Gemini AI Pool để viết bài chuyên sâu 2.500 từ về '{title_raw}'...")
-    response_text = generate_content(
-        prompt=user_prompt,
-        system_instruction=system_prompt,
-        model="gemini-3-flash-preview",
-        temperature=0.7,
-        max_tokens=8192
-    )
-
-    if not response_text:
-        raise ValueError("Gemini AI API returned empty response!")
-
-    cleaned = response_text.strip()
-    if cleaned.startswith("```json"):
-        cleaned = cleaned[7:]
-    elif cleaned.startswith("```"):
-        cleaned = cleaned[3:]
-    if cleaned.endswith("```"):
-        cleaned = cleaned[:-3]
-    cleaned = cleaned.strip()
-
-    data = json.loads(cleaned)
-    return data
+    for attempt in range(2):
+        prompt = user_prompt
+        if attempt:
+            prompt += ("\n\nBản trước không qua kiểm duyệt. Viết lại toàn bộ JSON; phần content "
+                       "ít nhất 2.800 từ với ví dụ và bước thực hành hữu ích. "
+                       "Không dùng các cụm 'thụ thể D2', 'dopamine baseline', "
+                       "'ego depletion', 'ultradian rhythm' và không thay bằng tuyên bố "
+                       "sinh học chắc chắn tương đương. Không lặp ý để kéo dài bài.")
+        response_text = generate_content(
+            prompt=prompt,
+            system_instruction=system_prompt,
+            model="gemini-3-flash-preview",
+            temperature=0.7,
+            max_tokens=12000
+        )
+        if not response_text:
+            raise ValueError("Gemini AI API returned empty response!")
+        cleaned = response_text.strip()
+        if cleaned.startswith("```json"):
+            cleaned = cleaned[7:]
+        elif cleaned.startswith("```"):
+            cleaned = cleaned[3:]
+        if cleaned.endswith("```"):
+            cleaned = cleaned[:-3]
+        data = json.loads(cleaned.strip())
+        content_candidate = data.get("content", "")
+        words = len(content_candidate.split())
+        unsupported = re.search(r"(?i)thụ thể\s*D2|dopamine\s*baseline|ego\s*depletion|ultradian\s*rhythm", content_candidate)
+        if words >= 2500 and not unsupported:
+            return data
+        print(f"⚠️ Bài AI lần {attempt + 1} có {words} từ; "
+              f"cụm khoa học chưa được chứng minh: {bool(unsupported)}; cần viết lại.")
+    raise ValueError("Gemini article failed length or scientific-claim gate after two attempts")
 
 def build_article_from_video(video_data: Dict[str, Any], topic: str = "focus") -> Dict[str, Any]:
     """
@@ -357,10 +287,41 @@ def build_article_from_video(video_data: Dict[str, Any], topic: str = "focus") -
     content = re.sub(r'\$[a-zA-Z0-9\^_\\\{\}\+\-\*\/=]{2,}\$', '', content)
     content = re.sub(r'\|.*?\|.*?\|\s*\\n\s*\|.*?:---.*?\|', '', content)
 
-    # Word count quality check (Must be >= 2000 words)
+    # Add contextual links to existing articles before the closing takeaways.
+    # Only link to slugs currently present on the website.
+    existing_articles = ""
+    articles_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), "src", "data", "articles.ts")
+    if os.path.exists(articles_file):
+        with open(articles_file, "r", encoding="utf-8") as existing_file:
+            existing_articles = existing_file.read()
+    related = (
+        [
+            ("10 thói quen giúp bạn không bỏ cuộc", "10-thoi-quen-de-khong-bo-cuoc-va-ky-luat-khong-gon-20261202"),
+            ("biến thói quen thành phản xạ", "ky-luat-tu-dong-bien-thoi-quen-thanh-phan-xa-20261124"),
+        ] if topic == "habit" else [
+            ("hai quy tắc lấy lại sự tập trung", "hai-quy-tac-lay-lai-su-tap-trung-dinh-cao-20261128"),
+            ("thoát khỏi vòng lặp lướt điện thoại", "lay-lai-su-tap-trung-thoat-khoi-doomscrolling-20261123"),
+        ]
+    )
+    links = [f"[{label}](/bai-viet/{related_slug})" for label, related_slug in related
+             if f'"slug": "{related_slug}"' in existing_articles and related_slug != slug]
+    if len(links) < 2:
+        raise ValueError("Không tìm thấy đủ hai bài đã xuất bản để tạo internal link.")
+    if "](/bai-viet/" not in content:
+        paragraph = ("\n\nNếu muốn thực hành thêm, bạn có thể đọc "
+                     + f"{links[0]} và {links[1]}. "
+                     + "Bạn cũng có thể làm [bài trắc nghiệm nhận diện mức độ mất tập trung](/trac-nghiem) "
+                     + "để chọn một bước nhỏ phù hợp với mình.\n\n")
+        takeaways = re.search(r"(?im)^#{2,4}\s+(?:NHỮNG ĐIỂM|KEY TAKEAWAYS)", content)
+        if takeaways:
+            content = content[:takeaways.start()] + paragraph + content[takeaways.start():]
+        else:
+            content += paragraph
+
+    # Word count quality check (must match content-quality-standards skill)
     words = len(content.split())
-    if words < 2000:
-        raise ValueError(f"Bài viết chỉ đạt {words} từ (dưới mức tối thiểu 2.000 từ của Trại Cai Nghiện). Hủy xuất bản để bảo vệ chất lượng!")
+    if words < 2500:
+        raise ValueError(f"Bài viết chỉ đạt {words} từ (dưới mức tối thiểu 2.500 từ của Trại Cai Nghiện). Hủy xuất bản để bảo vệ chất lượng!")
 
     bullets = ai_data.get("telegram_bullets", [
         "Không dùng ý chí thô kệch đấu với thuật toán, hãy thiết kế môi trường ít ma sát.",
@@ -416,13 +377,10 @@ def build_article_from_video(video_data: Dict[str, Any], topic: str = "focus") -
 
 Mời bạn cùng Mây bước vào bài viết phân tích chuyên sâu hôm nay trên website Trại Cai Nghiện để khám phá trọn vẹn lộ trình chuyển hóa:
 
-👉 Đọc bài viết đầy đủ tại đây:
-https://traicainghien.com/bai-viet/{slug}
+👉 Đường dẫn đọc bài đầy đủ ở bình luận đầu tiên.
 
 ======
-🌿 TRẠI CAI NGHIỆN — Trở về phiên bản tốt nhất của bạn
-🌐 Website: https://traicainghien.com
-📱 Kênh Telegram Daily: https://t.me/traicainghiendaily"""
+🌿 TRẠI CAI NGHIỆN — Trở về phiên bản tốt nhất của bạn"""
 
     return {
         "article": article_obj,

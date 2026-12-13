@@ -140,9 +140,8 @@ def get_target_article():
             print(f"🎯 Chọn bài viết chưa đăng teaser gần nhất: {art['title']} ({art['slug']})")
             return art
 
-    # 3. Nếu đã đăng hết, lấy bài đầu tiên mới nhất
-    print(f"🔄 Đã đăng hết các bài, chọn bài đầu tiên mới nhất: {articles[0]['title']}")
-    return articles[0]
+    # Không đăng lại bài cũ chỉ để lấp lịch.
+    raise RuntimeError("Không còn bài website mới để đăng teaser Facebook; cần tạo bài mới")
 
 
 def craft_facebook_teaser(article: dict) -> str:
@@ -163,6 +162,12 @@ def craft_facebook_teaser(article: dict) -> str:
         "Nhiệm vụ của bạn: Viết một bài Facebook Teaser dài dẫn dắt người đọc vào bài viết chuyên sâu trên website traicainghien.com."
     )
 
+    hook_variant = "scene" if datetime.now().date().toordinal() % 2 == 0 else "question"
+    hook_direction = (
+        "Mở bằng một cảnh rất cụ thể: mở máy làm việc rồi vô thức đổi tab, với cảm giác thật của người trong cảnh."
+        if hook_variant == "scene" else
+        "Mở bằng một câu hỏi ngắn khiến người đọc nhận ra đúng khoảnh khắc mình đánh mất sự tập trung."
+    )
     user_prompt = f"""
 Hãy viết một bài đăng Facebook Teaser dài cho Fanpage Trại Cai Nghiện dựa trên bài viết chuyên sâu sau:
 
@@ -191,6 +196,8 @@ https://traicainghien.com/bai-viet/{article['slug']}
 📱 Kênh Telegram Daily: https://t.me/traicainghiendaily"
 
 Yêu cầu: Viết tự nhiên, sâu sắc, không dùng văn mẫu sáo rỗng, không dùng emoji lố lăng, chia dòng thoáng đãng, dễ đọc trên mobile.
+Thử nghiệm hook tuần này: {hook_direction}
+Ưu tiên một hành động nhỏ có thể làm ngay hôm nay và một lời mời đọc bài rõ ràng. Không khẳng định cơ chế thần kinh nếu bài nguồn không có căn cứ.
 Chỉ trả về nội dung bài viết hoàn chỉnh, không kèm chú thích hay code block markdown.
 """
 
@@ -225,6 +232,9 @@ def publish_teaser():
     print("=" * 60)
 
     article = get_target_article()
+    global ACCESS_TOKEN
+    from refresh_tcn_page_token import get_valid_page_token
+    ACCESS_TOKEN = get_valid_page_token()
     slug = article["slug"]
     thumbnail_rel = article["thumbnail"].lstrip("/")
     photo_path = os.path.join(ROOT_DIR, "public", thumbnail_rel)
@@ -239,13 +249,17 @@ def publish_teaser():
 
     print("✍️ Đang biên soạn bài viết Facebook Teaser cùng Gemini AI...")
     caption = craft_facebook_teaser(article)
+    from marketing_links import tracked_url
+    original_article_url = f"https://traicainghien.com/bai-viet/{slug}"
+    hook_variant = "scene" if datetime.now().date().toordinal() % 2 == 0 else "question"
+    article_url = tracked_url(original_article_url, "facebook", f"teaser_{hook_variant}_2030")
+    caption = caption.replace(original_article_url, article_url)
     print("\n--- BẢN XEM TRƯỚC BÀI ĐĂNG FACEBOOK (20:30) ---")
     print(caption[:500] + "\n...\n" + caption[-300:])
     print("------------------------------------------------\n")
 
     # Đăng bài dạng Rich Link Preview lên Fanpage Feed
     feed_url = f"https://graph.facebook.com/v20.0/{PAGE_ID}/feed"
-    article_url = f"https://traicainghien.com/bai-viet/{slug}"
     print(f"📤 Đang đăng lên Facebook Feed (Page ID: {PAGE_ID})...")
 
     data = {
@@ -306,7 +320,8 @@ def publish_teaser():
         "title": article["title"],
         "post_id": published_post_id,
         "permalink": permalink,
-        "posted_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        "posted_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "hook_variant": hook_variant,
     })
     save_history(history)
     print("💾 Đã cập nhật tcn_fb_teaser_history.json!")

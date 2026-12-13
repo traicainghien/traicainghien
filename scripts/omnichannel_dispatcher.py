@@ -33,13 +33,8 @@ CHANNEL_ID = get_env_variable("TELEGRAM_CHANNEL_ID") or "-1004488309634"
 PAGE_ID = get_env_variable("FB_PAGE_ID") or "1232949796570940"
 
 def get_page_token():
-    env_file = ".env.local"
-    if os.path.exists(env_file):
-        with open(env_file, "r", encoding="utf-8") as f:
-            for line in f:
-                if line.startswith("FB_PAGE_ACCESS_TOKEN="):
-                    return line.split("=")[1].strip()
-    return os.environ.get("FB_PAGE_ACCESS_TOKEN", "")
+    from refresh_tcn_page_token import get_valid_page_token
+    return get_valid_page_token()
 
 def send_telegram_announcement(photo_url, caption, attempts=2):
     """
@@ -85,7 +80,8 @@ def publish_facebook_fanpage(photo_url, fb_post, slug, attempts=3):
     if photo_url.startswith("/"):
         photo_url = "https://traicainghien.com" + photo_url
         
-    article_url = f"https://traicainghien.com/bai-viet/{slug}"
+    from marketing_links import tracked_url
+    article_url = tracked_url(f"https://traicainghien.com/bai-viet/{slug}", "facebook", "article_first_comment")
 
     last_err = None
     for attempt in range(1, attempts + 1):
@@ -177,7 +173,7 @@ def run_omnichannel_pipeline(topic="focus"):
     print(f"✅ Found Video: '{video_data['title']}' ({video_data['views']} views)")
     
     # Step 2: Build Articles
-    actual_topic = video_data.get("topic", topic) if topic == "auto" else topic
+    actual_topic = video_data.get("topic", topic)
     try:
         artifacts = build_article_from_video(video_data, topic=actual_topic)
     except NoUniqueThumbnailError as e:
@@ -219,7 +215,11 @@ def run_omnichannel_pipeline(topic="focus"):
             pass
         return False
         
-    git_commit_and_push(f"feat: add new {topic} article '{article_obj['title']}' from YouTube research")
+    if not git_commit_and_push(
+        f"feat: add new {actual_topic} article '{article_obj['title']}' from YouTube research"
+    ):
+        print("❌ Website deploy failed; keeping generated article locally and stopping broadcasts.")
+        return False
         
     # Step 4: Share to Telegram
     print("📢 Sharing to Telegram channel @traicainghiendaily...")

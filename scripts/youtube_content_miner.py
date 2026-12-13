@@ -186,7 +186,20 @@ def get_best_video_content(topic="auto"):
     """
     Picks the #1 top candidate video across the 21 channels and returns its metadata + full transcript.
     """
-    candidates = search_top_video(topic=topic)
+    # Eight recent uploads per channel can contain no matching topic even though
+    # older, unused videos are available. Search a wider window once per run.
+    candidates = search_top_video(topic=topic, max_per_channel=30)
+    if not candidates and topic == "habit":
+        # Focus is the site's primary theme. Keep the candidate's real topic so
+        # the article is not incorrectly labelled as a habit piece.
+        print("Habit candidates exhausted; checking unused focus videos.")
+        candidates = search_top_video(topic="focus", max_per_channel=30)
+    if not candidates:
+        # A quiet day across the newest 30 uploads must not stop the nightly
+        # schedule when older, unused videos still meet the same topic rules.
+        # Classification on each candidate preserves the actual article topic.
+        print("Recent candidates exhausted; checking deeper unused videos.")
+        candidates = search_top_video(topic="auto", max_per_channel=100)
     if not candidates:
         print(f"No new candidates found for topic: {topic}")
         return None

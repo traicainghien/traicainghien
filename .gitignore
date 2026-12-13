@@ -18,6 +18,18 @@
 .DS_Store
 *.pem
 
+# Project runtime state and emergency copies stay on the VPS.
+.env.local.bak-*
+backups/
+scripts/.tmp/
+scripts/*.bak-*
+scripts/*.pre-*
+scripts/*history.json
+scripts/weekly_web_image_stock.json
+scripts/weekly_social_stock/
+scripts/current_behavior_card.jpg
+public/videos/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

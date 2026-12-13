@@ -261,6 +261,9 @@ Trả về DUY NHẤT một khối JSON hợp lệ theo cấu trúc sau (không 
 
 def publish_to_facebook(image_path: str, caption: str, comments: list) -> dict:
     """Uploads photo and posts sequential comments to Facebook Fanpage."""
+    global ACCESS_TOKEN
+    from refresh_tcn_page_token import get_valid_page_token
+    ACCESS_TOKEN = get_valid_page_token()
     url = f"https://graph.facebook.com/v20.0/{PAGE_ID}/photos"
     with open(image_path, "rb") as f:
         files = {"source": f}
@@ -337,6 +340,12 @@ def main():
         content_data.get("comment_4", "")
     ]
     comments = [c for c in comments if c.strip()]
+    from marketing_links import tracked_url
+    article_url = f"https://traicainghien.com/bai-viet/{target_article['slug']}"
+    tagged_url = tracked_url(article_url, "facebook", "behavior_comment_1010")
+    comments = [comment.replace(article_url, tagged_url) for comment in comments]
+    if comments and not any(tagged_url in comment for comment in comments):
+        comments[-1] += f"\n{tagged_url}"
 
     # 4. Render Model A Card
     output_card_path = os.path.join(ROOT_DIR, "scripts", "current_behavior_card.jpg")
