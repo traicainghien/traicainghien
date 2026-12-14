@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "leonardo-da-vinci-thien-tai-tri-hoan-va-bi-mat-ky-20261214": [
+      {
+          "id": "leonar-1",
+          "name": "Đỗ Văn Sơn (Kỹ sư cơ khí • 27 tuổi)",
+          "content": "Đọc bài 'Leonardo Da Vinci: Thiên tài trì hoãn và bí mật kỷ luật' xong, mình nghĩ ngay tới đứa em đang học năm nhất. Bao nhiêu lần mình tự hứa từ mai sẽ dậy 5 giờ sáng, tập thể dục, đọc sách. Được ba ngày là bỏ, rồi tự dằn vặt cả tháng. Giờ mình mới hiểu là mình đặt mục tiêu to quá so với cái hạch hạnh nhân sợ thay đổi.",
+          "date": "1 ngày trước",
+          "likes": 40,
+          "isLongStory": true
+      },
+      {
+          "id": "leonar-2",
+          "name": "Ngô Tuấn Kiệt (Nhân viên thiết kế đồ họa)",
+          "content": "Mình đọc chậm nhất ở phần 'Thiên tài trì hoãn và bí mật kỷ luật'. Cách giải thích bằng sinh học thần kinh làm mình thôi tự mắng mình.",
+          "date": "2 giờ trước",
+          "likes": 28
+      },
+      {
+          "id": "leonar-3",
+          "name": "Bùi Thanh Hà (Mẹ hai con • 33 tuổi)",
+          "content": "Mình dừng lại lâu nhất ở phần 'Thiên tài trì hoãn và bí mật kỷ luật'. Mình làm luôn, không chờ có động lực: để một cuốn sách trên gối thay vì điện thoại.",
+          "date": "1 ngày trước",
+          "likes": 47
+      }
+  ],
   "bi-mat-tap-trung-tu-tu-si-an-do-20261214": [
       {
           "id": "bimat-1",
