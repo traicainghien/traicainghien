@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "tu-hoc-khong-gong-3-thoi-quen-nang-cap-tu-duy-20261214": [
+      {
+          "id": "tuhoc-1",
+          "name": "Phạm Hải Đăng (Nhân viên kinh doanh • 24 tuổi)",
+          "content": "Đọc bài 'Tự học không gồng: 3 thói quen nâng cấp tư duy mỗi ngày' xong, mình thấy được thở ra. Mình là nhân viên kinh doanh, tối nào cũng về muộn. Mình bỏ luôn mục tiêu tập gym ba buổi một tuần và thay bằng xỏ giày ra khỏi cửa một lần. Hai tuần nay làm được, và tự nhiên đi bộ luôn.",
+          "date": "Hôm qua",
+          "likes": 60,
+          "isLongStory": true
+      },
+      {
+          "id": "tuhoc-2",
+          "name": "Hoàng Thùy Linh (Giáo viên Ngữ văn • 31 tuổi)",
+          "content": "Chỗ mình gạch chân là đoạn '3 thói quen nâng cấp tư duy mỗi ngày'. Mình đã thử và thấy đúng: bớt ma sát thì bớt phải gồng.",
+          "date": "Hôm qua",
+          "likes": 55
+      },
+      {
+          "id": "tuhoc-3",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Mình dừng lại lâu nhất ở phần '3 thói quen nâng cấp tư duy mỗi ngày'. Mình làm luôn, không chờ có động lực: đi bộ mười phút sau bữa tối, không mang tai nghe.",
+          "date": "2 ngày trước",
+          "likes": 33
+      }
+  ],
   "leonardo-da-vinci-thien-tai-tri-hoan-va-bi-mat-ky-20261214": [
       {
           "id": "leonar-1",
