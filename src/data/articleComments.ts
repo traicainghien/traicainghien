@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "bi-mat-tap-trung-tu-tu-si-an-do-20261214": [
+      {
+          "id": "bimat-1",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm cuối)",
+          "content": "Đọc bài 'Lấy lại sự tập trung: Bí mật từ tu sĩ để thôi xao nhãng số' xong, mình phải bỏ điện thoại xuống mới đọc hết được. Mình là sinh viên năm cuối, đồ án trễ ba tuần. Áp dụng đúng cái khung một việc một lúc, hôm nay mình làm được 4 tiếng, nhiều hơn cả tuần trước cộng lại.",
+          "date": "Hôm qua",
+          "likes": 64,
+          "isLongStory": true
+      },
+      {
+          "id": "bimat-2",
+          "name": "Phan Anh Tú (Chủ tiệm cà phê nhỏ)",
+          "content": "Mình vừa đọc to đoạn này cho vợ nghe, phần 'Bí mật từ tu sĩ để thôi xao nhãng số'. Có số liệu, có cơ chế, mà vẫn đọc như đang nghe bạn kể chuyện.",
+          "date": "2 ngày trước",
+          "likes": 58
+      },
+      {
+          "id": "bimat-3",
+          "name": "Đặng Minh Quân (Project Manager)",
+          "content": "Cái mình thích là cách bài nói về 'Bí mật từ tu sĩ để thôi xao nhãng số'. Mình làm luôn, không chờ có động lực: đặt điện thoại ở phòng khác khi làm việc, hôm nay làm liền 45 phút không gián đoạn.",
+          "date": "Hôm qua",
+          "likes": 44
+      }
+  ],
   "george-washington-ky-luat-khong-can-gong-20261213": [
       {
           "id": "george-1",
