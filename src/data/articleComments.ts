@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "michael-phelps-tu-cau-be-adhd-den-huyen-thoai-ky-l-20261215": [
+      {
+          "id": "michae-1",
+          "name": "Lý Mai Chi (Biên tập viên • 30 tuổi)",
+          "content": "Đọc bài 'Michael Phelps: Từ Cậu Bé ADHD Đến Huyền Thoại Kỷ Luật Đỉnh Cao' xong, mình ngồi im một lúc lâu. Có một câu trong bài khiến mình dừng lại: mình không cần trở nên kỷ luật hơn, mình cần bớt bị quấy nhiễu hơn. Mình đã viết câu đó ra giấy và dán lên màn hình.",
+          "date": "Vừa xong",
+          "likes": 76,
+          "isLongStory": true
+      },
+      {
+          "id": "michae-2",
+          "name": "Đỗ Văn Sơn (Kỹ sư cơ khí • 27 tuổi)",
+          "content": "Cái mình thích là cách bài nói về 'Từ Cậu Bé ADHD Đến Huyền Thoại Kỷ Luật Đỉnh Cao'. Cái hay là bài không bảo mình phải mạnh mẽ hơn, chỉ bảo mình đổi cách sắp xếp.",
+          "date": "2 ngày trước",
+          "likes": 74
+      },
+      {
+          "id": "michae-3",
+          "name": "Vũ Thu Trang (Dược sĩ lâm sàng • 29 tuổi)",
+          "content": "Mình vừa đọc to đoạn này cho vợ nghe, phần 'Từ Cậu Bé ADHD Đến Huyền Thoại Kỷ Luật Đỉnh Cao'. Mình làm luôn, không chờ có động lực: nói với một người bạn để có người nhắc mình.",
+          "date": "2 giờ trước",
+          "likes": 55
+      }
+  ],
   "tai-sao-nao-bo-nguoi-lon-luoi-di-va-cach-de-sang-t-20261215": [
       {
           "id": "taisa-1",
