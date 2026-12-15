@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "thoi-quen-dua-cot-lay-lai-long-tin-sau-sai-lam-20261215": [
+      {
+          "id": "thoiq-1",
+          "name": "Bùi Thanh Hà (Mẹ hai con • 33 tuổi)",
+          "content": "Đọc bài 'Thói quen dựa cột: Cách lấy lại lòng tin sau khi mắc lỗi' xong, mình hiểu ra tại sao mình cứ thất bại hoài. Mình là mẹ hai con, thời gian rời rạc lắm. Thay vì cố một tiếng liền mạch, mình chia thành ba khúc mười phút. Ba tuần rồi vẫn giữ được, chuyện chưa từng xảy ra với mình.",
+          "date": "2 giờ trước",
+          "likes": 50,
+          "isLongStory": true
+      },
+      {
+          "id": "thoiq-2",
+          "name": "Nguyễn Hoàng Nam (Lập trình viên Backend • 28 tuổi)",
+          "content": "Mình đã chụp màn hình lại phần 'Cách lấy lại lòng tin sau khi mắc lỗi'. Mình đọc xong mới hiểu vì sao mấy lần trước mình bỏ cuộc.",
+          "date": "Hôm qua",
+          "likes": 77
+      },
+      {
+          "id": "thoiq-3",
+          "name": "Hoàng Thùy Linh (Giáo viên Ngữ văn • 31 tuổi)",
+          "content": "Thứ mình cần nhất hôm nay là đoạn 'Cách lấy lại lòng tin sau khi mắc lỗi'. Mình làm luôn, không chờ có động lực: bắt đầu bằng đúng hai phút, không đặt mục tiêu cao hơn.",
+          "date": "3 ngày trước",
+          "likes": 37
+      }
+  ],
   "michael-phelps-tu-cau-be-adhd-den-huyen-thoai-ky-l-20261215": [
       {
           "id": "michae-1",
