@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "tai-sao-nao-bo-nguoi-lon-luoi-di-va-cach-de-sang-t-20261215": [
+      {
+          "id": "taisa-1",
+          "name": "Trần Thị Mai Phương (Content Strategist • 27 tuổi)",
+          "content": "Đọc bài 'Tại sao não bộ người lớn lười đi và cách để sáng tạo trở lại' xong, mình mới dám thừa nhận với bản thân một chuyện. Mình làm nội dung nên điện thoại là công cụ, không cất hẳn được. Nhưng mình học được cách để nó ở chế độ máy bay trong khung 45 phút. Ba ngày nay làm theo và thấy mình viết nhanh hơn thật.",
+          "date": "2 ngày trước",
+          "likes": 81,
+          "isLongStory": true
+      },
+      {
+          "id": "taisa-2",
+          "name": "Bùi Thanh Hà (Mẹ hai con • 33 tuổi)",
+          "content": "Mình đọc chậm nhất ở phần 'Tại sao não bộ người lớn lười đi và cách để sáng tạo trở lại'. Mình thích chỗ tác giả tự nhận mình cũng từng vấp, không đứng trên cao giảng.",
+          "date": "1 ngày trước",
+          "likes": 41
+      },
+      {
+          "id": "taisa-3",
+          "name": "Hồ Nhật Trường (Nhân viên IT helpdesk)",
+          "content": "Mình gửi cho đứa bạn đúng đoạn 'Tại sao não bộ người lớn lười đi và cách để sáng tạo trở lại'. Mình làm luôn, không chờ có động lực: sạc điện thoại ở nhà bếp thay vì đầu giường, ba đêm nay ngủ sớm hơn một tiếng.",
+          "date": "1 ngày trước",
+          "likes": 40
+      }
+  ],
   "tu-hoc-khong-gong-3-thoi-quen-nang-cap-tu-duy-20261214": [
       {
           "id": "tuhoc-1",
