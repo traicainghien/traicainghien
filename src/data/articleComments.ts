@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "5-loi-khuyen-nang-suat-doc-hai-adhd-20261216": [
+      {
+          "id": "5loi-1",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm cuối)",
+          "content": "Đọc bài '5 Lời Khuyên Năng Suất Độc Hại Khiến Não Bộ ADHD Kiệt Sức' xong, mình ngồi im một lúc lâu. Mình là sinh viên năm cuối, đồ án trễ ba tuần. Áp dụng đúng cái khung một việc một lúc, hôm nay mình làm được 4 tiếng, nhiều hơn cả tuần trước cộng lại.",
+          "date": "1 ngày trước",
+          "likes": 51,
+          "isLongStory": true
+      },
+      {
+          "id": "5loi-2",
+          "name": "Vũ Thu Trang (Dược sĩ lâm sàng • 29 tuổi)",
+          "content": "Cái mình thích là cách bài nói về '5 Lời Khuyên Năng Suất Độc Hại Khiến Não Bộ ADHD Kiệt Sức'. Mình vừa áp dụng thử một việc nhỏ và thấy khác thật.",
+          "date": "1 ngày trước",
+          "likes": 68
+      },
+      {
+          "id": "5loi-3",
+          "name": "Nguyễn Hoàng Nam (Lập trình viên Backend • 28 tuổi)",
+          "content": "Cái này mình sẽ kể lại với học trò, nhất là phần '5 Lời Khuyên Năng Suất Độc Hại Khiến Não Bộ ADHD Kiệt Sức'. Mình làm luôn, không chờ có động lực: nói với một người bạn để có người nhắc mình.",
+          "date": "2 ngày trước",
+          "likes": 53
+      }
+  ],
   "thoi-quen-dua-cot-lay-lai-long-tin-sau-sai-lam-20261215": [
       {
           "id": "thoiq-1",
