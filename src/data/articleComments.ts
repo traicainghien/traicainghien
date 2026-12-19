@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "thuat-toan-be-lai-bo-nao-tai-sao-ban-khong-he-yeu-20261219": [
+      {
+          "id": "thuat-1",
+          "name": "Lý Mai Chi (Biên tập viên • 30 tuổi)",
+          "content": "Đọc bài 'Thuật toán bẻ lái bộ não: Tại sao bạn không hề yếu kém?' xong, mình phải dừng lại giữa chừng vì hơi rát mặt. Có một câu trong bài khiến mình dừng lại: mình không cần trở nên kỷ luật hơn, mình cần bớt bị quấy nhiễu hơn. Mình đã viết câu đó ra giấy và dán lên màn hình.",
+          "date": "Vừa xong",
+          "likes": 74,
+          "isLongStory": true
+      },
+      {
+          "id": "thuat-2",
+          "name": "Đặng Minh Quân (Project Manager)",
+          "content": "Mình đọc lúc nửa đêm nên nhớ nhất phần 'Tại sao bạn không hề yếu kém?'. Mình đọc xong mới hiểu vì sao mấy lần trước mình bỏ cuộc.",
+          "date": "Hôm qua",
+          "likes": 77
+      },
+      {
+          "id": "thuat-3",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Mình đọc chậm nhất ở phần 'Tại sao bạn không hề yếu kém?'. Mình làm luôn, không chờ có động lực: để một cuốn sách trên gối thay vì điện thoại.",
+          "date": "2 ngày trước",
+          "likes": 15
+      }
+  ],
   "5-loi-khuyen-nang-suat-doc-hai-adhd-20261216": [
       {
           "id": "5loi-1",
