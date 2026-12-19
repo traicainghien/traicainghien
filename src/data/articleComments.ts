@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "adhd-bien-xao-nhang-thanh-sieu-nang-luc-20261219": [
+      {
+          "id": "adhdb-1",
+          "name": "Hồ Nhật Trường (Nhân viên IT helpdesk)",
+          "content": "Đọc bài 'ADHD không là lời nguyền: Biến xao nhãng thành siêu năng lực' xong, mình phải bỏ điện thoại xuống mới đọc hết được. Mình từng cài đủ loại app chặn mạng xã hội rồi lại gỡ. Bài viết chỉ ra chỗ mình sai: mình chặn bằng ý chí thay vì dời cái ma sát đi. Hôm nay mình chỉ đổi một việc là sạc điện thoại ở nhà bếp thay vì đầu giường.",
+          "date": "1 ngày trước",
+          "likes": 86,
+          "isLongStory": true
+      },
+      {
+          "id": "adhdb-2",
+          "name": "Lê Quốc Bảo (Sinh viên năm cuối)",
+          "content": "Mình thấy nhẹ người nhất khi đọc phần 'Biến xao nhãng thành siêu năng lực'. Cái hay là bài không bảo mình phải mạnh mẽ hơn, chỉ bảo mình đổi cách sắp xếp.",
+          "date": "3 ngày trước",
+          "likes": 51
+      },
+      {
+          "id": "adhdb-3",
+          "name": "Hoàng Thùy Linh (Giáo viên Ngữ văn • 31 tuổi)",
+          "content": "Mình gửi cho đứa bạn đúng đoạn 'Biến xao nhãng thành siêu năng lực'. Mình làm luôn, không chờ có động lực: sạc điện thoại ở nhà bếp thay vì đầu giường, ba đêm nay ngủ sớm hơn một tiếng.",
+          "date": "2 ngày trước",
+          "likes": 31
+      }
+  ],
   "thuat-toan-be-lai-bo-nao-tai-sao-ban-khong-he-yeu-20261219": [
       {
           "id": "thuat-1",
