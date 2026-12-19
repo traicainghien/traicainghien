@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "benjamin-franklin-thoi-quen-thanh-cong-tuoi-30-20261219": [
+      {
+          "id": "benjam-1",
+          "name": "Đỗ Văn Sơn (Kỹ sư cơ khí • 27 tuổi)",
+          "content": "Đọc bài 'Benjamin Franklin: Bỏ Thói Quen Cũ Để Thành Công Trước Tuổi 30' xong, mình thấy trúng tim đen quá. Bao nhiêu lần mình tự hứa từ mai sẽ dậy 5 giờ sáng, tập thể dục, đọc sách. Được ba ngày là bỏ, rồi tự dằn vặt cả tháng. Giờ mình mới hiểu là mình đặt mục tiêu to quá so với cái hạch hạnh nhân sợ thay đổi.",
+          "date": "2 ngày trước",
+          "likes": 85,
+          "isLongStory": true
+      },
+      {
+          "id": "benjam-2",
+          "name": "Hồ Nhật Trường (Nhân viên IT helpdesk)",
+          "content": "Có một chỗ mình thấy như được gọi tên, đó là phần 'Bỏ Thói Quen Cũ Để Thành Công Trước Tuổi 30'. Góc nhìn không phán xét là thứ mình hiếm khi tìm được ở mấy bài kiểu này.",
+          "date": "1 ngày trước",
+          "likes": 32
+      },
+      {
+          "id": "benjam-3",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Mình gửi cho đứa bạn đúng đoạn 'Bỏ Thói Quen Cũ Để Thành Công Trước Tuổi 30'. Mình làm luôn, không chờ có động lực: chỉ giữ một thói quen mới thay vì bảy cái như tháng trước.",
+          "date": "Hôm qua",
+          "likes": 41
+      }
+  ],
   "adhd-bien-xao-nhang-thanh-sieu-nang-luc-20261219": [
       {
           "id": "adhdb-1",
