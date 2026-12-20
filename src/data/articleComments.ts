@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "15-thoi-quen-yeu-ban-than-2025-ky-luat-khong-gong-20261220": [
+      {
+          "id": "15tho-1",
+          "name": "Đỗ Văn Sơn (Kỹ sư cơ khí • 27 tuổi)",
+          "content": "Đọc bài '15 thói quen yêu bản thân 2025: Kỷ luật không cần gồng' xong, mình hơi xấu hổ vì đã tự trách mình quá nhiều. Bao nhiêu lần mình tự hứa từ mai sẽ dậy 5 giờ sáng, tập thể dục, đọc sách. Được ba ngày là bỏ, rồi tự dằn vặt cả tháng. Giờ mình mới hiểu là mình đặt mục tiêu to quá so với cái hạch hạnh nhân sợ thay đổi.",
+          "date": "Hôm qua",
+          "likes": 82,
+          "isLongStory": true
+      },
+      {
+          "id": "15tho-2",
+          "name": "Vũ Thu Trang (Dược sĩ lâm sàng • 29 tuổi)",
+          "content": "Mình vừa đọc to đoạn này cho vợ nghe, phần 'Kỷ luật không cần gồng'. Có số liệu, có cơ chế, mà vẫn đọc như đang nghe bạn kể chuyện.",
+          "date": "2 ngày trước",
+          "likes": 56
+      },
+      {
+          "id": "15tho-3",
+          "name": "Hoàng Thùy Linh (Giáo viên Ngữ văn • 31 tuổi)",
+          "content": "Mình dừng lại lâu nhất ở phần 'Kỷ luật không cần gồng'. Mình làm luôn, không chờ có động lực: đặt điện thoại ở phòng khác khi làm việc, hôm nay làm liền 45 phút không gián đoạn.",
+          "date": "Vừa xong",
+          "likes": 25
+      }
+  ],
   "am-nhac-va-hieu-suat-cong-viec-beyond-limits-20261220": [
       {
           "id": "amnha-1",
