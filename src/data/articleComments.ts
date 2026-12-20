@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "am-nhac-va-hieu-suat-cong-viec-beyond-limits-20261220": [
+      {
+          "id": "amnha-1",
+          "name": "Trần Thị Mai Phương (Content Strategist • 27 tuổi)",
+          "content": "Đọc bài 'Âm nhạc và Hiệu suất: Khi Giai điệu là Cứu cánh hay Kẻ phá bĩnh?' xong, mình phải dừng lại giữa chừng vì hơi rát mặt. Mình làm nội dung nên điện thoại là công cụ, không cất hẳn được. Nhưng mình học được cách để nó ở chế độ máy bay trong khung 45 phút. Ba ngày nay làm theo và thấy mình viết nhanh hơn thật.",
+          "date": "3 ngày trước",
+          "likes": 84,
+          "isLongStory": true
+      },
+      {
+          "id": "amnha-2",
+          "name": "Trịnh Công Minh (Nhân viên kinh doanh • 26 tuổi)",
+          "content": "Cái này mình sẽ kể lại với học trò, nhất là phần 'Khi Giai điệu là Cứu cánh hay Kẻ phá bĩnh?'. Mình vừa áp dụng thử một việc nhỏ và thấy khác thật.",
+          "date": "3 ngày trước",
+          "likes": 52
+      },
+      {
+          "id": "amnha-3",
+          "name": "Bùi Thanh Hà (Mẹ hai con • 33 tuổi)",
+          "content": "Mình thấy nhẹ người nhất khi đọc phần 'Khi Giai điệu là Cứu cánh hay Kẻ phá bĩnh?'. Mình làm luôn, không chờ có động lực: bắt đầu bằng đúng hai phút, không đặt mục tiêu cao hơn.",
+          "date": "3 ngày trước",
+          "likes": 21
+      }
+  ],
   "dong-chay-flow-bi-quyet-tim-lai-su-tap-trung-20261220": [
       {
           "id": "dongc-1",
