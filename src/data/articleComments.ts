@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "dong-chay-flow-bi-quyet-tim-lai-su-tap-trung-20261220": [
+      {
+          "id": "dongc-1",
+          "name": "Lý Mai Chi (Biên tập viên • 30 tuổi)",
+          "content": "Đọc bài 'Dòng Chảy Flow: Bí Quyết Tìm Lại Sự Tập Trung Đích Thực' xong, mình phải bỏ điện thoại xuống mới đọc hết được. Có một câu trong bài khiến mình dừng lại: mình không cần trở nên kỷ luật hơn, mình cần bớt bị quấy nhiễu hơn. Mình đã viết câu đó ra giấy và dán lên màn hình.",
+          "date": "2 giờ trước",
+          "likes": 63,
+          "isLongStory": true
+      },
+      {
+          "id": "dongc-2",
+          "name": "Trịnh Công Minh (Nhân viên kinh doanh • 26 tuổi)",
+          "content": "Mình đã chụp màn hình lại phần 'Bí Quyết Tìm Lại Sự Tập Trung Đích Thực'. Viết gọn, không lan man, đọc một mạch hết bài.",
+          "date": "Vừa xong",
+          "likes": 24
+      },
+      {
+          "id": "dongc-3",
+          "name": "Vũ Thu Trang (Dược sĩ lâm sàng • 29 tuổi)",
+          "content": "Mình đọc lúc nửa đêm nên nhớ nhất phần 'Bí Quyết Tìm Lại Sự Tập Trung Đích Thực'. Mình làm luôn, không chờ có động lực: viết ra ba việc quan trọng nhất mỗi sáng trước khi mở điện thoại.",
+          "date": "Hôm qua",
+          "likes": 14
+      }
+  ],
   "benjamin-franklin-thoi-quen-thanh-cong-tuoi-30-20261219": [
       {
           "id": "benjam-1",
