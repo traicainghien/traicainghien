@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "luong-phan-kiem-soat-khac-ky-cai-nghien-so-20261221": [
+      {
+          "id": "luong-1",
+          "name": "Phan Anh Tú (Chủ tiệm cà phê nhỏ)",
+          "content": "Đọc bài 'Lưỡng Phân Kiểm Soát: Tuyệt Chiêu Khắc Kỷ Để Cai Nghiện Số' xong, mình muốn gửi ngay cho mấy đứa bạn cùng cảnh. Mình nhận ra mình không nghiện điện thoại, mình sợ khoảng lặng. Cứ rảnh hai giây là phải có cái gì đó chạy trong tai. Bài viết gọi đúng tên nỗi sợ đó mà không mắng mình một câu.",
+          "date": "1 ngày trước",
+          "likes": 58,
+          "isLongStory": true
+      },
+      {
+          "id": "luong-2",
+          "name": "Vũ Thu Trang (Dược sĩ lâm sàng • 29 tuổi)",
+          "content": "Cái mình thích là cách bài nói về 'Tuyệt Chiêu Khắc Kỷ Để Cai Nghiện Số'. Có số liệu, có cơ chế, mà vẫn đọc như đang nghe bạn kể chuyện.",
+          "date": "2 giờ trước",
+          "likes": 44
+      },
+      {
+          "id": "luong-3",
+          "name": "Nguyễn Hoàng Nam (Lập trình viên Backend • 28 tuổi)",
+          "content": "Mình thấy nhẹ người nhất khi đọc phần 'Tuyệt Chiêu Khắc Kỷ Để Cai Nghiện Số'. Mình làm luôn, không chờ có động lực: bắt đầu bằng đúng hai phút, không đặt mục tiêu cao hơn.",
+          "date": "Vừa xong",
+          "likes": 38
+      }
+  ],
   "15-thoi-quen-yeu-ban-than-2025-ky-luat-khong-gong-20261220": [
       {
           "id": "15tho-1",
