@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "8-nguyen-tac-lam-chu-bo-nao-de-tien-xa-khong-gong-20261221": [
+      {
+          "id": "8nguy-1",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Đọc bài 'Thôi dằn vặt vì lười: 8 nguyên tắc làm chủ não bộ để bớt gồng' xong, mình thấy trúng tim đen quá. Mình đang trên xe buýt về nhà thì mở bài này ra, và thấy hơi xấu hổ vì đã tự mắng mình quá nhiều. Hóa ra cảm giác mục rỗng kia là phản ứng bình thường của một bộ não bị lấy cắp sự chú ý mỗi ngày.",
+          "date": "Hôm qua",
+          "likes": 56,
+          "isLongStory": true
+      },
+      {
+          "id": "8nguy-2",
+          "name": "Phan Anh Tú (Chủ tiệm cà phê nhỏ)",
+          "content": "Mình dừng lại lâu nhất ở phần '8 nguyên tắc làm chủ não bộ để bớt gồng'. Mình vừa áp dụng thử một việc nhỏ và thấy khác thật.",
+          "date": "2 ngày trước",
+          "likes": 34
+      },
+      {
+          "id": "8nguy-3",
+          "name": "Nguyễn Hoàng Nam (Lập trình viên Backend • 28 tuổi)",
+          "content": "Cái mình thích là cách bài nói về '8 nguyên tắc làm chủ não bộ để bớt gồng'. Mình làm luôn, không chờ có động lực: đi bộ mười phút sau bữa tối, không mang tai nghe.",
+          "date": "3 ngày trước",
+          "likes": 43
+      }
+  ],
   "luong-phan-kiem-soat-khac-ky-cai-nghien-so-20261221": [
       {
           "id": "luong-1",
