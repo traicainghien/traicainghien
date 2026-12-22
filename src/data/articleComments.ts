@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "ngung-suy-nghi-hoi-hot-8-thoi-quen-tri-tue-sau-sac-20261222": [
+      {
+          "id": "ngung-1",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Đọc bài 'Ngừng suy nghĩ hời hợt: 8 thói quen để rèn luyện trí tuệ sâu sắc' xong, mình thấy bớt cô đơn trong cái chuyện này. Mình từng nghĩ thói quen phải đẹp, phải có app theo dõi, phải có bảng streak. Bài này làm mình nhẹ người: chỉ cần nhỏ tới mức không thể từ chối. Mình đang bắt đầu với đúng hai phút mỗi ngày.",
+          "date": "1 ngày trước",
+          "likes": 53,
+          "isLongStory": true
+      },
+      {
+          "id": "ngung-2",
+          "name": "Lý Mai Chi (Biên tập viên • 30 tuổi)",
+          "content": "Có một chỗ mình thấy như được gọi tên, đó là phần '8 thói quen để rèn luyện trí tuệ sâu sắc'. Mình vừa áp dụng thử một việc nhỏ và thấy khác thật.",
+          "date": "3 ngày trước",
+          "likes": 57
+      },
+      {
+          "id": "ngung-3",
+          "name": "Ngô Tuấn Kiệt (Nhân viên thiết kế đồ họa)",
+          "content": "Mình đọc chậm nhất ở phần '8 thói quen để rèn luyện trí tuệ sâu sắc'. Mình làm luôn, không chờ có động lực: đi bộ mười phút sau bữa tối, không mang tai nghe.",
+          "date": "Vừa xong",
+          "likes": 33
+      }
+  ],
   "tai-sao-nao-bo-so-su-co-doc-va-cach-lay-lai-tap-tr-20261222": [
       {
           "id": "taisa-1",
