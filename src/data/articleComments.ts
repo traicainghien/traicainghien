@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "tai-sao-nao-bo-so-su-co-doc-va-cach-lay-lai-tap-tr-20261222": [
+      {
+          "id": "taisa-1",
+          "name": "Hồ Nhật Trường (Nhân viên IT helpdesk)",
+          "content": "Đọc bài 'Tại sao chúng ta thà bị giật điện còn hơn phải ngồi yên một mình?' xong, mình phải dừng lại giữa chừng vì hơi rát mặt. Mình từng cài đủ loại app chặn mạng xã hội rồi lại gỡ. Bài viết chỉ ra chỗ mình sai: mình chặn bằng ý chí thay vì dời cái ma sát đi. Hôm nay mình chỉ đổi một việc là sạc điện thoại ở nhà bếp thay vì đầu giường.",
+          "date": "Vừa xong",
+          "likes": 47,
+          "isLongStory": true
+      },
+      {
+          "id": "taisa-2",
+          "name": "Phan Anh Tú (Chủ tiệm cà phê nhỏ)",
+          "content": "Mình đọc chậm nhất ở phần 'Tại sao chúng ta thà bị giật điện còn hơn phải ngồi yên một mình?'. Mình thích chỗ tác giả tự nhận mình cũng từng vấp, không đứng trên cao giảng.",
+          "date": "Vừa xong",
+          "likes": 62
+      },
+      {
+          "id": "taisa-3",
+          "name": "Đặng Minh Quân (Project Manager)",
+          "content": "Chỗ mình gạch chân là đoạn 'Tại sao chúng ta thà bị giật điện còn hơn phải ngồi yên một mình?'. Mình làm luôn, không chờ có động lực: viết ra ba việc quan trọng nhất mỗi sáng trước khi mở điện thoại.",
+          "date": "Hôm qua",
+          "likes": 37
+      }
+  ],
   "8-nguyen-tac-lam-chu-bo-nao-de-tien-xa-khong-gong-20261221": [
       {
           "id": "8nguy-1",
