@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "ren-nao-bo-nhu-van-dong-vien-lay-lai-su-tap-trung-20261223": [
+      {
+          "id": "renna-1",
+          "name": "Trần Thị Mai Phương (Content Strategist • 27 tuổi)",
+          "content": "Đọc bài 'Rèn não bộ như vận động viên: Cách lấy lại sự tập trung cao độ' xong, mình mới dám thừa nhận với bản thân một chuyện. Mình làm nội dung nên điện thoại là công cụ, không cất hẳn được. Nhưng mình học được cách để nó ở chế độ máy bay trong khung 45 phút. Ba ngày nay làm theo và thấy mình viết nhanh hơn thật.",
+          "date": "3 ngày trước",
+          "likes": 65,
+          "isLongStory": true
+      },
+      {
+          "id": "renna-2",
+          "name": "Bùi Thanh Hà (Mẹ hai con • 33 tuổi)",
+          "content": "Cái này mình sẽ kể lại với học trò, nhất là phần 'Cách lấy lại sự tập trung cao độ'. Góc nhìn không phán xét là thứ mình hiếm khi tìm được ở mấy bài kiểu này.",
+          "date": "1 ngày trước",
+          "likes": 61
+      },
+      {
+          "id": "renna-3",
+          "name": "Hồ Nhật Trường (Nhân viên IT helpdesk)",
+          "content": "Chỗ mình gạch chân là đoạn 'Cách lấy lại sự tập trung cao độ'. Mình làm luôn, không chờ có động lực: ghi lại mỗi tối một câu mình đã làm được trong ngày.",
+          "date": "2 giờ trước",
+          "likes": 24
+      }
+  ],
   "ngung-suy-nghi-hoi-hot-8-thoi-quen-tri-tue-sau-sac-20261222": [
       {
           "id": "ngung-1",
