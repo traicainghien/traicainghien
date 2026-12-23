@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "60-phut-dau-ngay-doi-lai-chu-quyen-tam-tri-20261223": [
+      {
+          "id": "60phu-1",
+          "name": "Lê Quốc Bảo (Sinh viên năm ba)",
+          "content": "Đọc bài '60 Phút Đầu Ngày: Đòi Lại Chủ Quyền Tâm Trí Từ Chiếc Máy' xong, mình muốn gửi ngay cho mấy đứa bạn cùng cảnh. Mình vừa thất bại lần thứ tư với việc đi ngủ sớm. Giờ mình không thấy xấu hổ nữa, chỉ thấy mình cần một môi trường khác chứ không cần thêm ý chí.",
+          "date": "2 ngày trước",
+          "likes": 41,
+          "isLongStory": true
+      },
+      {
+          "id": "60phu-2",
+          "name": "Trịnh Công Minh (Nhân viên kinh doanh • 26 tuổi)",
+          "content": "Có một chỗ mình thấy như được gọi tên, đó là phần 'Đòi Lại Chủ Quyền Tâm Trí Từ Chiếc Máy'. Mình thích cách bài viết chỉ ra hệ thống chứ không đổ lỗi cho người dùng.",
+          "date": "1 ngày trước",
+          "likes": 20
+      },
+      {
+          "id": "60phu-3",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Cái mình thích là cách bài nói về 'Đòi Lại Chủ Quyền Tâm Trí Từ Chiếc Máy'. Mình làm luôn, không chờ có động lực: dán một tờ giấy nhắc ngay trên màn hình máy tính.",
+          "date": "1 ngày trước",
+          "likes": 17
+      }
+  ],
   "24-gio-khong-tiktok-lay-lai-su-chu-y-20261223": [
       {
           "id": "24gio-1",
