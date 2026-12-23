@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "24-gio-khong-tiktok-lay-lai-su-chu-y-20261223": [
+      {
+          "id": "24gio-1",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Đọc bài '24 Giờ Không TikTok: Cách Lấy Lại Sự Chú Ý Từ Cơn Lốc Video Ngắn' xong, mình hiểu ra tại sao mình cứ thất bại hoài. Mình đang trên xe buýt về nhà thì mở bài này ra, và thấy hơi xấu hổ vì đã tự mắng mình quá nhiều. Hóa ra cảm giác mục rỗng kia là phản ứng bình thường của một bộ não bị lấy cắp sự chú ý mỗi ngày.",
+          "date": "Vừa xong",
+          "likes": 50,
+          "isLongStory": true
+      },
+      {
+          "id": "24gio-2",
+          "name": "Lê Quốc Bảo (Sinh viên năm cuối)",
+          "content": "Mình gửi cho đứa bạn đúng đoạn 'Cách Lấy Lại Sự Chú Ý Từ Cơn Lốc Video Ngắn'. Viết gọn, không lan man, đọc một mạch hết bài.",
+          "date": "Hôm qua",
+          "likes": 43
+      },
+      {
+          "id": "24gio-3",
+          "name": "Trần Thị Mai Phương (Content Strategist)",
+          "content": "Thứ mình cần nhất hôm nay là đoạn 'Cách Lấy Lại Sự Chú Ý Từ Cơn Lốc Video Ngắn'. Mình làm luôn, không chờ có động lực: dán một tờ giấy nhắc ngay trên màn hình máy tính.",
+          "date": "Vừa xong",
+          "likes": 42
+      }
+  ],
   "ren-nao-bo-nhu-van-dong-vien-lay-lai-su-tap-trung-20261223": [
       {
           "id": "renna-1",
