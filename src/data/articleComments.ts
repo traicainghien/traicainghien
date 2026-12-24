@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "loi-thoat-cho-nguoi-adhd-bo-nao-thu-hai-20261224": [
+      {
+          "id": "loith-1",
+          "name": "Lý Mai Chi (Biên tập viên • 30 tuổi)",
+          "content": "Đọc bài 'Lối Thoát Cho Người ADHD: Xây Dựng Bộ Não Thứ Hai Để Tự Do' xong, mình hơi xấu hổ vì đã tự trách mình quá nhiều. Có một câu trong bài khiến mình dừng lại: mình không cần trở nên kỷ luật hơn, mình cần bớt bị quấy nhiễu hơn. Mình đã viết câu đó ra giấy và dán lên màn hình.",
+          "date": "2 giờ trước",
+          "likes": 40,
+          "isLongStory": true
+      },
+      {
+          "id": "loith-2",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Cái mình thích là cách bài nói về 'Xây Dựng Bộ Não Thứ Hai Để Tự Do'. Mình đọc xong mới hiểu vì sao mấy lần trước mình bỏ cuộc.",
+          "date": "2 ngày trước",
+          "likes": 47
+      },
+      {
+          "id": "loith-3",
+          "name": "Phan Anh Tú (Chủ tiệm cà phê nhỏ)",
+          "content": "Đoạn mình thấy đắt giá nhất là phần 'Xây Dựng Bộ Não Thứ Hai Để Tự Do'. Mình làm luôn, không chờ có động lực: để một cuốn sách trên gối thay vì điện thoại.",
+          "date": "3 ngày trước",
+          "likes": 57
+      }
+  ],
   "60-phut-dau-ngay-doi-lai-chu-quyen-tam-tri-20261223": [
       {
           "id": "60phu-1",
