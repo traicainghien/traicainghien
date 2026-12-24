@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "day-som-tap-the-duc-365-ngay-ky-luat-khong-gong-20261224": [
+      {
+          "id": "dayso-1",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Đọc bài 'Dậy sớm tập thể dục 365 ngày: Bí mật kỷ luật không cần gồng' xong, mình thấy bớt cô đơn trong cái chuyện này. Đọc phần về tha thứ khi trượt chân mà mình thấy nhẹ cả người. Bao năm mình bỏ cuộc không phải vì lười, mà vì mỗi lần vấp là mình tự sỉ vả tới mức không dám quay lại.",
+          "date": "Vừa xong",
+          "likes": 92,
+          "isLongStory": true
+      },
+      {
+          "id": "dayso-2",
+          "name": "Vũ Thu Trang (Dược sĩ lâm sàng • 29 tuổi)",
+          "content": "Mình vừa đọc to đoạn này cho vợ nghe, phần 'Bí mật kỷ luật không cần gồng'. Mình thích chỗ tác giả tự nhận mình cũng từng vấp, không đứng trên cao giảng.",
+          "date": "2 ngày trước",
+          "likes": 28
+      },
+      {
+          "id": "dayso-3",
+          "name": "Lý Mai Chi (Biên tập viên • 30 tuổi)",
+          "content": "Mình thấy nhẹ người nhất khi đọc phần 'Bí mật kỷ luật không cần gồng'. Mình làm luôn, không chờ có động lực: ghi lại mỗi tối một câu mình đã làm được trong ngày.",
+          "date": "Hôm qua",
+          "likes": 16
+      }
+  ],
   "bon-nhan-vat-trong-nao-lay-lai-su-tap-trung-dinh-c-20261224": [
       {
           "id": "bonnh-1",
