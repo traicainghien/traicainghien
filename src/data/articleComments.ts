@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "bon-nhan-vat-trong-nao-lay-lai-su-tap-trung-dinh-c-20261224": [
+      {
+          "id": "bonnh-1",
+          "name": "Hồ Nhật Trường (Nhân viên IT helpdesk)",
+          "content": "Đọc bài 'Bốn nhân vật trong não: Cách lấy lại sự tập trung đỉnh cao' xong, mình phải bỏ điện thoại xuống mới đọc hết được. Mình từng cài đủ loại app chặn mạng xã hội rồi lại gỡ. Bài viết chỉ ra chỗ mình sai: mình chặn bằng ý chí thay vì dời cái ma sát đi. Hôm nay mình chỉ đổi một việc là sạc điện thoại ở nhà bếp thay vì đầu giường.",
+          "date": "1 ngày trước",
+          "likes": 48,
+          "isLongStory": true
+      },
+      {
+          "id": "bonnh-2",
+          "name": "Lê Quốc Bảo (Sinh viên năm cuối)",
+          "content": "Có một chỗ mình thấy như được gọi tên, đó là phần 'Cách lấy lại sự tập trung đỉnh cao'. Cái hay là bài không bảo mình phải mạnh mẽ hơn, chỉ bảo mình đổi cách sắp xếp.",
+          "date": "1 ngày trước",
+          "likes": 27
+      },
+      {
+          "id": "bonnh-3",
+          "name": "Phạm Hải Đăng (24 tuổi)",
+          "content": "Mình đã đọc lại hai lần phần 'Cách lấy lại sự tập trung đỉnh cao'. Mình làm luôn, không chờ có động lực: chỉ giữ một thói quen mới thay vì bảy cái như tháng trước.",
+          "date": "Vừa xong",
+          "likes": 27
+      }
+  ],
   "loi-thoat-cho-nguoi-adhd-bo-nao-thu-hai-20261224": [
       {
           "id": "loith-1",
