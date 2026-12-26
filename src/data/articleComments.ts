@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "fomo-tai-sao-bo-nao-so-bi-bo-roi-cach-tim-lai-binh-20261226": [
+      {
+          "id": "fomot-1",
+          "name": "Nguyễn Hoàng Nam (Lập trình viên Backend • 28 tuổi)",
+          "content": "Đọc bài 'FOMO: Tại sao bộ não bạn luôn sợ bị bỏ rơi và cách tìm lại ...' xong, mình hiểu ra tại sao mình cứ thất bại hoài. Suốt nửa năm nay mình vật lộn với mấy cơn nhảy tab liên tục. Đang code dở là ngón tay tự bật sang mạng xã hội, lướt mười phút rồi quay lại quên mất mình đang làm gì. Đọc phần giải thích về dopamine mình mới hiểu não mình không lười, nó chỉ đang bị bơm kích thích quá liều.",
+          "date": "Hôm qua",
+          "likes": 64,
+          "isLongStory": true
+      },
+      {
+          "id": "fomot-2",
+          "name": "Lý Mai Chi (Biên tập viên • 30 tuổi)",
+          "content": "Mình đọc chậm nhất ở phần 'Tại sao bộ não bạn luôn sợ bị bỏ rơi và cách tìm lại ...'. Viết gọn, không lan man, đọc một mạch hết bài.",
+          "date": "Hôm qua",
+          "likes": 37
+      },
+      {
+          "id": "fomot-3",
+          "name": "Phạm Hải Đăng (24 tuổi)",
+          "content": "Chỗ mình gạch chân là đoạn 'Tại sao bộ não bạn luôn sợ bị bỏ rơi và cách tìm lại ...'. Mình làm luôn, không chờ có động lực: ghi lại mỗi tối một câu mình đã làm được trong ngày.",
+          "date": "Hôm qua",
+          "likes": 54
+      }
+  ],
   "o-nha-mot-minh-qua-lau-cai-bay-tam-ly-20261226": [
       {
           "id": "onha-1",
