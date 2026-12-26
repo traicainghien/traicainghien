@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "o-nha-mot-minh-qua-lau-cai-bay-tam-ly-20261226": [
+      {
+          "id": "onha-1",
+          "name": "Đặng Minh Quân (Project Manager • 30 tuổi)",
+          "content": "Đọc bài 'Ở Nhà Một Mình Quá Lâu: Khi Sự Bình Yên Trở Thành Cái Bẫy' xong, mình thấy bớt cô đơn trong cái chuyện này. Mình từng nghĩ mình thiếu kỷ luật. Hóa ra là mình đang bắt một bộ não thời đồ đá chạy trong cái máy đánh bạc. Hôm nay mình để điện thoại ở phòng khác và làm liền một mạch 45 phút, cảm giác khác hẳn mọi hôm.",
+          "date": "Vừa xong",
+          "likes": 56,
+          "isLongStory": true
+      },
+      {
+          "id": "onha-2",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Mình dừng lại lâu nhất ở phần 'Khi Sự Bình Yên Trở Thành Cái Bẫy'. Đây là lần đầu mình thấy khái niệm này được giải thích bằng tiếng Việt dễ hiểu đến vậy.",
+          "date": "Hôm qua",
+          "likes": 23
+      },
+      {
+          "id": "onha-3",
+          "name": "Hồ Nhật Trường (Nhân viên IT helpdesk)",
+          "content": "Có một chỗ mình thấy như được gọi tên, đó là phần 'Khi Sự Bình Yên Trở Thành Cái Bẫy'. Mình làm luôn, không chờ có động lực: đặt điện thoại ở phòng khác khi làm việc, hôm nay làm liền 45 phút không gián đoạn.",
+          "date": "2 giờ trước",
+          "likes": 43
+      }
+  ],
   "day-som-tap-the-duc-365-ngay-ky-luat-khong-gong-20261224": [
       {
           "id": "dayso-1",
