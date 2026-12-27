@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "4-cong-cu-adhd-lay-lai-tap-trung-va-su-binh-yen-20261227": [
+      {
+          "id": "4cong-1",
+          "name": "Hoàng Thùy Linh (Giáo viên Ngữ văn • 31 tuổi)",
+          "content": "Đọc bài '4 Công cụ ADHD: Bí quyết lấy lại tập trung và sự bình yên' xong, mình phải dừng lại giữa chừng vì hơi rát mặt. Mình là giáo viên, tối nào cũng mang bài về nhà chấm. Trước đây vừa chấm vừa bật video cho đỡ buồn, xong chẳng nhớ gì. Bây giờ mình chấm 25 phút rồi nghỉ 5 phút, thấy nhẹ người hơn nhiều.",
+          "date": "2 giờ trước",
+          "likes": 52,
+          "isLongStory": true
+      },
+      {
+          "id": "4cong-2",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Mình đọc lúc nửa đêm nên nhớ nhất phần 'Bí quyết lấy lại tập trung và sự bình yên'. Cách giải thích bằng sinh học thần kinh làm mình thôi tự mắng mình.",
+          "date": "2 ngày trước",
+          "likes": 23
+      },
+      {
+          "id": "4cong-3",
+          "name": "Ngô Tuấn Kiệt (Nhân viên thiết kế đồ họa)",
+          "content": "Mình đọc lúc nửa đêm nên nhớ nhất phần 'Bí quyết lấy lại tập trung và sự bình yên'. Mình làm luôn, không chờ có động lực: nói với một người bạn để có người nhắc mình.",
+          "date": "2 giờ trước",
+          "likes": 18
+      }
+  ],
   "tai-sao-qua-khu-luon-dep-hon-thuc-tai-20261227": [
       {
           "id": "taisa-1",
