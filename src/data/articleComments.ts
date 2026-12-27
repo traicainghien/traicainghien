@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "tai-sao-qua-khu-luon-dep-hon-thuc-tai-20261227": [
+      {
+          "id": "taisa-1",
+          "name": "Đặng Minh Quân (Project Manager • 30 tuổi)",
+          "content": "Đọc bài 'Tại sao quá khứ luôn đẹp hơn thực tại và cách tỉnh thức để sống' xong, mình thấy nhẹ hơn hẳn. Mình từng nghĩ mình thiếu kỷ luật. Hóa ra là mình đang bắt một bộ não thời đồ đá chạy trong cái máy đánh bạc. Hôm nay mình để điện thoại ở phòng khác và làm liền một mạch 45 phút, cảm giác khác hẳn mọi hôm.",
+          "date": "3 ngày trước",
+          "likes": 43,
+          "isLongStory": true
+      },
+      {
+          "id": "taisa-2",
+          "name": "Lý Mai Chi (Biên tập viên • 30 tuổi)",
+          "content": "Mình thấy nhẹ người nhất khi đọc phần 'Tại sao quá khứ luôn đẹp hơn thực tại và cách tỉnh thức để sống'. Đoạn về việc thiết kế môi trường đọc xong là mình đứng dậy dọn bàn luôn.",
+          "date": "1 ngày trước",
+          "likes": 77
+      },
+      {
+          "id": "taisa-3",
+          "name": "Lê Quốc Bảo (Sinh viên năm cuối)",
+          "content": "Có một chỗ mình thấy như được gọi tên, đó là phần 'Tại sao quá khứ luôn đẹp hơn thực tại và cách tỉnh thức để sống'. Mình làm luôn, không chờ có động lực: nói với một người bạn để có người nhắc mình.",
+          "date": "2 ngày trước",
+          "likes": 42
+      }
+  ],
   "fomo-tai-sao-bo-nao-so-bi-bo-roi-cach-tim-lai-binh-20261226": [
       {
           "id": "fomot-1",
