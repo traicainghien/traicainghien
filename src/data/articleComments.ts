@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "co-che-tri-hoan-va-phep-tinh-cua-nao-bo-20261227": [
+      {
+          "id": "coche-1",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Đọc bài 'Bạn Không Lười, Não Bạn Chỉ Đang Làm Một Phép Tính Sai' xong, mình muốn gửi ngay cho mấy đứa bạn cùng cảnh. Mình từng nghĩ thói quen phải đẹp, phải có app theo dõi, phải có bảng streak. Bài này làm mình nhẹ người: chỉ cần nhỏ tới mức không thể từ chối. Mình đang bắt đầu với đúng hai phút mỗi ngày.",
+          "date": "2 giờ trước",
+          "likes": 91,
+          "isLongStory": true
+      },
+      {
+          "id": "coche-2",
+          "name": "Hoàng Thùy Linh (Giáo viên Ngữ văn • 31 tuổi)",
+          "content": "Mình đã đọc lại hai lần phần 'Bạn Không Lười, Não Bạn Chỉ Đang Làm Một Phép Tính Sai'. Góc nhìn không phán xét là thứ mình hiếm khi tìm được ở mấy bài kiểu này.",
+          "date": "Vừa xong",
+          "likes": 39
+      },
+      {
+          "id": "coche-3",
+          "name": "Hồ Nhật Trường (Nhân viên IT helpdesk)",
+          "content": "Cái này mình sẽ kể lại với học trò, nhất là phần 'Bạn Không Lười, Não Bạn Chỉ Đang Làm Một Phép Tính Sai'. Mình làm luôn, không chờ có động lực: chỉ giữ một thói quen mới thay vì bảy cái như tháng trước.",
+          "date": "Vừa xong",
+          "likes": 36
+      }
+  ],
   "4-cong-cu-adhd-lay-lai-tap-trung-va-su-binh-yen-20261227": [
       {
           "id": "4cong-1",
