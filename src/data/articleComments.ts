@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "dia-nguc-la-anh-nhin-cach-lay-lai-su-tap-trung-giu-20261228": [
+      {
+          "id": "diang-1",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm cuối)",
+          "content": "Đọc bài 'Địa Ngục Là Ánh Nhìn: Cách Lấy Lại Sự Tập Trung Giữa Đám Đông Số' xong, mình thấy bớt cô đơn trong cái chuyện này. Mình là sinh viên năm cuối, đồ án trễ ba tuần. Áp dụng đúng cái khung một việc một lúc, hôm nay mình làm được 4 tiếng, nhiều hơn cả tuần trước cộng lại.",
+          "date": "1 ngày trước",
+          "likes": 75,
+          "isLongStory": true
+      },
+      {
+          "id": "diang-2",
+          "name": "Đỗ Văn Sơn (Kỹ sư cơ khí • 27 tuổi)",
+          "content": "Có một chỗ mình thấy như được gọi tên, đó là phần 'Cách Lấy Lại Sự Tập Trung Giữa Đám Đông Số'. Đây là lần đầu mình thấy khái niệm này được giải thích bằng tiếng Việt dễ hiểu đến vậy.",
+          "date": "3 ngày trước",
+          "likes": 54
+      },
+      {
+          "id": "diang-3",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Cái này mình sẽ kể lại với học trò, nhất là phần 'Cách Lấy Lại Sự Tập Trung Giữa Đám Đông Số'. Mình làm luôn, không chờ có động lực: đi bộ mười phút sau bữa tối, không mang tai nghe.",
+          "date": "1 ngày trước",
+          "likes": 45
+      }
+  ],
   "co-che-tri-hoan-va-phep-tinh-cua-nao-bo-20261227": [
       {
           "id": "coche-1",
