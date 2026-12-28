@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "tri-hoan-khong-phai-do-luoi-thiet-ke-moi-truong-20261228": [
+      {
+          "id": "triho-1",
+          "name": "Vũ Thu Trang (Dược sĩ lâm sàng • 29 tuổi)",
+          "content": "Đọc bài 'Trì hoãn không phải do lười: Thiết kế môi trường để kỷ luật...' xong, mình phải dừng lại giữa chừng vì hơi rát mặt. Mình là dược sĩ, ngày nào cũng dặn bệnh nhân kiên nhẫn với thuốc, mà với chính mình thì không có chút kiên nhẫn nào. Mình đang học cách tử tế với mình hơn, bắt đầu từ một việc nhỏ.",
+          "date": "3 ngày trước",
+          "likes": 74,
+          "isLongStory": true
+      },
+      {
+          "id": "triho-2",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Thứ mình cần nhất hôm nay là đoạn 'Thiết kế môi trường để kỷ luật...'. Góc nhìn không phán xét là thứ mình hiếm khi tìm được ở mấy bài kiểu này.",
+          "date": "3 ngày trước",
+          "likes": 35
+      },
+      {
+          "id": "triho-3",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Cái này mình sẽ kể lại với học trò, nhất là phần 'Thiết kế môi trường để kỷ luật...'. Mình làm luôn, không chờ có động lực: đặt điện thoại ở phòng khác khi làm việc, hôm nay làm liền 45 phút không gián đoạn.",
+          "date": "3 ngày trước",
+          "likes": 50
+      }
+  ],
   "dia-nguc-la-anh-nhin-cach-lay-lai-su-tap-trung-giu-20261228": [
       {
           "id": "diang-1",
