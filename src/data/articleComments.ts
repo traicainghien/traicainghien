@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "adhd-va-nang-suat-tai-sao-cach-lam-viec-thong-thuo-20261229": [
+      {
+          "id": "adhdv-1",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm cuối)",
+          "content": "Đọc bài 'ADHD Và Năng Suất: Tại Sao Cách Làm Việc Thông Thường Đang ...' xong, mình phải bỏ điện thoại xuống mới đọc hết được. Mình là sinh viên năm cuối, đồ án trễ ba tuần. Áp dụng đúng cái khung một việc một lúc, hôm nay mình làm được 4 tiếng, nhiều hơn cả tuần trước cộng lại.",
+          "date": "3 ngày trước",
+          "likes": 58,
+          "isLongStory": true
+      },
+      {
+          "id": "adhdv-2",
+          "name": "Phạm Hải Đăng (24 tuổi)",
+          "content": "Cái này mình sẽ kể lại với học trò, nhất là phần 'Tại Sao Cách Làm Việc Thông Thường Đang ...'. Viết gọn, không lan man, đọc một mạch hết bài.",
+          "date": "1 ngày trước",
+          "likes": 42
+      },
+      {
+          "id": "adhdv-3",
+          "name": "Phan Anh Tú (Chủ tiệm cà phê nhỏ)",
+          "content": "Mình vừa đọc to đoạn này cho vợ nghe, phần 'Tại Sao Cách Làm Việc Thông Thường Đang ...'. Mình làm luôn, không chờ có động lực: ghi lại mỗi tối một câu mình đã làm được trong ngày.",
+          "date": "2 ngày trước",
+          "likes": 38
+      }
+  ],
   "tri-hoan-khong-phai-do-luoi-thiet-ke-moi-truong-20261228": [
       {
           "id": "triho-1",
