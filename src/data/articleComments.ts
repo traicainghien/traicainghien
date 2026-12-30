@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "su-that-10-phan-tram-nao-bo-va-bi-mat-tap-trung-20261230": [
+      {
+          "id": "sutha-1",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Đọc bài 'Sự thật về 10% não bộ và bí mật để làm chủ sự tập trung cao độ' xong, mình hiểu ra tại sao mình cứ thất bại hoài. Mình đang trên xe buýt về nhà thì mở bài này ra, và thấy hơi xấu hổ vì đã tự mắng mình quá nhiều. Hóa ra cảm giác mục rỗng kia là phản ứng bình thường của một bộ não bị lấy cắp sự chú ý mỗi ngày.",
+          "date": "3 ngày trước",
+          "likes": 57,
+          "isLongStory": true
+      },
+      {
+          "id": "sutha-2",
+          "name": "Hồ Nhật Trường (Nhân viên IT helpdesk)",
+          "content": "Cái mình thích là cách bài nói về 'Sự thật về 10% não bộ và bí mật để làm chủ sự tập trung cao độ'. Mình đã thử và thấy đúng: bớt ma sát thì bớt phải gồng.",
+          "date": "1 ngày trước",
+          "likes": 24
+      },
+      {
+          "id": "sutha-3",
+          "name": "Hoàng Thùy Linh (Giáo viên Ngữ văn • 31 tuổi)",
+          "content": "Có một chỗ mình thấy như được gọi tên, đó là phần 'Sự thật về 10% não bộ và bí mật để làm chủ sự tập trung cao độ'. Mình làm luôn, không chờ có động lực: dán một tờ giấy nhắc ngay trên màn hình máy tính.",
+          "date": "1 ngày trước",
+          "likes": 53
+      }
+  ],
   "adhd-va-nang-suat-tai-sao-cach-lam-viec-thong-thuo-20261229": [
       {
           "id": "adhdv-1",
