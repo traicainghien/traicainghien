@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "lay-lai-y-nghia-cuoc-song-dopamine-binh-di-20270101": [
+      {
+          "id": "layla-1",
+          "name": "Đinh Thị Kim Ngân (Kế toán • 32 tuổi)",
+          "content": "Đọc bài 'Lấy lại ý nghĩa cuộc sống: Khi dopamine làm mờ vẻ đẹp bình dị' xong, mình muốn gửi ngay cho mấy đứa bạn cùng cảnh. Mình đang trên xe buýt về nhà thì mở bài này ra, và thấy hơi xấu hổ vì đã tự mắng mình quá nhiều. Hóa ra cảm giác mục rỗng kia là phản ứng bình thường của một bộ não bị lấy cắp sự chú ý mỗi ngày.",
+          "date": "1 ngày trước",
+          "likes": 84,
+          "isLongStory": true
+      },
+      {
+          "id": "layla-2",
+          "name": "Lý Mai Chi (Biên tập viên • 30 tuổi)",
+          "content": "Mình đã chụp màn hình lại phần 'Khi dopamine làm mờ vẻ đẹp bình dị'. Cái hay là bài không bảo mình phải mạnh mẽ hơn, chỉ bảo mình đổi cách sắp xếp.",
+          "date": "3 ngày trước",
+          "likes": 49
+      },
+      {
+          "id": "layla-3",
+          "name": "Trịnh Công Minh (Nhân viên kinh doanh • 26 tuổi)",
+          "content": "Mình gửi cho đứa bạn đúng đoạn 'Khi dopamine làm mờ vẻ đẹp bình dị'. Mình làm luôn, không chờ có động lực: sạc điện thoại ở nhà bếp thay vì đầu giường, ba đêm nay ngủ sớm hơn một tiếng.",
+          "date": "2 giờ trước",
+          "likes": 41
+      }
+  ],
   "su-that-10-phan-tram-nao-bo-va-bi-mat-tap-trung-20261230": [
       {
           "id": "sutha-1",
