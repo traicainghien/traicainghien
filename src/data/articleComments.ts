@@ -9,6 +9,30 @@ export interface Comment {
 
 // Bộ bình luận seeding độc bản theo từng bài viết (bám sát 100% nội dung, thuật ngữ và bài học thực hành)
 export const articleCommentsMap: Record<string, Comment[]> = {
+  "ky-luat-thieu-nhan-thuc-va-cai-bay-no-luc-cuc-doan-20270102": [
+      {
+          "id": "kylua-1",
+          "name": "Bùi Thanh Hà (Mẹ hai con • 33 tuổi)",
+          "content": "Đọc bài 'Kỷ luật thiếu nhận thức: Khi nỗ lực trở thành liều thuốc độc' xong, mình phải dừng lại giữa chừng vì hơi rát mặt. Mình là mẹ hai con, thời gian rời rạc lắm. Thay vì cố một tiếng liền mạch, mình chia thành ba khúc mười phút. Ba tuần rồi vẫn giữ được, chuyện chưa từng xảy ra với mình.",
+          "date": "3 ngày trước",
+          "likes": 83,
+          "isLongStory": true
+      },
+      {
+          "id": "kylua-2",
+          "name": "Nguyễn Diệu Linh (Sinh viên năm hai)",
+          "content": "Mình vừa đọc to đoạn này cho vợ nghe, phần 'Khi nỗ lực trở thành liều thuốc độc'. Mình thích chỗ tác giả tự nhận mình cũng từng vấp, không đứng trên cao giảng.",
+          "date": "3 ngày trước",
+          "likes": 47
+      },
+      {
+          "id": "kylua-3",
+          "name": "Nguyễn Hoàng Nam (Lập trình viên Backend • 28 tuổi)",
+          "content": "Mình đã chụp màn hình lại phần 'Khi nỗ lực trở thành liều thuốc độc'. Mình làm luôn, không chờ có động lực: bắt đầu bằng đúng hai phút, không đặt mục tiêu cao hơn.",
+          "date": "2 ngày trước",
+          "likes": 55
+      }
+  ],
   "lay-lai-y-nghia-cuoc-song-dopamine-binh-di-20270101": [
       {
           "id": "layla-1",
